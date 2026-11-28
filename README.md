@@ -90,6 +90,27 @@ python tools\view_nifti.py datasets\chinese\part1\wd0000_ps_mask.nii.gz --label 
 Jeżeli nazwy nie mają standardowych sufiksów `_image` i `_mask`, ścieżkę maski
 można wskazać osobno przez `--mask`.
 
+## Ujednolicenie orientacji
+
+Preprocessing tworzy osobną kopię danych zgodną z aktualnym podziałem:
+
+```powershell
+python preprocessing\preprocess_chinese_orientation.py
+```
+
+Dane zapisywane są w
+`datasets/chinese/preprocessed_ras/train|val|test`.
+Współrzędne świata i orientacja indeksów są zgodne z kanonicznym `RAS+`.
+Indeksy osi X rosną w prawo, osi Y do przodu, a osi Z od stóp do głowy.
+
+Obraz i maska przechodzą identyczne transformacje bez interpolacji danych.
+Katalog wynikowy zawiera `manifest.json`, źródłową orientację, orientację
+wyjściową, kształt i spacing dla każdego pacjenta.
+
+Preprocessing dodatkowo wyklucza `wd0097_ps` i `wd0232_ps`, ponieważ obrazy i
+maski tych pacjentów mają różną geometrię i nie można ich bezpiecznie zapisać
+jako pary po reorientacji. Wykluczenia są zapisane w `manifest.json`.
+
 ## Dane medyczne i Git
 
 Zawartość katalogów danych jest ignorowana przez Git, z wyjątkiem plików `.gitkeep`

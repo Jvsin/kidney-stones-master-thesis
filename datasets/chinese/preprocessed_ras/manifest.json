@@ -1,0 +1,7501 @@
+{
+  "source_manifest": "D:\\kidney-stones-master-thesis\\datasets\\chinese\\patient_splits.json",
+  "source_dataset": "D:\\kidney-stones-master-thesis\\datasets\\chinese",
+  "world_coordinate_convention": "RAS+",
+  "output_orientation": "RAS",
+  "axis_2_index_direction": "foot-to-head (Inferior to Superior)",
+  "slice_axis": 2,
+  "excluded_patients": [
+    {
+      "patient_id": "wd0218_ps",
+      "reason": "Invalid stone mask: label 1 marks the entire kidney"
+    }
+  ],
+  "preprocessing_excluded_patients": [
+    {
+      "patient_id": "wd0097_ps",
+      "reason": "Image/mask geometry mismatch",
+      "source_split": "val"
+    },
+    {
+      "patient_id": "wd0232_ps",
+      "reason": "Image/mask geometry mismatch",
+      "source_split": "train"
+    }
+  ],
+  "summary": {
+    "train": {
+      "patients": 180,
+      "orientation": "RAS"
+    },
+    "val": {
+      "patients": 38,
+      "orientation": "RAS"
+    },
+    "test": {
+      "patients": 39,
+      "orientation": "RAS"
+    }
+  },
+  "splits": {
+    "train": [
+      {
+        "patient_id": "wd0000_ps",
+        "image": "train\\wd0000_ps\\wd0000_ps_image.nii.gz",
+        "mask": "train\\wd0000_ps\\wd0000_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          254
+        ],
+        "spacing_mm": [
+          0.798828125,
+          0.798828125,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 4,
+        "largest_stone_mm3": 5.105011
+      },
+      {
+        "patient_id": "wd0001_ps",
+        "image": "train\\wd0001_ps\\wd0001_ps_image.nii.gz",
+        "mask": "train\\wd0001_ps\\wd0001_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          187
+        ],
+        "spacing_mm": [
+          0.64453125,
+          0.64453125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0002_ps",
+        "image": "train\\wd0002_ps\\wd0002_ps_image.nii.gz",
+        "mask": "train\\wd0002_ps\\wd0002_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          221
+        ],
+        "spacing_mm": [
+          0.791015625,
+          0.791015625,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 942,
+        "largest_stone_mm3": 1178.829575
+      },
+      {
+        "patient_id": "wd0005_ps",
+        "image": "train\\wd0005_ps\\wd0005_ps_image.nii.gz",
+        "mask": "train\\wd0005_ps\\wd0005_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          197
+        ],
+        "spacing_mm": [
+          0.744140625,
+          0.744140625,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 6,
+        "largest_stone_mm3": 6.644943
+      },
+      {
+        "patient_id": "wd0006_ps",
+        "image": "train\\wd0006_ps\\wd0006_ps_image.nii.gz",
+        "mask": "train\\wd0006_ps\\wd0006_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          211
+        ],
+        "spacing_mm": [
+          0.748046875,
+          0.748046875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1074,
+        "largest_stone_mm3": 1201.965225
+      },
+      {
+        "patient_id": "wd0009_ps",
+        "image": "train\\wd0009_ps\\wd0009_ps_image.nii.gz",
+        "mask": "train\\wd0009_ps\\wd0009_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          199
+        ],
+        "spacing_mm": [
+          0.671875,
+          0.671875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 826,
+        "largest_stone_mm3": 745.739258
+      },
+      {
+        "patient_id": "wd0010_ps",
+        "image": "train\\wd0010_ps\\wd0010_ps_image.nii.gz",
+        "mask": "train\\wd0010_ps\\wd0010_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          222
+        ],
+        "spacing_mm": [
+          0.712890625,
+          0.712890625,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 7,
+        "largest_stone_mm3": 7.114983
+      },
+      {
+        "patient_id": "wd0011_ps",
+        "image": "train\\wd0011_ps\\wd0011_ps_image.nii.gz",
+        "mask": "train\\wd0011_ps\\wd0011_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          229
+        ],
+        "spacing_mm": [
+          0.791015625,
+          0.791015625,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0012_ps",
+        "image": "train\\wd0012_ps\\wd0012_ps_image.nii.gz",
+        "mask": "train\\wd0012_ps\\wd0012_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          217
+        ],
+        "spacing_mm": [
+          0.767578125,
+          0.767578125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0013_ps",
+        "image": "train\\wd0013_ps\\wd0013_ps_image.nii.gz",
+        "mask": "train\\wd0013_ps\\wd0013_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          201
+        ],
+        "spacing_mm": [
+          0.716796875,
+          0.716796875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 328,
+        "largest_stone_mm3": 337.051331
+      },
+      {
+        "patient_id": "wd0015_ps",
+        "image": "train\\wd0015_ps\\wd0015_ps_image.nii.gz",
+        "mask": "train\\wd0015_ps\\wd0015_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          199
+        ],
+        "spacing_mm": [
+          0.703125,
+          0.703125,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2099,
+        "largest_stone_mm3": 2075.427246
+      },
+      {
+        "patient_id": "wd0018_ps",
+        "image": "train\\wd0018_ps\\wd0018_ps_image.nii.gz",
+        "mask": "train\\wd0018_ps\\wd0018_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          175
+        ],
+        "spacing_mm": [
+          0.673828125,
+          0.673828125,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 738,
+        "largest_stone_mm3": 670.169449
+      },
+      {
+        "patient_id": "wd0019_ps",
+        "image": "train\\wd0019_ps\\wd0019_ps_image.nii.gz",
+        "mask": "train\\wd0019_ps\\wd0019_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          192
+        ],
+        "spacing_mm": [
+          0.62109375,
+          0.62109375,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 11389,
+        "largest_stone_mm3": 8786.783112
+      },
+      {
+        "patient_id": "wd0021_ps",
+        "image": "train\\wd0021_ps\\wd0021_ps_image.nii.gz",
+        "mask": "train\\wd0021_ps\\wd0021_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          200
+        ],
+        "spacing_mm": [
+          0.681640625,
+          0.681640625,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0022_ps",
+        "image": "train\\wd0022_ps\\wd0022_ps_image.nii.gz",
+        "mask": "train\\wd0022_ps\\wd0022_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          188
+        ],
+        "spacing_mm": [
+          0.599609375,
+          0.599609375,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0023_ps",
+        "image": "train\\wd0023_ps\\wd0023_ps_image.nii.gz",
+        "mask": "train\\wd0023_ps\\wd0023_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          182
+        ],
+        "spacing_mm": [
+          0.779296875,
+          0.779296875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 4,
+        "largest_stone_mm3": 4.858429
+      },
+      {
+        "patient_id": "wd0024_ps",
+        "image": "train\\wd0024_ps\\wd0024_ps_image.nii.gz",
+        "mask": "train\\wd0024_ps\\wd0024_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          229
+        ],
+        "spacing_mm": [
+          0.6953125,
+          0.6953125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0025_ps",
+        "image": "train\\wd0025_ps\\wd0025_ps_image.nii.gz",
+        "mask": "train\\wd0025_ps\\wd0025_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          211
+        ],
+        "spacing_mm": [
+          0.626953125,
+          0.626953125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0026_ps",
+        "image": "train\\wd0026_ps\\wd0026_ps_image.nii.gz",
+        "mask": "train\\wd0026_ps\\wd0026_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          211
+        ],
+        "spacing_mm": [
+          0.591796875,
+          0.591796875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 7,
+        "largest_stone_mm3": 4.90313
+      },
+      {
+        "patient_id": "wd0027_ps",
+        "image": "train\\wd0027_ps\\wd0027_ps_image.nii.gz",
+        "mask": "train\\wd0027_ps\\wd0027_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          212
+        ],
+        "spacing_mm": [
+          0.658203125,
+          0.658203125,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 70,
+        "largest_stone_mm3": 60.65239
+      },
+      {
+        "patient_id": "wd0028_ps",
+        "image": "train\\wd0028_ps\\wd0028_ps_image.nii.gz",
+        "mask": "train\\wd0028_ps\\wd0028_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          202
+        ],
+        "spacing_mm": [
+          0.708984375,
+          0.708984375,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 85,
+        "largest_stone_mm3": 85.452003
+      },
+      {
+        "patient_id": "wd0029_ps",
+        "image": "train\\wd0029_ps\\wd0029_ps_image.nii.gz",
+        "mask": "train\\wd0029_ps\\wd0029_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          150
+        ],
+        "spacing_mm": [
+          0.734375,
+          0.734375,
+          2.500006675720215
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 802,
+        "largest_stone_mm3": 1081.312683
+      },
+      {
+        "patient_id": "wd0030_ps",
+        "image": "train\\wd0030_ps\\wd0030_ps_image.nii.gz",
+        "mask": "train\\wd0030_ps\\wd0030_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          193
+        ],
+        "spacing_mm": [
+          0.8339840173721313,
+          0.8339840173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 791,
+        "largest_stone_mm3": 1375.40932
+      },
+      {
+        "patient_id": "wd0031_ps",
+        "image": "train\\wd0031_ps\\wd0031_ps_image.nii.gz",
+        "mask": "train\\wd0031_ps\\wd0031_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          885
+        ],
+        "spacing_mm": [
+          0.6914060115814209,
+          0.6914060115814209,
+          0.41572511196136475
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 13653,
+        "largest_stone_mm3": 2713.317748
+      },
+      {
+        "patient_id": "wd0032_ps",
+        "image": "train\\wd0032_ps\\wd0032_ps_image.nii.gz",
+        "mask": "train\\wd0032_ps\\wd0032_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          164
+        ],
+        "spacing_mm": [
+          0.6738280057907104,
+          0.6738280057907104,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0033_ps",
+        "image": "train\\wd0033_ps\\wd0033_ps_image.nii.gz",
+        "mask": "train\\wd0033_ps\\wd0033_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          178
+        ],
+        "spacing_mm": [
+          0.7539060115814209,
+          0.7539060115814209,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 66,
+        "largest_stone_mm3": 93.781752
+      },
+      {
+        "patient_id": "wd0034_ps",
+        "image": "train\\wd0034_ps\\wd0034_ps_image.nii.gz",
+        "mask": "train\\wd0034_ps\\wd0034_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          149
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1546,
+        "largest_stone_mm3": 2588.434926
+      },
+      {
+        "patient_id": "wd0036_ps",
+        "image": "train\\wd0036_ps\\wd0036_ps_image.nii.gz",
+        "mask": "train\\wd0036_ps\\wd0036_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          150
+        ],
+        "spacing_mm": [
+          0.7636719942092896,
+          0.7636719942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 214,
+        "largest_stone_mm3": 312.009284
+      },
+      {
+        "patient_id": "wd0038_ps",
+        "image": "train\\wd0038_ps\\wd0038_ps_image.nii.gz",
+        "mask": "train\\wd0038_ps\\wd0038_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          307
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2500032186508179
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3720,
+        "largest_stone_mm3": 3114.166431
+      },
+      {
+        "patient_id": "wd0039_ps",
+        "image": "train\\wd0039_ps\\wd0039_ps_image.nii.gz",
+        "mask": "train\\wd0039_ps\\wd0039_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          185
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5000054836273193
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 77,
+        "largest_stone_mm3": 128.919738
+      },
+      {
+        "patient_id": "wd0042_ps",
+        "image": "train\\wd0042_ps\\wd0042_ps_image.nii.gz",
+        "mask": "train\\wd0042_ps\\wd0042_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          201
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 5206,
+        "largest_stone_mm3": 8716.2951
+      },
+      {
+        "patient_id": "wd0044_ps",
+        "image": "train\\wd0044_ps\\wd0044_ps_image.nii.gz",
+        "mask": "train\\wd0044_ps\\wd0044_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          343
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1406,
+        "largest_stone_mm3": 1177.017951
+      },
+      {
+        "patient_id": "wd0045_ps",
+        "image": "train\\wd0045_ps\\wd0045_ps_image.nii.gz",
+        "mask": "train\\wd0045_ps\\wd0045_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          341
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 114706,
+        "largest_stone_mm3": 96024.908352
+      },
+      {
+        "patient_id": "wd0047_ps",
+        "image": "train\\wd0047_ps\\wd0047_ps_image.nii.gz",
+        "mask": "train\\wd0047_ps\\wd0047_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          158
+        ],
+        "spacing_mm": [
+          0.75,
+          0.75,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1269,
+        "largest_stone_mm3": 1784.535788
+      },
+      {
+        "patient_id": "wd0049_ps",
+        "image": "train\\wd0049_ps\\wd0049_ps_image.nii.gz",
+        "mask": "train\\wd0049_ps\\wd0049_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          310
+        ],
+        "spacing_mm": [
+          0.6464840173721313,
+          0.6464840173721313,
+          1.2459579706192017
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 146,
+        "largest_stone_mm3": 76.027697
+      },
+      {
+        "patient_id": "wd0050_ps",
+        "image": "train\\wd0050_ps\\wd0050_ps_image.nii.gz",
+        "mask": "train\\wd0050_ps\\wd0050_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          301
+        ],
+        "spacing_mm": [
+          0.6992189884185791,
+          0.6992189884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 70629,
+        "largest_stone_mm3": 43163.782768
+      },
+      {
+        "patient_id": "wd0051_ps",
+        "image": "train\\wd0051_ps\\wd0051_ps_image.nii.gz",
+        "mask": "train\\wd0051_ps\\wd0051_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          405
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1252,
+        "largest_stone_mm3": 1048.098489
+      },
+      {
+        "patient_id": "wd0052_ps",
+        "image": "train\\wd0052_ps\\wd0052_ps_image.nii.gz",
+        "mask": "train\\wd0052_ps\\wd0052_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          191
+        ],
+        "spacing_mm": [
+          0.9238280057907104,
+          0.9238280057907104,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 9046,
+        "largest_stone_mm3": 19300.957505
+      },
+      {
+        "patient_id": "wd0054_ps",
+        "image": "train\\wd0054_ps\\wd0054_ps_image.nii.gz",
+        "mask": "train\\wd0054_ps\\wd0054_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          154
+        ],
+        "spacing_mm": [
+          0.7382810115814209,
+          0.7382810115814209,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 101,
+        "largest_stone_mm3": 137.627714
+      },
+      {
+        "patient_id": "wd0056_ps",
+        "image": "train\\wd0056_ps\\wd0056_ps_image.nii.gz",
+        "mask": "train\\wd0056_ps\\wd0056_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          154
+        ],
+        "spacing_mm": [
+          0.7617189884185791,
+          0.7617189884185791,
+          2.5000064373016357
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0057_ps",
+        "image": "train\\wd0057_ps\\wd0057_ps_image.nii.gz",
+        "mask": "train\\wd0057_ps\\wd0057_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          307
+        ],
+        "spacing_mm": [
+          0.7558590173721313,
+          0.7558590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 36455,
+        "largest_stone_mm3": 26034.469044
+      },
+      {
+        "patient_id": "wd0058_ps",
+        "image": "train\\wd0058_ps\\wd0058_ps_image.nii.gz",
+        "mask": "train\\wd0058_ps\\wd0058_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          345
+        ],
+        "spacing_mm": [
+          0.8066409826278687,
+          0.8066409826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1723,
+        "largest_stone_mm3": 1401.379802
+      },
+      {
+        "patient_id": "wd0059_ps",
+        "image": "train\\wd0059_ps\\wd0059_ps_image.nii.gz",
+        "mask": "train\\wd0059_ps\\wd0059_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          379
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 10970,
+        "largest_stone_mm3": 9183.418868
+      },
+      {
+        "patient_id": "wd0060_ps",
+        "image": "train\\wd0060_ps\\wd0060_ps_image.nii.gz",
+        "mask": "train\\wd0060_ps\\wd0060_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          293
+        ],
+        "spacing_mm": [
+          0.71875,
+          0.71875,
+          1.250003457069397
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 17099,
+        "largest_stone_mm3": 11041.743222
+      },
+      {
+        "patient_id": "wd0062_ps",
+        "image": "train\\wd0062_ps\\wd0062_ps_image.nii.gz",
+        "mask": "train\\wd0062_ps\\wd0062_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          349
+        ],
+        "spacing_mm": [
+          0.6933590173721313,
+          0.6933590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 264,
+        "largest_stone_mm3": 158.64641
+      },
+      {
+        "patient_id": "wd0063_ps",
+        "image": "train\\wd0063_ps\\wd0063_ps_image.nii.gz",
+        "mask": "train\\wd0063_ps\\wd0063_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          698
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          0.624103307723999
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 944,
+        "largest_stone_mm3": 394.562866
+      },
+      {
+        "patient_id": "wd0064_ps",
+        "image": "train\\wd0064_ps\\wd0064_ps_image.nii.gz",
+        "mask": "train\\wd0064_ps\\wd0064_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          319
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2658,
+        "largest_stone_mm3": 2225.11644
+      },
+      {
+        "patient_id": "wd0065_ps",
+        "image": "train\\wd0065_ps\\wd0065_ps_image.nii.gz",
+        "mask": "train\\wd0065_ps\\wd0065_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          203
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 382,
+        "largest_stone_mm3": 639.574477
+      },
+      {
+        "patient_id": "wd0068_ps",
+        "image": "train\\wd0068_ps\\wd0068_ps_image.nii.gz",
+        "mask": "train\\wd0068_ps\\wd0068_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          162
+        ],
+        "spacing_mm": [
+          0.640625,
+          0.640625,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0069_ps",
+        "image": "train\\wd0069_ps\\wd0069_ps_image.nii.gz",
+        "mask": "train\\wd0069_ps\\wd0069_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          319
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2500030994415283
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3160,
+        "largest_stone_mm3": 2645.366807
+      },
+      {
+        "patient_id": "wd0075_ps",
+        "image": "train\\wd0075_ps\\wd0075_ps_image.nii.gz",
+        "mask": "train\\wd0075_ps\\wd0075_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          168
+        ],
+        "spacing_mm": [
+          0.7246090173721313,
+          0.7246090173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 18,
+        "largest_stone_mm3": 23.62762
+      },
+      {
+        "patient_id": "wd0076_ps",
+        "image": "train\\wd0076_ps\\wd0076_ps_image.nii.gz",
+        "mask": "train\\wd0076_ps\\wd0076_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          183
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 37,
+        "largest_stone_mm3": 61.948313
+      },
+      {
+        "patient_id": "wd0077_ps",
+        "image": "train\\wd0077_ps\\wd0077_ps_image.nii.gz",
+        "mask": "train\\wd0077_ps\\wd0077_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          154
+        ],
+        "spacing_mm": [
+          0.6777340173721313,
+          0.6777340173721313,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2478,
+        "largest_stone_mm3": 2845.515887
+      },
+      {
+        "patient_id": "wd0078_ps",
+        "image": "train\\wd0078_ps\\wd0078_ps_image.nii.gz",
+        "mask": "train\\wd0078_ps\\wd0078_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          295
+        ],
+        "spacing_mm": [
+          0.7441409826278687,
+          0.7441409826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 940,
+        "largest_stone_mm3": 650.651308
+      },
+      {
+        "patient_id": "wd0081_ps",
+        "image": "train\\wd0081_ps\\wd0081_ps_image.nii.gz",
+        "mask": "train\\wd0081_ps\\wd0081_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          181
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1102,
+        "largest_stone_mm3": 1845.055167
+      },
+      {
+        "patient_id": "wd0082_ps",
+        "image": "train\\wd0082_ps\\wd0082_ps_image.nii.gz",
+        "mask": "train\\wd0082_ps\\wd0082_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          190
+        ],
+        "spacing_mm": [
+          0.7929689884185791,
+          0.7929689884185791,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0083_ps",
+        "image": "train\\wd0083_ps\\wd0083_ps_image.nii.gz",
+        "mask": "train\\wd0083_ps\\wd0083_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          191
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1955,
+        "largest_stone_mm3": 3273.214929
+      },
+      {
+        "patient_id": "wd0084_ps",
+        "image": "train\\wd0084_ps\\wd0084_ps_image.nii.gz",
+        "mask": "train\\wd0084_ps\\wd0084_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          189
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999947547912598
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4684,
+        "largest_stone_mm3": 7842.304849
+      },
+      {
+        "patient_id": "wd0085_ps",
+        "image": "train\\wd0085_ps\\wd0085_ps_image.nii.gz",
+        "mask": "train\\wd0085_ps\\wd0085_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          283
+        ],
+        "spacing_mm": [
+          0.6757810115814209,
+          0.6757810115814209,
+          1.25
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0086_ps",
+        "image": "train\\wd0086_ps\\wd0086_ps_image.nii.gz",
+        "mask": "train\\wd0086_ps\\wd0086_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          347
+        ],
+        "spacing_mm": [
+          0.8886719942092896,
+          0.8886719942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1624,
+        "largest_stone_mm3": 1603.168018
+      },
+      {
+        "patient_id": "wd0087_ps",
+        "image": "train\\wd0087_ps\\wd0087_ps_image.nii.gz",
+        "mask": "train\\wd0087_ps\\wd0087_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          291
+        ],
+        "spacing_mm": [
+          0.7304689884185791,
+          0.7304689884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6885,
+        "largest_stone_mm3": 4592.165701
+      },
+      {
+        "patient_id": "wd0088_ps",
+        "image": "train\\wd0088_ps\\wd0088_ps_image.nii.gz",
+        "mask": "train\\wd0088_ps\\wd0088_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          171
+        ],
+        "spacing_mm": [
+          0.8417969942092896,
+          0.8417969942092896,
+          2.4999940395355225
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1515,
+        "largest_stone_mm3": 2683.899965
+      },
+      {
+        "patient_id": "wd0089_ps",
+        "image": "train\\wd0089_ps\\wd0089_ps_image.nii.gz",
+        "mask": "train\\wd0089_ps\\wd0089_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          170
+        ],
+        "spacing_mm": [
+          0.6816409826278687,
+          0.6816409826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 709,
+        "largest_stone_mm3": 823.564507
+      },
+      {
+        "patient_id": "wd0090_ps",
+        "image": "train\\wd0090_ps\\wd0090_ps_image.nii.gz",
+        "mask": "train\\wd0090_ps\\wd0090_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          169
+        ],
+        "spacing_mm": [
+          0.7382810115814209,
+          0.7382810115814209,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0092_ps",
+        "image": "train\\wd0092_ps\\wd0092_ps_image.nii.gz",
+        "mask": "train\\wd0092_ps\\wd0092_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          180
+        ],
+        "spacing_mm": [
+          0.796875,
+          0.796875,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0093_ps",
+        "image": "train\\wd0093_ps\\wd0093_ps_image.nii.gz",
+        "mask": "train\\wd0093_ps\\wd0093_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          170
+        ],
+        "spacing_mm": [
+          0.7558590173721313,
+          0.7558590173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0094_ps",
+        "image": "train\\wd0094_ps\\wd0094_ps_image.nii.gz",
+        "mask": "train\\wd0094_ps\\wd0094_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          177
+        ],
+        "spacing_mm": [
+          0.75,
+          0.75,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0095_ps",
+        "image": "train\\wd0095_ps\\wd0095_ps_image.nii.gz",
+        "mask": "train\\wd0095_ps\\wd0095_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          179
+        ],
+        "spacing_mm": [
+          0.6972659826278687,
+          0.6972659826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 217,
+        "largest_stone_mm3": 263.752583
+      },
+      {
+        "patient_id": "wd0096_ps",
+        "image": "train\\wd0096_ps\\wd0096_ps_image.nii.gz",
+        "mask": "train\\wd0096_ps\\wd0096_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          175
+        ],
+        "spacing_mm": [
+          0.7636719942092896,
+          0.7636719942092896,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0099_ps",
+        "image": "train\\wd0099_ps\\wd0099_ps_image.nii.gz",
+        "mask": "train\\wd0099_ps\\wd0099_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          347
+        ],
+        "spacing_mm": [
+          0.7714840173721313,
+          0.7714840173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2806,
+        "largest_stone_mm3": 2087.620564
+      },
+      {
+        "patient_id": "wd0100_ps",
+        "image": "train\\wd0100_ps\\wd0100_ps_image.nii.gz",
+        "mask": "train\\wd0100_ps\\wd0100_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          289
+        ],
+        "spacing_mm": [
+          0.6425780057907104,
+          0.6425780057907104,
+          1.250003457069397
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 40258,
+        "largest_stone_mm3": 20778.545121
+      },
+      {
+        "patient_id": "wd0101_ps",
+        "image": "train\\wd0101_ps\\wd0101_ps_image.nii.gz",
+        "mask": "train\\wd0101_ps\\wd0101_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          347
+        ],
+        "spacing_mm": [
+          0.6933590173721313,
+          0.6933590173721313,
+          1.25
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0102_ps",
+        "image": "train\\wd0102_ps\\wd0102_ps_image.nii.gz",
+        "mask": "train\\wd0102_ps\\wd0102_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          169
+        ],
+        "spacing_mm": [
+          0.7207030057907104,
+          0.7207030057907104,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 238,
+        "largest_stone_mm3": 309.050618
+      },
+      {
+        "patient_id": "wd0103_ps",
+        "image": "train\\wd0103_ps\\wd0103_ps_image.nii.gz",
+        "mask": "train\\wd0103_ps\\wd0103_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          182
+        ],
+        "spacing_mm": [
+          0.7421879768371582,
+          0.7421879768371582,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1003,
+        "largest_stone_mm3": 1381.238824
+      },
+      {
+        "patient_id": "wd0104_ps",
+        "image": "train\\wd0104_ps\\wd0104_ps_image.nii.gz",
+        "mask": "train\\wd0104_ps\\wd0104_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          706
+        ],
+        "spacing_mm": [
+          0.8144530057907104,
+          0.8144530057907104,
+          0.6241135001182556
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 29937,
+        "largest_stone_mm3": 12393.784307
+      },
+      {
+        "patient_id": "wd0105_ps",
+        "image": "train\\wd0105_ps\\wd0105_ps_image.nii.gz",
+        "mask": "train\\wd0105_ps\\wd0105_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          164
+        ],
+        "spacing_mm": [
+          0.7832030057907104,
+          0.7832030057907104,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 151,
+        "largest_stone_mm3": 231.561121
+      },
+      {
+        "patient_id": "wd0108_ps",
+        "image": "train\\wd0108_ps\\wd0108_ps_image.nii.gz",
+        "mask": "train\\wd0108_ps\\wd0108_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          172
+        ],
+        "spacing_mm": [
+          0.6464840173721313,
+          0.6464840173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 378,
+        "largest_stone_mm3": 394.954784
+      },
+      {
+        "patient_id": "wd0110_ps",
+        "image": "train\\wd0110_ps\\wd0110_ps_image.nii.gz",
+        "mask": "train\\wd0110_ps\\wd0110_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          161
+        ],
+        "spacing_mm": [
+          0.7421879768371582,
+          0.7421879768371582,
+          2.5000061988830566
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2184,
+        "largest_stone_mm3": 3007.610332
+      },
+      {
+        "patient_id": "wd0111_ps",
+        "image": "train\\wd0111_ps\\wd0111_ps_image.nii.gz",
+        "mask": "train\\wd0111_ps\\wd0111_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          570
+        ],
+        "spacing_mm": [
+          0.6894530057907104,
+          0.6894530057907104,
+          0.6239033341407776
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1982,
+        "largest_stone_mm3": 587.800919
+      },
+      {
+        "patient_id": "wd0113_ps",
+        "image": "train\\wd0113_ps\\wd0113_ps_image.nii.gz",
+        "mask": "train\\wd0113_ps\\wd0113_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          381
+        ],
+        "spacing_mm": [
+          0.9765629768371582,
+          0.9765629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 53195,
+        "largest_stone_mm3": 63413.44499
+      },
+      {
+        "patient_id": "wd0114_ps",
+        "image": "train\\wd0114_ps\\wd0114_ps_image.nii.gz",
+        "mask": "train\\wd0114_ps\\wd0114_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          159
+        ],
+        "spacing_mm": [
+          0.6679689884185791,
+          0.6679689884185791,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1625,
+        "largest_stone_mm3": 1812.616751
+      },
+      {
+        "patient_id": "wd0115_ps",
+        "image": "train\\wd0115_ps\\wd0115_ps_image.nii.gz",
+        "mask": "train\\wd0115_ps\\wd0115_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          315
+        ],
+        "spacing_mm": [
+          0.7597659826278687,
+          0.7597659826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6108,
+        "largest_stone_mm3": 4407.260455
+      },
+      {
+        "patient_id": "wd0117_ps",
+        "image": "train\\wd0117_ps\\wd0117_ps_image.nii.gz",
+        "mask": "train\\wd0117_ps\\wd0117_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          325
+        ],
+        "spacing_mm": [
+          0.6464840173721313,
+          0.6464840173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8641,
+        "largest_stone_mm3": 4514.291386
+      },
+      {
+        "patient_id": "wd0118_ps",
+        "image": "train\\wd0118_ps\\wd0118_ps_image.nii.gz",
+        "mask": "train\\wd0118_ps\\wd0118_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          323
+        ],
+        "spacing_mm": [
+          0.6367189884185791,
+          0.6367189884185791,
+          1.2500030994415283
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 22093,
+        "largest_stone_mm3": 11195.960638
+      },
+      {
+        "patient_id": "wd0120_ps",
+        "image": "train\\wd0120_ps\\wd0120_ps_image.nii.gz",
+        "mask": "train\\wd0120_ps\\wd0120_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          307
+        ],
+        "spacing_mm": [
+          0.7480469942092896,
+          0.7480469942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 10232,
+        "largest_stone_mm3": 7156.955526
+      },
+      {
+        "patient_id": "wd0123_ps",
+        "image": "train\\wd0123_ps\\wd0123_ps_image.nii.gz",
+        "mask": "train\\wd0123_ps\\wd0123_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          315
+        ],
+        "spacing_mm": [
+          0.6875,
+          0.6875,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 11736,
+        "largest_stone_mm3": 6933.867188
+      },
+      {
+        "patient_id": "wd0125_ps",
+        "image": "train\\wd0125_ps\\wd0125_ps_image.nii.gz",
+        "mask": "train\\wd0125_ps\\wd0125_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          343
+        ],
+        "spacing_mm": [
+          0.7832030057907104,
+          0.7832030057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 496,
+        "largest_stone_mm3": 380.312305
+      },
+      {
+        "patient_id": "wd0126_ps",
+        "image": "train\\wd0126_ps\\wd0126_ps_image.nii.gz",
+        "mask": "train\\wd0126_ps\\wd0126_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          162
+        ],
+        "spacing_mm": [
+          0.6992189884185791,
+          0.6992189884185791,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 900,
+        "largest_stone_mm3": 1100.041187
+      },
+      {
+        "patient_id": "wd0127_ps",
+        "image": "train\\wd0127_ps\\wd0127_ps_image.nii.gz",
+        "mask": "train\\wd0127_ps\\wd0127_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          810
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          0.6242286562919617
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8820,
+        "largest_stone_mm3": 3687.228259
+      },
+      {
+        "patient_id": "wd0128_ps",
+        "image": "train\\wd0128_ps\\wd0128_ps_image.nii.gz",
+        "mask": "train\\wd0128_ps\\wd0128_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          335
+        ],
+        "spacing_mm": [
+          0.7988280057907104,
+          0.7988280057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 32241,
+        "largest_stone_mm3": 25717.282815
+      },
+      {
+        "patient_id": "wd0129_ps",
+        "image": "train\\wd0129_ps\\wd0129_ps_image.nii.gz",
+        "mask": "train\\wd0129_ps\\wd0129_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          323
+        ],
+        "spacing_mm": [
+          0.734375,
+          0.734375,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 13848,
+        "largest_stone_mm3": 9335.397949
+      },
+      {
+        "patient_id": "wd0131_ps",
+        "image": "train\\wd0131_ps\\wd0131_ps_image.nii.gz",
+        "mask": "train\\wd0131_ps\\wd0131_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          281
+        ],
+        "spacing_mm": [
+          0.6640629768371582,
+          0.6640629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 427,
+        "largest_stone_mm3": 235.372874
+      },
+      {
+        "patient_id": "wd0133_ps",
+        "image": "train\\wd0133_ps\\wd0133_ps_image.nii.gz",
+        "mask": "train\\wd0133_ps\\wd0133_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          184
+        ],
+        "spacing_mm": [
+          0.7421879768371582,
+          0.7421879768371582,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0134_ps",
+        "image": "train\\wd0134_ps\\wd0134_ps_image.nii.gz",
+        "mask": "train\\wd0134_ps\\wd0134_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          690
+        ],
+        "spacing_mm": [
+          0.8710939884185791,
+          0.8710939884185791,
+          0.6240928769111633
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1924,
+        "largest_stone_mm3": 911.138338
+      },
+      {
+        "patient_id": "wd0135_ps",
+        "image": "train\\wd0135_ps\\wd0135_ps_image.nii.gz",
+        "mask": "train\\wd0135_ps\\wd0135_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          313
+        ],
+        "spacing_mm": [
+          0.7402340173721313,
+          0.7402340173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2713,
+        "largest_stone_mm3": 1858.223247
+      },
+      {
+        "patient_id": "wd0136_ps",
+        "image": "train\\wd0136_ps\\wd0136_ps_image.nii.gz",
+        "mask": "train\\wd0136_ps\\wd0136_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          179
+        ],
+        "spacing_mm": [
+          0.7734379768371582,
+          0.7734379768371582,
+          2.5000057220458984
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0137_ps",
+        "image": "train\\wd0137_ps\\wd0137_ps_image.nii.gz",
+        "mask": "train\\wd0137_ps\\wd0137_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          343
+        ],
+        "spacing_mm": [
+          0.7714840173721313,
+          0.7714840173721313,
+          1.25
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0138_ps",
+        "image": "train\\wd0138_ps\\wd0138_ps_image.nii.gz",
+        "mask": "train\\wd0138_ps\\wd0138_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          359
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 7891,
+        "largest_stone_mm3": 6605.866753
+      },
+      {
+        "patient_id": "wd0140_ps",
+        "image": "train\\wd0140_ps\\wd0140_ps_image.nii.gz",
+        "mask": "train\\wd0140_ps\\wd0140_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          154
+        ],
+        "spacing_mm": [
+          0.5957030057907104,
+          0.5957030057907104,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1125,
+        "largest_stone_mm3": 998.049572
+      },
+      {
+        "patient_id": "wd0142_ps",
+        "image": "train\\wd0142_ps\\wd0142_ps_image.nii.gz",
+        "mask": "train\\wd0142_ps\\wd0142_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          337
+        ],
+        "spacing_mm": [
+          0.8007810115814209,
+          0.8007810115814209,
+          1.2499970197677612
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 104,
+        "largest_stone_mm3": 83.362331
+      },
+      {
+        "patient_id": "wd0143_ps",
+        "image": "train\\wd0143_ps\\wd0143_ps_image.nii.gz",
+        "mask": "train\\wd0143_ps\\wd0143_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          143
+        ],
+        "spacing_mm": [
+          0.7324219942092896,
+          0.7324219942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2688,
+        "largest_stone_mm3": 3604.890198
+      },
+      {
+        "patient_id": "wd0144_ps",
+        "image": "train\\wd0144_ps\\wd0144_ps_image.nii.gz",
+        "mask": "train\\wd0144_ps\\wd0144_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          162
+        ],
+        "spacing_mm": [
+          0.6347659826278687,
+          0.6347659826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 29,
+        "largest_stone_mm3": 29.212268
+      },
+      {
+        "patient_id": "wd0145_ps",
+        "image": "train\\wd0145_ps\\wd0145_ps_image.nii.gz",
+        "mask": "train\\wd0145_ps\\wd0145_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          566
+        ],
+        "spacing_mm": [
+          0.7089840173721313,
+          0.7089840173721313,
+          0.6238937973976135
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 35135,
+        "largest_stone_mm3": 11018.525657
+      },
+      {
+        "patient_id": "wd0146_ps",
+        "image": "train\\wd0146_ps\\wd0146_ps_image.nii.gz",
+        "mask": "train\\wd0146_ps\\wd0146_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          177
+        ],
+        "spacing_mm": [
+          0.8164060115814209,
+          0.8164060115814209,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0147_ps",
+        "image": "train\\wd0147_ps\\wd0147_ps_image.nii.gz",
+        "mask": "train\\wd0147_ps\\wd0147_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          174
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0148_ps",
+        "image": "train\\wd0148_ps\\wd0148_ps_image.nii.gz",
+        "mask": "train\\wd0148_ps\\wd0148_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          94
+        ],
+        "spacing_mm": [
+          0.3710939884185791,
+          0.3710939884185791,
+          2.5000107288360596
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0149_ps",
+        "image": "train\\wd0149_ps\\wd0149_ps_image.nii.gz",
+        "mask": "train\\wd0149_ps\\wd0149_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          162
+        ],
+        "spacing_mm": [
+          0.7578129768371582,
+          0.7578129768371582,
+          2.4999938011169434
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4946,
+        "largest_stone_mm3": 7100.960699
+      },
+      {
+        "patient_id": "wd0150_ps",
+        "image": "train\\wd0150_ps\\wd0150_ps_image.nii.gz",
+        "mask": "train\\wd0150_ps\\wd0150_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          112
+        ],
+        "spacing_mm": [
+          0.6289060115814209,
+          0.6289060115814209,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1375,
+        "largest_stone_mm3": 1359.609574
+      },
+      {
+        "patient_id": "wd0152_ps",
+        "image": "train\\wd0152_ps\\wd0152_ps_image.nii.gz",
+        "mask": "train\\wd0152_ps\\wd0152_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          305
+        ],
+        "spacing_mm": [
+          0.7402340173721313,
+          0.7402340173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1000,
+        "largest_stone_mm3": 684.933007
+      },
+      {
+        "patient_id": "wd0154_ps",
+        "image": "train\\wd0154_ps\\wd0154_ps_image.nii.gz",
+        "mask": "train\\wd0154_ps\\wd0154_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          291
+        ],
+        "spacing_mm": [
+          0.7148439884185791,
+          0.7148439884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 80,
+        "largest_stone_mm3": 51.100197
+      },
+      {
+        "patient_id": "wd0155_ps",
+        "image": "train\\wd0155_ps\\wd0155_ps_image.nii.gz",
+        "mask": "train\\wd0155_ps\\wd0155_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          168
+        ],
+        "spacing_mm": [
+          0.8515629768371582,
+          0.8515629768371582,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 5,
+        "largest_stone_mm3": 9.064494
+      },
+      {
+        "patient_id": "wd0156_ps",
+        "image": "train\\wd0156_ps\\wd0156_ps_image.nii.gz",
+        "mask": "train\\wd0156_ps\\wd0156_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          164
+        ],
+        "spacing_mm": [
+          0.7089840173721313,
+          0.7089840173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6346,
+        "largest_stone_mm3": 7974.674238
+      },
+      {
+        "patient_id": "wd0158_ps",
+        "image": "train\\wd0158_ps\\wd0158_ps_image.nii.gz",
+        "mask": "train\\wd0158_ps\\wd0158_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          158
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0159_ps",
+        "image": "train\\wd0159_ps\\wd0159_ps_image.nii.gz",
+        "mask": "train\\wd0159_ps\\wd0159_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          339
+        ],
+        "spacing_mm": [
+          0.7578129768371582,
+          0.7578129768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 9352,
+        "largest_stone_mm3": 6713.33905
+      },
+      {
+        "patient_id": "wd0160_ps",
+        "image": "train\\wd0160_ps\\wd0160_ps_image.nii.gz",
+        "mask": "train\\wd0160_ps\\wd0160_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          197
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4782,
+        "largest_stone_mm3": 8006.400916
+      },
+      {
+        "patient_id": "wd0162_ps",
+        "image": "train\\wd0162_ps\\wd0162_ps_image.nii.gz",
+        "mask": "train\\wd0162_ps\\wd0162_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          289
+        ],
+        "spacing_mm": [
+          0.7578129768371582,
+          0.7578129768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1807,
+        "largest_stone_mm3": 1297.15608
+      },
+      {
+        "patient_id": "wd0163_ps",
+        "image": "train\\wd0163_ps\\wd0163_ps_image.nii.gz",
+        "mask": "train\\wd0163_ps\\wd0163_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          337
+        ],
+        "spacing_mm": [
+          0.7089840173721313,
+          0.7089840173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 597,
+        "largest_stone_mm3": 375.108771
+      },
+      {
+        "patient_id": "wd0164_ps",
+        "image": "train\\wd0164_ps\\wd0164_ps_image.nii.gz",
+        "mask": "train\\wd0164_ps\\wd0164_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          375
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1637,
+        "largest_stone_mm3": 1370.397146
+      },
+      {
+        "patient_id": "wd0168_ps",
+        "image": "train\\wd0168_ps\\wd0168_ps_image.nii.gz",
+        "mask": "train\\wd0168_ps\\wd0168_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          182
+        ],
+        "spacing_mm": [
+          0.64453125,
+          0.64453125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0169_ps",
+        "image": "train\\wd0169_ps\\wd0169_ps_image.nii.gz",
+        "mask": "train\\wd0169_ps\\wd0169_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          291
+        ],
+        "spacing_mm": [
+          0.6523439884185791,
+          0.6523439884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2620,
+        "largest_stone_mm3": 1393.684943
+      },
+      {
+        "patient_id": "wd0172_ps",
+        "image": "train\\wd0172_ps\\wd0172_ps_image.nii.gz",
+        "mask": "train\\wd0172_ps\\wd0172_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          329
+        ],
+        "spacing_mm": [
+          0.7363280057907104,
+          0.7363280057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 24890,
+        "largest_stone_mm3": 16868.541553
+      },
+      {
+        "patient_id": "wd0173_ps",
+        "image": "train\\wd0173_ps\\wd0173_ps_image.nii.gz",
+        "mask": "train\\wd0173_ps\\wd0173_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          156
+        ],
+        "spacing_mm": [
+          0.6738280057907104,
+          0.6738280057907104,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 344,
+        "largest_stone_mm3": 390.478995
+      },
+      {
+        "patient_id": "wd0174_ps",
+        "image": "train\\wd0174_ps\\wd0174_ps_image.nii.gz",
+        "mask": "train\\wd0174_ps\\wd0174_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          158
+        ],
+        "spacing_mm": [
+          0.7714840173721313,
+          0.7714840173721313,
+          2.4999935626983643
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 192,
+        "largest_stone_mm3": 285.689323
+      },
+      {
+        "patient_id": "wd0177_ps",
+        "image": "train\\wd0177_ps\\wd0177_ps_image.nii.gz",
+        "mask": "train\\wd0177_ps\\wd0177_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          204
+        ],
+        "spacing_mm": [
+          0.8144530057907104,
+          0.8144530057907104,
+          2.500005006790161
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3333,
+        "largest_stone_mm3": 5527.239198
+      },
+      {
+        "patient_id": "wd0178_ps",
+        "image": "train\\wd0178_ps\\wd0178_ps_image.nii.gz",
+        "mask": "train\\wd0178_ps\\wd0178_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          178
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 60,
+        "largest_stone_mm3": 100.456724
+      },
+      {
+        "patient_id": "wd0179_ps",
+        "image": "train\\wd0179_ps\\wd0179_ps_image.nii.gz",
+        "mask": "train\\wd0179_ps\\wd0179_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          167
+        ],
+        "spacing_mm": [
+          0.7734379768371582,
+          0.7734379768371582,
+          2.5000059604644775
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1030,
+        "largest_stone_mm3": 1540.384859
+      },
+      {
+        "patient_id": "wd0180_ps",
+        "image": "train\\wd0180_ps\\wd0180_ps_image.nii.gz",
+        "mask": "train\\wd0180_ps\\wd0180_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          174
+        ],
+        "spacing_mm": [
+          0.6660159826278687,
+          0.6660159826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 10079,
+        "largest_stone_mm3": 11177.038754
+      },
+      {
+        "patient_id": "wd0181_ps",
+        "image": "train\\wd0181_ps\\wd0181_ps_image.nii.gz",
+        "mask": "train\\wd0181_ps\\wd0181_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          164
+        ],
+        "spacing_mm": [
+          0.6972659826278687,
+          0.6972659826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 199,
+        "largest_stone_mm3": 241.874488
+      },
+      {
+        "patient_id": "wd0182_ps",
+        "image": "train\\wd0182_ps\\wd0182_ps_image.nii.gz",
+        "mask": "train\\wd0182_ps\\wd0182_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          349
+        ],
+        "spacing_mm": [
+          0.6796879768371582,
+          0.6796879768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 7039,
+        "largest_stone_mm3": 4064.809264
+      },
+      {
+        "patient_id": "wd0183_ps",
+        "image": "train\\wd0183_ps\\wd0183_ps_image.nii.gz",
+        "mask": "train\\wd0183_ps\\wd0183_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          361
+        ],
+        "spacing_mm": [
+          0.8144530057907104,
+          0.8144530057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1256,
+        "largest_stone_mm3": 1041.433912
+      },
+      {
+        "patient_id": "wd0187_ps",
+        "image": "train\\wd0187_ps\\wd0187_ps_image.nii.gz",
+        "mask": "train\\wd0187_ps\\wd0187_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          168
+        ],
+        "spacing_mm": [
+          0.7480469942092896,
+          0.7480469942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 90,
+        "largest_stone_mm3": 125.904222
+      },
+      {
+        "patient_id": "wd0188_ps",
+        "image": "train\\wd0188_ps\\wd0188_ps_image.nii.gz",
+        "mask": "train\\wd0188_ps\\wd0188_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          153
+        ],
+        "spacing_mm": [
+          0.6601560115814209,
+          0.6601560115814209,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3578,
+        "largest_stone_mm3": 3898.284139
+      },
+      {
+        "patient_id": "wd0189_ps",
+        "image": "train\\wd0189_ps\\wd0189_ps_image.nii.gz",
+        "mask": "train\\wd0189_ps\\wd0189_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          285
+        ],
+        "spacing_mm": [
+          0.6601560115814209,
+          0.6601560115814209,
+          1.2500035762786865
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6422,
+        "largest_stone_mm3": 3498.442141
+      },
+      {
+        "patient_id": "wd0191_ps",
+        "image": "train\\wd0191_ps\\wd0191_ps_image.nii.gz",
+        "mask": "train\\wd0191_ps\\wd0191_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          361
+        ],
+        "spacing_mm": [
+          0.7285159826278687,
+          0.7285159826278687,
+          1.2500027418136597
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1464,
+        "largest_stone_mm3": 971.24822
+      },
+      {
+        "patient_id": "wd0192_ps",
+        "image": "train\\wd0192_ps\\wd0192_ps_image.nii.gz",
+        "mask": "train\\wd0192_ps\\wd0192_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          349
+        ],
+        "spacing_mm": [
+          0.6933590173721313,
+          0.6933590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3955,
+        "largest_stone_mm3": 2376.69149
+      },
+      {
+        "patient_id": "wd0195_ps",
+        "image": "train\\wd0195_ps\\wd0195_ps_image.nii.gz",
+        "mask": "train\\wd0195_ps\\wd0195_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          149
+        ],
+        "spacing_mm": [
+          0.7480469942092896,
+          0.7480469942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 5854,
+        "largest_stone_mm3": 8189.370143
+      },
+      {
+        "patient_id": "wd0196_ps",
+        "image": "train\\wd0196_ps\\wd0196_ps_image.nii.gz",
+        "mask": "train\\wd0196_ps\\wd0196_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          148
+        ],
+        "spacing_mm": [
+          0.5820310115814209,
+          0.5820310115814209,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0197_ps",
+        "image": "train\\wd0197_ps\\wd0197_ps_image.nii.gz",
+        "mask": "train\\wd0197_ps\\wd0197_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          175
+        ],
+        "spacing_mm": [
+          0.6992189884185791,
+          0.6992189884185791,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0200_ps",
+        "image": "train\\wd0200_ps\\wd0200_ps_image.nii.gz",
+        "mask": "train\\wd0200_ps\\wd0200_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          285
+        ],
+        "spacing_mm": [
+          0.7265629768371582,
+          0.7265629768371582,
+          1.2500035762786865
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0201_ps",
+        "image": "train\\wd0201_ps\\wd0201_ps_image.nii.gz",
+        "mask": "train\\wd0201_ps\\wd0201_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          173
+        ],
+        "spacing_mm": [
+          0.7558590173721313,
+          0.7558590173721313,
+          2.5000057220458984
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 557,
+        "largest_stone_mm3": 795.56889
+      },
+      {
+        "patient_id": "wd0202_ps",
+        "image": "train\\wd0202_ps\\wd0202_ps_image.nii.gz",
+        "mask": "train\\wd0202_ps\\wd0202_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          154
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1040,
+        "largest_stone_mm3": 1741.249886
+      },
+      {
+        "patient_id": "wd0203_ps",
+        "image": "train\\wd0203_ps\\wd0203_ps_image.nii.gz",
+        "mask": "train\\wd0203_ps\\wd0203_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          174
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999942779541016
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0204_ps",
+        "image": "train\\wd0204_ps\\wd0204_ps_image.nii.gz",
+        "mask": "train\\wd0204_ps\\wd0204_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          153
+        ],
+        "spacing_mm": [
+          0.7441409826278687,
+          0.7441409826278687,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 12,
+        "largest_stone_mm3": 16.612374
+      },
+      {
+        "patient_id": "wd0205_ps",
+        "image": "train\\wd0205_ps\\wd0205_ps_image.nii.gz",
+        "mask": "train\\wd0205_ps\\wd0205_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          283
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 13559,
+        "largest_stone_mm3": 11350.772691
+      },
+      {
+        "patient_id": "wd0206_ps",
+        "image": "train\\wd0206_ps\\wd0206_ps_image.nii.gz",
+        "mask": "train\\wd0206_ps\\wd0206_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          369
+        ],
+        "spacing_mm": [
+          0.7832030057907104,
+          0.7832030057907104,
+          1.2499972581863403
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4290,
+        "largest_stone_mm3": 3289.387579
+      },
+      {
+        "patient_id": "wd0207_ps",
+        "image": "train\\wd0207_ps\\wd0207_ps_image.nii.gz",
+        "mask": "train\\wd0207_ps\\wd0207_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          369
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 295,
+        "largest_stone_mm3": 246.956114
+      },
+      {
+        "patient_id": "wd0208_ps",
+        "image": "train\\wd0208_ps\\wd0208_ps_image.nii.gz",
+        "mask": "train\\wd0208_ps\\wd0208_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          323
+        ],
+        "spacing_mm": [
+          0.7675780057907104,
+          0.7675780057907104,
+          1.2499969005584717
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0209_ps",
+        "image": "train\\wd0209_ps\\wd0209_ps_image.nii.gz",
+        "mask": "train\\wd0209_ps\\wd0209_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          148
+        ],
+        "spacing_mm": [
+          0.8125,
+          0.8125,
+          2.500006914138794
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 326,
+        "largest_stone_mm3": 538.028821
+      },
+      {
+        "patient_id": "wd0210_ps",
+        "image": "train\\wd0210_ps\\wd0210_ps_image.nii.gz",
+        "mask": "train\\wd0210_ps\\wd0210_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          299
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2499966621398926
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1328,
+        "largest_stone_mm3": 1111.718073
+      },
+      {
+        "patient_id": "wd0211_ps",
+        "image": "train\\wd0211_ps\\wd0211_ps_image.nii.gz",
+        "mask": "train\\wd0211_ps\\wd0211_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          321
+        ],
+        "spacing_mm": [
+          0.6914060115814209,
+          0.6914060115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 11181,
+        "largest_stone_mm3": 6681.238259
+      },
+      {
+        "patient_id": "wd0212_ps",
+        "image": "train\\wd0212_ps\\wd0212_ps_image.nii.gz",
+        "mask": "train\\wd0212_ps\\wd0212_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          170
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2404,
+        "largest_stone_mm3": 4024.966082
+      },
+      {
+        "patient_id": "wd0215_ps",
+        "image": "train\\wd0215_ps\\wd0215_ps_image.nii.gz",
+        "mask": "train\\wd0215_ps\\wd0215_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          335
+        ],
+        "spacing_mm": [
+          0.7480469942092896,
+          0.7480469942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 509,
+        "largest_stone_mm3": 356.02916
+      },
+      {
+        "patient_id": "wd0216_ps",
+        "image": "train\\wd0216_ps\\wd0216_ps_image.nii.gz",
+        "mask": "train\\wd0216_ps\\wd0216_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          178
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999942779541016
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 20447,
+        "largest_stone_mm3": 34233.896881
+      },
+      {
+        "patient_id": "wd0219_ps",
+        "image": "train\\wd0219_ps\\wd0219_ps_image.nii.gz",
+        "mask": "train\\wd0219_ps\\wd0219_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          381
+        ],
+        "spacing_mm": [
+          0.8632810115814209,
+          0.8632810115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 665,
+        "largest_stone_mm3": 619.49246
+      },
+      {
+        "patient_id": "wd0220_ps",
+        "image": "train\\wd0220_ps\\wd0220_ps_image.nii.gz",
+        "mask": "train\\wd0220_ps\\wd0220_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          170
+        ],
+        "spacing_mm": [
+          0.6835939884185791,
+          0.6835939884185791,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1906,
+        "largest_stone_mm3": 2226.688068
+      },
+      {
+        "patient_id": "wd0221_ps",
+        "image": "train\\wd0221_ps\\wd0221_ps_image.nii.gz",
+        "mask": "train\\wd0221_ps\\wd0221_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.7246090173721313,
+          0.7246090173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 118,
+        "largest_stone_mm3": 154.892175
+      },
+      {
+        "patient_id": "wd0222_ps",
+        "image": "train\\wd0222_ps\\wd0222_ps_image.nii.gz",
+        "mask": "train\\wd0222_ps\\wd0222_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          397
+        ],
+        "spacing_mm": [
+          0.7636719942092896,
+          0.7636719942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2155,
+        "largest_stone_mm3": 1570.981325
+      },
+      {
+        "patient_id": "wd0223_ps",
+        "image": "train\\wd0223_ps\\wd0223_ps_image.nii.gz",
+        "mask": "train\\wd0223_ps\\wd0223_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          694
+        ],
+        "spacing_mm": [
+          0.8007810115814209,
+          0.8007810115814209,
+          0.6240981221199036
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2090,
+        "largest_stone_mm3": 836.424435
+      },
+      {
+        "patient_id": "wd0224_ps",
+        "image": "train\\wd0224_ps\\wd0224_ps_image.nii.gz",
+        "mask": "train\\wd0224_ps\\wd0224_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          285
+        ],
+        "spacing_mm": [
+          0.6660159826278687,
+          0.6660159826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2079,
+        "largest_stone_mm3": 1152.746481
+      },
+      {
+        "patient_id": "wd0225_ps",
+        "image": "train\\wd0225_ps\\wd0225_ps_image.nii.gz",
+        "mask": "train\\wd0225_ps\\wd0225_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.7324219942092896,
+          0.7324219942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2206,
+        "largest_stone_mm3": 2958.477595
+      },
+      {
+        "patient_id": "wd0227_ps",
+        "image": "train\\wd0227_ps\\wd0227_ps_image.nii.gz",
+        "mask": "train\\wd0227_ps\\wd0227_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          313
+        ],
+        "spacing_mm": [
+          0.703125,
+          0.703125,
+          1.2500032186508179
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 365,
+        "largest_stone_mm3": 225.563637
+      },
+      {
+        "patient_id": "wd0229_ps",
+        "image": "train\\wd0229_ps\\wd0229_ps_image.nii.gz",
+        "mask": "train\\wd0229_ps\\wd0229_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          174
+        ],
+        "spacing_mm": [
+          0.7832030057907104,
+          0.7832030057907104,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4401,
+        "largest_stone_mm3": 6749.009904
+      },
+      {
+        "patient_id": "wd0230_ps",
+        "image": "train\\wd0230_ps\\wd0230_ps_image.nii.gz",
+        "mask": "train\\wd0230_ps\\wd0230_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          343
+        ],
+        "spacing_mm": [
+          0.8984379768371582,
+          0.8984379768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6314,
+        "largest_stone_mm3": 6370.753387
+      },
+      {
+        "patient_id": "wd0231_ps",
+        "image": "train\\wd0231_ps\\wd0231_ps_image.nii.gz",
+        "mask": "train\\wd0231_ps\\wd0231_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          351
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2499971389770508
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 18,
+        "largest_stone_mm3": 15.068473
+      },
+      {
+        "patient_id": "wd0233_ps",
+        "image": "train\\wd0233_ps\\wd0233_ps_image.nii.gz",
+        "mask": "train\\wd0233_ps\\wd0233_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.7246090173721313,
+          0.7246090173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0235_ps",
+        "image": "train\\wd0235_ps\\wd0235_ps_image.nii.gz",
+        "mask": "train\\wd0235_ps\\wd0235_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          349
+        ],
+        "spacing_mm": [
+          0.6992189884185791,
+          0.6992189884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3655,
+        "largest_stone_mm3": 2233.694743
+      },
+      {
+        "patient_id": "wd0236_ps",
+        "image": "train\\wd0236_ps\\wd0236_ps_image.nii.gz",
+        "mask": "train\\wd0236_ps\\wd0236_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          173
+        ],
+        "spacing_mm": [
+          0.7226560115814209,
+          0.7226560115814209,
+          2.5000057220458984
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1765,
+        "largest_stone_mm3": 2304.352733
+      },
+      {
+        "patient_id": "wd0239_ps",
+        "image": "train\\wd0239_ps\\wd0239_ps_image.nii.gz",
+        "mask": "train\\wd0239_ps\\wd0239_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          159
+        ],
+        "spacing_mm": [
+          0.765625,
+          0.765625,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 54185,
+        "largest_stone_mm3": 79405.837193
+      },
+      {
+        "patient_id": "wd0240_ps",
+        "image": "train\\wd0240_ps\\wd0240_ps_image.nii.gz",
+        "mask": "train\\wd0240_ps\\wd0240_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          363
+        ],
+        "spacing_mm": [
+          0.8359379768371582,
+          0.8359379768371582,
+          1.2500027418136597
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0242_ps",
+        "image": "train\\wd0242_ps\\wd0242_ps_image.nii.gz",
+        "mask": "train\\wd0242_ps\\wd0242_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          153
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 273,
+        "largest_stone_mm3": 457.078095
+      },
+      {
+        "patient_id": "wd0243_ps",
+        "image": "train\\wd0243_ps\\wd0243_ps_image.nii.gz",
+        "mask": "train\\wd0243_ps\\wd0243_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          173
+        ],
+        "spacing_mm": [
+          0.7792969942092896,
+          0.7792969942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 30,
+        "largest_stone_mm3": 45.547786
+      },
+      {
+        "patient_id": "wd0244_ps",
+        "image": "train\\wd0244_ps\\wd0244_ps_image.nii.gz",
+        "mask": "train\\wd0244_ps\\wd0244_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          181
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999945163726807
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0245_ps",
+        "image": "train\\wd0245_ps\\wd0245_ps_image.nii.gz",
+        "mask": "train\\wd0245_ps\\wd0245_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          395
+        ],
+        "spacing_mm": [
+          0.7675780057907104,
+          0.7675780057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4943,
+        "largest_stone_mm3": 3640.371131
+      },
+      {
+        "patient_id": "wd0246_ps",
+        "image": "train\\wd0246_ps\\wd0246_ps_image.nii.gz",
+        "mask": "train\\wd0246_ps\\wd0246_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          165
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1070,
+        "largest_stone_mm3": 1791.478248
+      },
+      {
+        "patient_id": "wd0247_ps",
+        "image": "train\\wd0247_ps\\wd0247_ps_image.nii.gz",
+        "mask": "train\\wd0247_ps\\wd0247_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          171
+        ],
+        "spacing_mm": [
+          0.703125,
+          0.703125,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 489,
+        "largest_stone_mm3": 604.385376
+      },
+      {
+        "patient_id": "wd0251_ps",
+        "image": "train\\wd0251_ps\\wd0251_ps_image.nii.gz",
+        "mask": "train\\wd0251_ps\\wd0251_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          160
+        ],
+        "spacing_mm": [
+          0.734375,
+          0.734375,
+          2.5000061988830566
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 7,
+        "largest_stone_mm3": 9.43789
+      },
+      {
+        "patient_id": "wd0254_ps",
+        "image": "train\\wd0254_ps\\wd0254_ps_image.nii.gz",
+        "mask": "train\\wd0254_ps\\wd0254_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          147
+        ],
+        "spacing_mm": [
+          0.734375,
+          0.734375,
+          2.500006914138794
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 217,
+        "largest_stone_mm3": 292.574654
+      },
+      {
+        "patient_id": "wd0255_ps",
+        "image": "train\\wd0255_ps\\wd0255_ps_image.nii.gz",
+        "mask": "train\\wd0255_ps\\wd0255_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          186
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999945163726807
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 160,
+        "largest_stone_mm3": 267.884007
+      },
+      {
+        "patient_id": "wd0256_ps",
+        "image": "train\\wd0256_ps\\wd0256_ps_image.nii.gz",
+        "mask": "train\\wd0256_ps\\wd0256_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          285
+        ],
+        "spacing_mm": [
+          0.765625,
+          0.765625,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 326,
+        "largest_stone_mm3": 238.869019
+      },
+      {
+        "patient_id": "wd0258_ps",
+        "image": "train\\wd0258_ps\\wd0258_ps_image.nii.gz",
+        "mask": "train\\wd0258_ps\\wd0258_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          240
+        ],
+        "spacing_mm": [
+          0.90625,
+          0.90625,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      }
+    ],
+    "val": [
+      {
+        "patient_id": "wd0004_ps",
+        "image": "val\\wd0004_ps\\wd0004_ps_image.nii.gz",
+        "mask": "val\\wd0004_ps\\wd0004_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          175
+        ],
+        "spacing_mm": [
+          0.767578125,
+          0.767578125,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 641,
+        "largest_stone_mm3": 755.32386
+      },
+      {
+        "patient_id": "wd0008_ps",
+        "image": "val\\wd0008_ps\\wd0008_ps_image.nii.gz",
+        "mask": "val\\wd0008_ps\\wd0008_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          200
+        ],
+        "spacing_mm": [
+          0.6953125,
+          0.6953125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0014_ps",
+        "image": "val\\wd0014_ps\\wd0014_ps_image.nii.gz",
+        "mask": "val\\wd0014_ps\\wd0014_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          175
+        ],
+        "spacing_mm": [
+          0.611328125,
+          0.611328125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0016_ps",
+        "image": "val\\wd0016_ps\\wd0016_ps_image.nii.gz",
+        "mask": "val\\wd0016_ps\\wd0016_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          236
+        ],
+        "spacing_mm": [
+          0.771484375,
+          0.771484375,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0040_ps",
+        "image": "val\\wd0040_ps\\wd0040_ps_image.nii.gz",
+        "mask": "val\\wd0040_ps\\wd0040_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          145
+        ],
+        "spacing_mm": [
+          0.7421879768371582,
+          0.7421879768371582,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4608,
+        "largest_stone_mm3": 6345.711365
+      },
+      {
+        "patient_id": "wd0043_ps",
+        "image": "val\\wd0043_ps\\wd0043_ps_image.nii.gz",
+        "mask": "val\\wd0043_ps\\wd0043_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          337
+        ],
+        "spacing_mm": [
+          0.734375,
+          0.734375,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8362,
+        "largest_stone_mm3": 5637.102661
+      },
+      {
+        "patient_id": "wd0048_ps",
+        "image": "val\\wd0048_ps\\wd0048_ps_image.nii.gz",
+        "mask": "val\\wd0048_ps\\wd0048_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          169
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 4,
+        "largest_stone_mm3": 6.697115
+      },
+      {
+        "patient_id": "wd0067_ps",
+        "image": "val\\wd0067_ps\\wd0067_ps_image.nii.gz",
+        "mask": "val\\wd0067_ps\\wd0067_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          176
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999942779541016
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1816,
+        "largest_stone_mm3": 3040.483041
+      },
+      {
+        "patient_id": "wd0070_ps",
+        "image": "val\\wd0070_ps\\wd0070_ps_image.nii.gz",
+        "mask": "val\\wd0070_ps\\wd0070_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          287
+        ],
+        "spacing_mm": [
+          0.7539060115814209,
+          0.7539060115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4811,
+        "largest_stone_mm3": 3418.06066
+      },
+      {
+        "patient_id": "wd0072_ps",
+        "image": "val\\wd0072_ps\\wd0072_ps_image.nii.gz",
+        "mask": "val\\wd0072_ps\\wd0072_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          309
+        ],
+        "spacing_mm": [
+          0.7480469942092896,
+          0.7480469942092896,
+          1.2500032186508179
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 225,
+        "largest_stone_mm3": 157.380679
+      },
+      {
+        "patient_id": "wd0073_ps",
+        "image": "val\\wd0073_ps\\wd0073_ps_image.nii.gz",
+        "mask": "val\\wd0073_ps\\wd0073_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          371
+        ],
+        "spacing_mm": [
+          0.6738280057907104,
+          0.6738280057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 58,
+        "largest_stone_mm3": 32.918204
+      },
+      {
+        "patient_id": "wd0079_ps",
+        "image": "val\\wd0079_ps\\wd0079_ps_image.nii.gz",
+        "mask": "val\\wd0079_ps\\wd0079_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          323
+        ],
+        "spacing_mm": [
+          0.6796879768371582,
+          0.6796879768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8662,
+        "largest_stone_mm3": 5002.042598
+      },
+      {
+        "patient_id": "wd0080_ps",
+        "image": "val\\wd0080_ps\\wd0080_ps_image.nii.gz",
+        "mask": "val\\wd0080_ps\\wd0080_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          174
+        ],
+        "spacing_mm": [
+          0.7539060115814209,
+          0.7539060115814209,
+          2.4999942779541016
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 679,
+        "largest_stone_mm3": 964.813108
+      },
+      {
+        "patient_id": "wd0091_ps",
+        "image": "val\\wd0091_ps\\wd0091_ps_image.nii.gz",
+        "mask": "val\\wd0091_ps\\wd0091_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          172
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2447,
+        "largest_stone_mm3": 4096.960067
+      },
+      {
+        "patient_id": "wd0112_ps",
+        "image": "val\\wd0112_ps\\wd0112_ps_image.nii.gz",
+        "mask": "val\\wd0112_ps\\wd0112_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          293
+        ],
+        "spacing_mm": [
+          0.6425780057907104,
+          0.6425780057907104,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 35716,
+        "largest_stone_mm3": 18434.210857
+      },
+      {
+        "patient_id": "wd0122_ps",
+        "image": "val\\wd0122_ps\\wd0122_ps_image.nii.gz",
+        "mask": "val\\wd0122_ps\\wd0122_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          315
+        ],
+        "spacing_mm": [
+          0.7265629768371582,
+          0.7265629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 5703,
+        "largest_stone_mm3": 3763.222796
+      },
+      {
+        "patient_id": "wd0124_ps",
+        "image": "val\\wd0124_ps\\wd0124_ps_image.nii.gz",
+        "mask": "val\\wd0124_ps\\wd0124_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          167
+        ],
+        "spacing_mm": [
+          0.7773439884185791,
+          0.7773439884185791,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2372,
+        "largest_stone_mm3": 3583.283665
+      },
+      {
+        "patient_id": "wd0130_ps",
+        "image": "val\\wd0130_ps\\wd0130_ps_image.nii.gz",
+        "mask": "val\\wd0130_ps\\wd0130_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.8066409826278687,
+          0.8066409826278687,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0132_ps",
+        "image": "val\\wd0132_ps\\wd0132_ps_image.nii.gz",
+        "mask": "val\\wd0132_ps\\wd0132_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          287
+        ],
+        "spacing_mm": [
+          0.71875,
+          0.71875,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 7430,
+        "largest_stone_mm3": 4797.937012
+      },
+      {
+        "patient_id": "wd0141_ps",
+        "image": "val\\wd0141_ps\\wd0141_ps_image.nii.gz",
+        "mask": "val\\wd0141_ps\\wd0141_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          367
+        ],
+        "spacing_mm": [
+          0.8359379768371582,
+          0.8359379768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1561,
+        "largest_stone_mm3": 1363.518411
+      },
+      {
+        "patient_id": "wd0151_ps",
+        "image": "val\\wd0151_ps\\wd0151_ps_image.nii.gz",
+        "mask": "val\\wd0151_ps\\wd0151_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          349
+        ],
+        "spacing_mm": [
+          0.7949219942092896,
+          0.7949219942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4803,
+        "largest_stone_mm3": 3793.775497
+      },
+      {
+        "patient_id": "wd0157_ps",
+        "image": "val\\wd0157_ps\\wd0157_ps_image.nii.gz",
+        "mask": "val\\wd0157_ps\\wd0157_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          307
+        ],
+        "spacing_mm": [
+          0.7226560115814209,
+          0.7226560115814209,
+          1.25
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0165_ps",
+        "image": "val\\wd0165_ps\\wd0165_ps_image.nii.gz",
+        "mask": "val\\wd0165_ps\\wd0165_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          313
+        ],
+        "spacing_mm": [
+          0.6542969942092896,
+          0.6542969942092896,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2143,
+        "largest_stone_mm3": 1146.785046
+      },
+      {
+        "patient_id": "wd0166_ps",
+        "image": "val\\wd0166_ps\\wd0166_ps_image.nii.gz",
+        "mask": "val\\wd0166_ps\\wd0166_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          160
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 37,
+        "largest_stone_mm3": 61.948313
+      },
+      {
+        "patient_id": "wd0170_ps",
+        "image": "val\\wd0170_ps\\wd0170_ps_image.nii.gz",
+        "mask": "val\\wd0170_ps\\wd0170_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          157
+        ],
+        "spacing_mm": [
+          0.7441409826278687,
+          0.7441409826278687,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0171_ps",
+        "image": "val\\wd0171_ps\\wd0171_ps_image.nii.gz",
+        "mask": "val\\wd0171_ps\\wd0171_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          161
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 5513,
+        "largest_stone_mm3": 9230.298672
+      },
+      {
+        "patient_id": "wd0184_ps",
+        "image": "val\\wd0184_ps\\wd0184_ps_image.nii.gz",
+        "mask": "val\\wd0184_ps\\wd0184_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          307
+        ],
+        "spacing_mm": [
+          0.6601560115814209,
+          0.6601560115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1823,
+        "largest_stone_mm3": 993.092787
+      },
+      {
+        "patient_id": "wd0186_ps",
+        "image": "val\\wd0186_ps\\wd0186_ps_image.nii.gz",
+        "mask": "val\\wd0186_ps\\wd0186_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          317
+        ],
+        "spacing_mm": [
+          0.7539060115814209,
+          0.7539060115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3204,
+        "largest_stone_mm3": 2276.338881
+      },
+      {
+        "patient_id": "wd0190_ps",
+        "image": "val\\wd0190_ps\\wd0190_ps_image.nii.gz",
+        "mask": "val\\wd0190_ps\\wd0190_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          319
+        ],
+        "spacing_mm": [
+          0.6640629768371582,
+          0.6640629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4926,
+        "largest_stone_mm3": 2715.332034
+      },
+      {
+        "patient_id": "wd0193_ps",
+        "image": "val\\wd0193_ps\\wd0193_ps_image.nii.gz",
+        "mask": "val\\wd0193_ps\\wd0193_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          257
+        ],
+        "spacing_mm": [
+          0.7285159826278687,
+          0.7285159826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 53,
+        "largest_stone_mm3": 35.16123
+      },
+      {
+        "patient_id": "wd0194_ps",
+        "image": "val\\wd0194_ps\\wd0194_ps_image.nii.gz",
+        "mask": "val\\wd0194_ps\\wd0194_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.4999940395355225
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 24,
+        "largest_stone_mm3": 40.182592
+      },
+      {
+        "patient_id": "wd0228_ps",
+        "image": "val\\wd0228_ps\\wd0228_ps_image.nii.gz",
+        "mask": "val\\wd0228_ps\\wd0228_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          367
+        ],
+        "spacing_mm": [
+          0.8457030057907104,
+          0.8457030057907104,
+          1.2499972581863403
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1317,
+        "largest_stone_mm3": 1177.417774
+      },
+      {
+        "patient_id": "wd0234_ps",
+        "image": "val\\wd0234_ps\\wd0234_ps_image.nii.gz",
+        "mask": "val\\wd0234_ps\\wd0234_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          156
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 310,
+        "largest_stone_mm3": 519.026408
+      },
+      {
+        "patient_id": "wd0241_ps",
+        "image": "val\\wd0241_ps\\wd0241_ps_image.nii.gz",
+        "mask": "val\\wd0241_ps\\wd0241_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          347
+        ],
+        "spacing_mm": [
+          0.8144530057907104,
+          0.8144530057907104,
+          1.2500028610229492
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 96251,
+        "largest_stone_mm3": 79808.348784
+      },
+      {
+        "patient_id": "wd0249_ps",
+        "image": "val\\wd0249_ps\\wd0249_ps_image.nii.gz",
+        "mask": "val\\wd0249_ps\\wd0249_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          161
+        ],
+        "spacing_mm": [
+          0.7167969942092896,
+          0.7167969942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 9,
+        "largest_stone_mm3": 11.560454
+      },
+      {
+        "patient_id": "wd0252_ps",
+        "image": "val\\wd0252_ps\\wd0252_ps_image.nii.gz",
+        "mask": "val\\wd0252_ps\\wd0252_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          182
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0253_ps",
+        "image": "val\\wd0253_ps\\wd0253_ps_image.nii.gz",
+        "mask": "val\\wd0253_ps\\wd0253_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          157
+        ],
+        "spacing_mm": [
+          0.7539060115814209,
+          0.7539060115814209,
+          2.5000064373016357
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 21,
+        "largest_stone_mm3": 29.839726
+      },
+      {
+        "patient_id": "wd0259_ps",
+        "image": "val\\wd0259_ps\\wd0259_ps_image.nii.gz",
+        "mask": "val\\wd0259_ps\\wd0259_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          233
+        ],
+        "spacing_mm": [
+          0.72265625,
+          0.72265625,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      }
+    ],
+    "test": [
+      {
+        "patient_id": "wd0003_ps",
+        "image": "test\\wd0003_ps\\wd0003_ps_image.nii.gz",
+        "mask": "test\\wd0003_ps\\wd0003_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          220
+        ],
+        "spacing_mm": [
+          0.796875,
+          0.796875,
+          2.0
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 9,
+        "largest_stone_mm3": 11.430176
+      },
+      {
+        "patient_id": "wd0007_ps",
+        "image": "test\\wd0007_ps\\wd0007_ps_image.nii.gz",
+        "mask": "test\\wd0007_ps\\wd0007_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          168
+        ],
+        "spacing_mm": [
+          0.611328125,
+          0.611328125,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0017_ps",
+        "image": "test\\wd0017_ps\\wd0017_ps_image.nii.gz",
+        "mask": "test\\wd0017_ps\\wd0017_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          246
+        ],
+        "spacing_mm": [
+          0.71875,
+          0.71875,
+          2.0
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0020_ps",
+        "image": "test\\wd0020_ps\\wd0020_ps_image.nii.gz",
+        "mask": "test\\wd0020_ps\\wd0020_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          182
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0035_ps",
+        "image": "test\\wd0035_ps\\wd0035_ps_image.nii.gz",
+        "mask": "test\\wd0035_ps\\wd0035_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          385
+        ],
+        "spacing_mm": [
+          0.6484379768371582,
+          0.6484379768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 6092,
+        "largest_stone_mm3": 3201.892843
+      },
+      {
+        "patient_id": "wd0037_ps",
+        "image": "test\\wd0037_ps\\wd0037_ps_image.nii.gz",
+        "mask": "test\\wd0037_ps\\wd0037_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          379
+        ],
+        "spacing_mm": [
+          0.7089840173721313,
+          0.7089840173721313,
+          1.25
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0041_ps",
+        "image": "test\\wd0041_ps\\wd0041_ps_image.nii.gz",
+        "mask": "test\\wd0041_ps\\wd0041_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          183
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 67,
+        "largest_stone_mm3": 112.176675
+      },
+      {
+        "patient_id": "wd0046_ps",
+        "image": "test\\wd0046_ps\\wd0046_ps_image.nii.gz",
+        "mask": "test\\wd0046_ps\\wd0046_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          153
+        ],
+        "spacing_mm": [
+          0.65625,
+          0.65625,
+          2.499993324279785
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 137,
+        "largest_stone_mm3": 147.502049
+      },
+      {
+        "patient_id": "wd0053_ps",
+        "image": "test\\wd0053_ps\\wd0053_ps_image.nii.gz",
+        "mask": "test\\wd0053_ps\\wd0053_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          146
+        ],
+        "spacing_mm": [
+          0.7871090173721313,
+          0.7871090173721313,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0055_ps",
+        "image": "test\\wd0055_ps\\wd0055_ps_image.nii.gz",
+        "mask": "test\\wd0055_ps\\wd0055_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          299
+        ],
+        "spacing_mm": [
+          0.7558590173721313,
+          0.7558590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 7048,
+        "largest_stone_mm3": 5033.354487
+      },
+      {
+        "patient_id": "wd0061_ps",
+        "image": "test\\wd0061_ps\\wd0061_ps_image.nii.gz",
+        "mask": "test\\wd0061_ps\\wd0061_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          343
+        ],
+        "spacing_mm": [
+          0.75,
+          0.75,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 13033,
+        "largest_stone_mm3": 9163.828125
+      },
+      {
+        "patient_id": "wd0066_ps",
+        "image": "test\\wd0066_ps\\wd0066_ps_image.nii.gz",
+        "mask": "test\\wd0066_ps\\wd0066_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          169
+        ],
+        "spacing_mm": [
+          0.6894530057907104,
+          0.6894530057907104,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0071_ps",
+        "image": "test\\wd0071_ps\\wd0071_ps_image.nii.gz",
+        "mask": "test\\wd0071_ps\\wd0071_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          162
+        ],
+        "spacing_mm": [
+          0.765625,
+          0.765625,
+          2.5000061988830566
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1016,
+        "largest_stone_mm3": 1488.905001
+      },
+      {
+        "patient_id": "wd0074_ps",
+        "image": "test\\wd0074_ps\\wd0074_ps_image.nii.gz",
+        "mask": "test\\wd0074_ps\\wd0074_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          166
+        ],
+        "spacing_mm": [
+          0.6484379768371582,
+          0.6484379768371582,
+          2.5000059604644775
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 776,
+        "largest_stone_mm3": 815.717257
+      },
+      {
+        "patient_id": "wd0098_ps",
+        "image": "test\\wd0098_ps\\wd0098_ps_image.nii.gz",
+        "mask": "test\\wd0098_ps\\wd0098_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          167
+        ],
+        "spacing_mm": [
+          0.7695310115814209,
+          0.7695310115814209,
+          2.5000059604644775
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 51,
+        "largest_stone_mm3": 75.502873
+      },
+      {
+        "patient_id": "wd0106_ps",
+        "image": "test\\wd0106_ps\\wd0106_ps_image.nii.gz",
+        "mask": "test\\wd0106_ps\\wd0106_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          144
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 405,
+        "largest_stone_mm3": 678.082888
+      },
+      {
+        "patient_id": "wd0107_ps",
+        "image": "test\\wd0107_ps\\wd0107_ps_image.nii.gz",
+        "mask": "test\\wd0107_ps\\wd0107_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          177
+        ],
+        "spacing_mm": [
+          0.7851560115814209,
+          0.7851560115814209,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 131,
+        "largest_stone_mm3": 201.89391
+      },
+      {
+        "patient_id": "wd0109_ps",
+        "image": "test\\wd0109_ps\\wd0109_ps_image.nii.gz",
+        "mask": "test\\wd0109_ps\\wd0109_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          163
+        ],
+        "spacing_mm": [
+          0.8027340173721313,
+          0.8027340173721313,
+          2.4999938011169434
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 672,
+        "largest_stone_mm3": 1082.558876
+      },
+      {
+        "patient_id": "wd0116_ps",
+        "image": "test\\wd0116_ps\\wd0116_ps_image.nii.gz",
+        "mask": "test\\wd0116_ps\\wd0116_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          327
+        ],
+        "spacing_mm": [
+          0.7324219942092896,
+          0.7324219942092896,
+          1.2499969005584717
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8105,
+        "largest_stone_mm3": 5434.814422
+      },
+      {
+        "patient_id": "wd0119_ps",
+        "image": "test\\wd0119_ps\\wd0119_ps_image.nii.gz",
+        "mask": "test\\wd0119_ps\\wd0119_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          341
+        ],
+        "spacing_mm": [
+          0.703125,
+          0.703125,
+          1.2500029802322388
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 461,
+        "largest_stone_mm3": 284.889908
+      },
+      {
+        "patient_id": "wd0121_ps",
+        "image": "test\\wd0121_ps\\wd0121_ps_image.nii.gz",
+        "mask": "test\\wd0121_ps\\wd0121_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          315
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 5091,
+        "largest_stone_mm3": 4261.876523
+      },
+      {
+        "patient_id": "wd0139_ps",
+        "image": "test\\wd0139_ps\\wd0139_ps_image.nii.gz",
+        "mask": "test\\wd0139_ps\\wd0139_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          171
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2335,
+        "largest_stone_mm3": 3909.440849
+      },
+      {
+        "patient_id": "wd0153_ps",
+        "image": "test\\wd0153_ps\\wd0153_ps_image.nii.gz",
+        "mask": "test\\wd0153_ps\\wd0153_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          361
+        ],
+        "spacing_mm": [
+          0.7890629768371582,
+          0.7890629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "small",
+        "largest_stone_voxels": 34,
+        "largest_stone_mm3": 26.461367
+      },
+      {
+        "patient_id": "wd0161_ps",
+        "image": "test\\wd0161_ps\\wd0161_ps_image.nii.gz",
+        "mask": "test\\wd0161_ps\\wd0161_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          271
+        ],
+        "spacing_mm": [
+          0.6445310115814209,
+          0.6445310115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 8081,
+        "largest_stone_mm3": 4196.263761
+      },
+      {
+        "patient_id": "wd0167_ps",
+        "image": "test\\wd0167_ps\\wd0167_ps_image.nii.gz",
+        "mask": "test\\wd0167_ps\\wd0167_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          353
+        ],
+        "spacing_mm": [
+          0.6640629768371582,
+          0.6640629768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "medium",
+        "largest_stone_voxels": 196,
+        "largest_stone_mm3": 108.040008
+      },
+      {
+        "patient_id": "wd0175_ps",
+        "image": "test\\wd0175_ps\\wd0175_ps_image.nii.gz",
+        "mask": "test\\wd0175_ps\\wd0175_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          171
+        ],
+        "spacing_mm": [
+          0.7636719942092896,
+          0.7636719942092896,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 276,
+        "largest_stone_mm3": 402.404497
+      },
+      {
+        "patient_id": "wd0176_ps",
+        "image": "test\\wd0176_ps\\wd0176_ps_image.nii.gz",
+        "mask": "test\\wd0176_ps\\wd0176_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          397
+        ],
+        "spacing_mm": [
+          0.8984379768371582,
+          0.8984379768371582,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4977,
+        "largest_stone_mm3": 5021.735763
+      },
+      {
+        "patient_id": "wd0185_ps",
+        "image": "test\\wd0185_ps\\wd0185_ps_image.nii.gz",
+        "mask": "test\\wd0185_ps\\wd0185_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          405
+        ],
+        "spacing_mm": [
+          0.8945310115814209,
+          0.8945310115814209,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 16872,
+        "largest_stone_mm3": 16875.918011
+      },
+      {
+        "patient_id": "wd0198_ps",
+        "image": "test\\wd0198_ps\\wd0198_ps_image.nii.gz",
+        "mask": "test\\wd0198_ps\\wd0198_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          156
+        ],
+        "spacing_mm": [
+          0.6972659826278687,
+          0.6972659826278687,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0199_ps",
+        "image": "test\\wd0199_ps\\wd0199_ps_image.nii.gz",
+        "mask": "test\\wd0199_ps\\wd0199_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          191
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 330,
+        "largest_stone_mm3": 552.511983
+      },
+      {
+        "patient_id": "wd0213_ps",
+        "image": "test\\wd0213_ps\\wd0213_ps_image.nii.gz",
+        "mask": "test\\wd0213_ps\\wd0213_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          180
+        ],
+        "spacing_mm": [
+          0.6757810115814209,
+          0.6757810115814209,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 289,
+        "largest_stone_mm3": 329.951274
+      },
+      {
+        "patient_id": "wd0214_ps",
+        "image": "test\\wd0214_ps\\wd0214_ps_image.nii.gz",
+        "mask": "test\\wd0214_ps\\wd0214_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          323
+        ],
+        "spacing_mm": [
+          0.6699219942092896,
+          0.6699219942092896,
+          1.2500030994415283
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3438,
+        "largest_stone_mm3": 1928.70321
+      },
+      {
+        "patient_id": "wd0217_ps",
+        "image": "test\\wd0217_ps\\wd0217_ps_image.nii.gz",
+        "mask": "test\\wd0217_ps\\wd0217_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          359
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2499972581863403
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4958,
+        "largest_stone_mm3": 4150.527826
+      },
+      {
+        "patient_id": "wd0226_ps",
+        "image": "test\\wd0226_ps\\wd0226_ps_image.nii.gz",
+        "mask": "test\\wd0226_ps\\wd0226_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          331
+        ],
+        "spacing_mm": [
+          0.7441409826278687,
+          0.7441409826278687,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 3959,
+        "largest_stone_mm3": 2740.3495
+      },
+      {
+        "patient_id": "wd0237_ps",
+        "image": "test\\wd0237_ps\\wd0237_ps_image.nii.gz",
+        "mask": "test\\wd0237_ps\\wd0237_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          195
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1788,
+        "largest_stone_mm3": 2993.61038
+      },
+      {
+        "patient_id": "wd0238_ps",
+        "image": "test\\wd0238_ps\\wd0238_ps_image.nii.gz",
+        "mask": "test\\wd0238_ps\\wd0238_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          273
+        ],
+        "spacing_mm": [
+          0.7460939884185791,
+          0.7460939884185791,
+          1.25
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 4495,
+        "largest_stone_mm3": 3127.71239
+      },
+      {
+        "patient_id": "wd0248_ps",
+        "image": "test\\wd0248_ps\\wd0248_ps_image.nii.gz",
+        "mask": "test\\wd0248_ps\\wd0248_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          159
+        ],
+        "spacing_mm": [
+          0.7304689884185791,
+          0.7304689884185791,
+          2.5
+        ],
+        "has_stones": false,
+        "stone_size_class": "none",
+        "largest_stone_voxels": 0,
+        "largest_stone_mm3": 0.0
+      },
+      {
+        "patient_id": "wd0250_ps",
+        "image": "test\\wd0250_ps\\wd0250_ps_image.nii.gz",
+        "mask": "test\\wd0250_ps\\wd0250_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          331
+        ],
+        "spacing_mm": [
+          0.8183590173721313,
+          0.8183590173721313,
+          1.2500029802322388
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 1619,
+        "largest_stone_mm3": 1355.331821
+      },
+      {
+        "patient_id": "wd0257_ps",
+        "image": "test\\wd0257_ps\\wd0257_ps_image.nii.gz",
+        "mask": "test\\wd0257_ps\\wd0257_ps_mask.nii.gz",
+        "original_orientation": [
+          "L",
+          "P",
+          "S"
+        ],
+        "output_orientation": [
+          "R",
+          "A",
+          "S"
+        ],
+        "shape": [
+          512,
+          512,
+          193
+        ],
+        "spacing_mm": [
+          0.7304689884185791,
+          0.7304689884185791,
+          2.5
+        ],
+        "has_stones": true,
+        "stone_size_class": "large",
+        "largest_stone_voxels": 2798,
+        "largest_stone_mm3": 3732.426908
+      }
+    ]
+  }
+}
