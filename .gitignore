@@ -7,7 +7,6 @@
 !/datasets/processed/.gitkeep
 # /datasets/chinese/verification_report.txt
 # /datasets/chinese/patient_splits.json
-
 # DICOM
 *.[dD][cC][mM]
 *.[dD][iI][cC][oO][mM]
@@ -19,6 +18,7 @@
 *.[iI][mM][gG]
 *.[hH][dD][rR].[gG][zZ]
 *.[iI][mM][gG].[gG][zZ]
+*.[nN][pP][yY]
 
 # Python
 __pycache__/
