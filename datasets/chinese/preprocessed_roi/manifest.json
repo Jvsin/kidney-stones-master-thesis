@@ -1,0 +1,6949 @@
+{
+  "source_manifest": "D:\\kidney-stones-master-thesis\\datasets\\chinese\\preprocessed_ras\\manifest.json",
+  "target_spacing_mm": [
+    0.75,
+    0.75,
+    1.25
+  ],
+  "margin_voxels": [
+    27,
+    27,
+    16
+  ],
+  "minimum_component_volume_mm3": 15000.0,
+  "mask_resampling_mode": "nearest",
+  "roi_count": 495,
+  "warnings": 3,
+  "rois": [
+    {
+      "split": "train",
+      "patient_id": "wd0000_ps",
+      "side": "L",
+      "image_npy": "train\\wd0000_ps_L_img.npy",
+      "mask_npy": "train\\wd0000_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        159,
+        121
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0000_ps",
+      "side": "R",
+      "image_npy": "train\\wd0000_ps_R_img.npy",
+      "mask_npy": "train\\wd0000_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        162,
+        119
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0001_ps",
+      "side": "L",
+      "image_npy": "train\\wd0001_ps_L_img.npy",
+      "mask_npy": "train\\wd0001_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        133,
+        119
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0001_ps",
+      "side": "R",
+      "image_npy": "train\\wd0001_ps_R_img.npy",
+      "mask_npy": "train\\wd0001_ps_R_mask.npy",
+      "roi_shape": [
+        158,
+        144,
+        102
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0002_ps",
+      "side": "L",
+      "image_npy": "train\\wd0002_ps_L_img.npy",
+      "mask_npy": "train\\wd0002_ps_L_mask.npy",
+      "roi_shape": [
+        156,
+        133,
+        111
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1342
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0002_ps",
+      "side": "R",
+      "image_npy": "train\\wd0002_ps_R_img.npy",
+      "mask_npy": "train\\wd0002_ps_R_mask.npy",
+      "roi_shape": [
+        160,
+        157,
+        113
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3254
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0005_ps",
+      "side": "L",
+      "image_npy": "train\\wd0005_ps_L_img.npy",
+      "mask_npy": "train\\wd0005_ps_L_mask.npy",
+      "roi_shape": [
+        125,
+        119,
+        91
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0005_ps",
+      "side": "R",
+      "image_npy": "train\\wd0005_ps_R_img.npy",
+      "mask_npy": "train\\wd0005_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        137,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0006_ps",
+      "side": "L",
+      "image_npy": "train\\wd0006_ps_L_img.npy",
+      "mask_npy": "train\\wd0006_ps_L_mask.npy",
+      "roi_shape": [
+        155,
+        181,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 33
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0006_ps",
+      "side": "R",
+      "image_npy": "train\\wd0006_ps_R_img.npy",
+      "mask_npy": "train\\wd0006_ps_R_mask.npy",
+      "roi_shape": [
+        160,
+        151,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1963
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0009_ps",
+      "side": "L",
+      "image_npy": "train\\wd0009_ps_L_img.npy",
+      "mask_npy": "train\\wd0009_ps_L_mask.npy",
+      "roi_shape": [
+        130,
+        137,
+        95
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1622
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0009_ps",
+      "side": "R",
+      "image_npy": "train\\wd0009_ps_R_img.npy",
+      "mask_npy": "train\\wd0009_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        153,
+        127
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 121
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0010_ps",
+      "side": "L",
+      "image_npy": "train\\wd0010_ps_L_img.npy",
+      "mask_npy": "train\\wd0010_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        142,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0010_ps",
+      "side": "R",
+      "image_npy": "train\\wd0010_ps_R_img.npy",
+      "mask_npy": "train\\wd0010_ps_R_mask.npy",
+      "roi_shape": [
+        156,
+        143,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0011_ps",
+      "side": "L",
+      "image_npy": "train\\wd0011_ps_L_img.npy",
+      "mask_npy": "train\\wd0011_ps_L_mask.npy",
+      "roi_shape": [
+        179,
+        153,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0011_ps",
+      "side": "R",
+      "image_npy": "train\\wd0011_ps_R_img.npy",
+      "mask_npy": "train\\wd0011_ps_R_mask.npy",
+      "roi_shape": [
+        171,
+        160,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0012_ps",
+      "side": "L",
+      "image_npy": "train\\wd0012_ps_L_img.npy",
+      "mask_npy": "train\\wd0012_ps_L_mask.npy",
+      "roi_shape": [
+        147,
+        153,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0012_ps",
+      "side": "R",
+      "image_npy": "train\\wd0012_ps_R_img.npy",
+      "mask_npy": "train\\wd0012_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        173,
+        111
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0013_ps",
+      "side": "L",
+      "image_npy": "train\\wd0013_ps_L_img.npy",
+      "mask_npy": "train\\wd0013_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        149,
+        90
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0013_ps",
+      "side": "R",
+      "image_npy": "train\\wd0013_ps_R_img.npy",
+      "mask_npy": "train\\wd0013_ps_R_mask.npy",
+      "roi_shape": [
+        136,
+        136,
+        100
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 683
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0015_ps",
+      "side": "L",
+      "image_npy": "train\\wd0015_ps_L_img.npy",
+      "mask_npy": "train\\wd0015_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        137,
+        133
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0015_ps",
+      "side": "R",
+      "image_npy": "train\\wd0015_ps_R_img.npy",
+      "mask_npy": "train\\wd0015_ps_R_mask.npy",
+      "roi_shape": [
+        160,
+        160,
+        136
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3150
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0018_ps",
+      "side": "L",
+      "image_npy": "train\\wd0018_ps_L_img.npy",
+      "mask_npy": "train\\wd0018_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        166,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 982
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0018_ps",
+      "side": "R",
+      "image_npy": "train\\wd0018_ps_R_img.npy",
+      "mask_npy": "train\\wd0018_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        152,
+        107
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0019_ps",
+      "side": "L",
+      "image_npy": "train\\wd0019_ps_L_img.npy",
+      "mask_npy": "train\\wd0019_ps_L_mask.npy",
+      "roi_shape": [
+        123,
+        116,
+        95
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 38
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0019_ps",
+      "side": "R",
+      "image_npy": "train\\wd0019_ps_R_img.npy",
+      "mask_npy": "train\\wd0019_ps_R_mask.npy",
+      "roi_shape": [
+        151,
+        165,
+        102
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 15959
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0021_ps",
+      "side": "single",
+      "image_npy": "train\\wd0021_ps_single_img.npy",
+      "mask_npy": "train\\wd0021_ps_single_mask.npy",
+      "roi_shape": [
+        173,
+        171,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0022_ps",
+      "side": "L",
+      "image_npy": "train\\wd0022_ps_L_img.npy",
+      "mask_npy": "train\\wd0022_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        181,
+        124
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0022_ps",
+      "side": "R",
+      "image_npy": "train\\wd0022_ps_R_img.npy",
+      "mask_npy": "train\\wd0022_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        133,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0023_ps",
+      "side": "L",
+      "image_npy": "train\\wd0023_ps_L_img.npy",
+      "mask_npy": "train\\wd0023_ps_L_mask.npy",
+      "roi_shape": [
+        161,
+        172,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0023_ps",
+      "side": "R",
+      "image_npy": "train\\wd0023_ps_R_img.npy",
+      "mask_npy": "train\\wd0023_ps_R_mask.npy",
+      "roi_shape": [
+        124,
+        139,
+        87
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0024_ps",
+      "side": "L",
+      "image_npy": "train\\wd0024_ps_L_img.npy",
+      "mask_npy": "train\\wd0024_ps_L_mask.npy",
+      "roi_shape": [
+        137,
+        130,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0024_ps",
+      "side": "R",
+      "image_npy": "train\\wd0024_ps_R_img.npy",
+      "mask_npy": "train\\wd0024_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        141,
+        121
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0025_ps",
+      "side": "L",
+      "image_npy": "train\\wd0025_ps_L_img.npy",
+      "mask_npy": "train\\wd0025_ps_L_mask.npy",
+      "roi_shape": [
+        137,
+        150,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0025_ps",
+      "side": "R",
+      "image_npy": "train\\wd0025_ps_R_img.npy",
+      "mask_npy": "train\\wd0025_ps_R_mask.npy",
+      "roi_shape": [
+        142,
+        141,
+        107
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0026_ps",
+      "side": "L",
+      "image_npy": "train\\wd0026_ps_L_img.npy",
+      "mask_npy": "train\\wd0026_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        133,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0026_ps",
+      "side": "R",
+      "image_npy": "train\\wd0026_ps_R_img.npy",
+      "mask_npy": "train\\wd0026_ps_R_mask.npy",
+      "roi_shape": [
+        128,
+        136,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0027_ps",
+      "side": "L",
+      "image_npy": "train\\wd0027_ps_L_img.npy",
+      "mask_npy": "train\\wd0027_ps_L_mask.npy",
+      "roi_shape": [
+        130,
+        125,
+        101
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 87
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0027_ps",
+      "side": "R",
+      "image_npy": "train\\wd0027_ps_R_img.npy",
+      "mask_npy": "train\\wd0027_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        152,
+        115
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0028_ps",
+      "side": "L",
+      "image_npy": "train\\wd0028_ps_L_img.npy",
+      "mask_npy": "train\\wd0028_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        140,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0028_ps",
+      "side": "R",
+      "image_npy": "train\\wd0028_ps_R_img.npy",
+      "mask_npy": "train\\wd0028_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        142,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 112
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0029_ps",
+      "side": "single",
+      "image_npy": "train\\wd0029_ps_single_img.npy",
+      "mask_npy": "train\\wd0029_ps_single_mask.npy",
+      "roi_shape": [
+        151,
+        147,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1704
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0030_ps",
+      "side": "L",
+      "image_npy": "train\\wd0030_ps_L_img.npy",
+      "mask_npy": "train\\wd0030_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        160,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1948
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0030_ps",
+      "side": "R",
+      "image_npy": "train\\wd0030_ps_R_img.npy",
+      "mask_npy": "train\\wd0030_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        140,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0031_ps",
+      "side": "L",
+      "image_npy": "train\\wd0031_ps_L_img.npy",
+      "mask_npy": "train\\wd0031_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        146,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3838
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0031_ps",
+      "side": "R",
+      "image_npy": "train\\wd0031_ps_R_img.npy",
+      "mask_npy": "train\\wd0031_ps_R_mask.npy",
+      "roi_shape": [
+        156,
+        148,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0032_ps",
+      "side": "L",
+      "image_npy": "train\\wd0032_ps_L_img.npy",
+      "mask_npy": "train\\wd0032_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        193,
+        130
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0032_ps",
+      "side": "R",
+      "image_npy": "train\\wd0032_ps_R_img.npy",
+      "mask_npy": "train\\wd0032_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        151,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0033_ps",
+      "side": "L",
+      "image_npy": "train\\wd0033_ps_L_img.npy",
+      "mask_npy": "train\\wd0033_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        141,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 236
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0033_ps",
+      "side": "R",
+      "image_npy": "train\\wd0033_ps_R_img.npy",
+      "mask_npy": "train\\wd0033_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        151,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0034_ps",
+      "side": "L",
+      "image_npy": "train\\wd0034_ps_L_img.npy",
+      "mask_npy": "train\\wd0034_ps_L_mask.npy",
+      "roi_shape": [
+        180,
+        162,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9994
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0034_ps",
+      "side": "R",
+      "image_npy": "train\\wd0034_ps_R_img.npy",
+      "mask_npy": "train\\wd0034_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        157,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5344
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0036_ps",
+      "side": "L",
+      "image_npy": "train\\wd0036_ps_L_img.npy",
+      "mask_npy": "train\\wd0036_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        135,
+        92
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 960
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0036_ps",
+      "side": "R",
+      "image_npy": "train\\wd0036_ps_R_img.npy",
+      "mask_npy": "train\\wd0036_ps_R_mask.npy",
+      "roi_shape": [
+        132,
+        156,
+        100
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 32
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0038_ps",
+      "side": "L",
+      "image_npy": "train\\wd0038_ps_L_img.npy",
+      "mask_npy": "train\\wd0038_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        165,
+        107
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4396
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0038_ps",
+      "side": "R",
+      "image_npy": "train\\wd0038_ps_R_img.npy",
+      "mask_npy": "train\\wd0038_ps_R_mask.npy",
+      "roi_shape": [
+        175,
+        160,
+        111
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0039_ps",
+      "side": "L",
+      "image_npy": "train\\wd0039_ps_L_img.npy",
+      "mask_npy": "train\\wd0039_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        144,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 188
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0039_ps",
+      "side": "R",
+      "image_npy": "train\\wd0039_ps_R_img.npy",
+      "mask_npy": "train\\wd0039_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        147,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0042_ps",
+      "side": "L",
+      "image_npy": "train\\wd0042_ps_L_img.npy",
+      "mask_npy": "train\\wd0042_ps_L_mask.npy",
+      "roi_shape": [
+        201,
+        221,
+        150
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10982
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0042_ps",
+      "side": "R",
+      "image_npy": "train\\wd0042_ps_R_img.npy",
+      "mask_npy": "train\\wd0042_ps_R_mask.npy",
+      "roi_shape": [
+        194,
+        214,
+        164
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 47172
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0044_ps",
+      "side": "L",
+      "image_npy": "train\\wd0044_ps_L_img.npy",
+      "mask_npy": "train\\wd0044_ps_L_mask.npy",
+      "roi_shape": [
+        158,
+        142,
+        103
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3060
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0044_ps",
+      "side": "R",
+      "image_npy": "train\\wd0044_ps_R_img.npy",
+      "mask_npy": "train\\wd0044_ps_R_mask.npy",
+      "roi_shape": [
+        144,
+        158,
+        115
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0045_ps",
+      "side": "L",
+      "image_npy": "train\\wd0045_ps_L_img.npy",
+      "mask_npy": "train\\wd0045_ps_L_mask.npy",
+      "roi_shape": [
+        179,
+        156,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 30277
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0045_ps",
+      "side": "R",
+      "image_npy": "train\\wd0045_ps_R_img.npy",
+      "mask_npy": "train\\wd0045_ps_R_mask.npy",
+      "roi_shape": [
+        176,
+        190,
+        138
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 138954
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0047_ps",
+      "side": "L",
+      "image_npy": "train\\wd0047_ps_L_img.npy",
+      "mask_npy": "train\\wd0047_ps_L_mask.npy",
+      "roi_shape": [
+        125,
+        126,
+        100
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2650
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0047_ps",
+      "side": "R",
+      "image_npy": "train\\wd0047_ps_R_img.npy",
+      "mask_npy": "train\\wd0047_ps_R_mask.npy",
+      "roi_shape": [
+        163,
+        150,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2106
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0049_ps",
+      "side": "L",
+      "image_npy": "train\\wd0049_ps_L_img.npy",
+      "mask_npy": "train\\wd0049_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        166,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0049_ps",
+      "side": "R",
+      "image_npy": "train\\wd0049_ps_R_img.npy",
+      "mask_npy": "train\\wd0049_ps_R_mask.npy",
+      "roi_shape": [
+        130,
+        136,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 129
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0050_ps",
+      "side": "L",
+      "image_npy": "train\\wd0050_ps_L_img.npy",
+      "mask_npy": "train\\wd0050_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        139,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0050_ps",
+      "side": "R",
+      "image_npy": "train\\wd0050_ps_R_img.npy",
+      "mask_npy": "train\\wd0050_ps_R_mask.npy",
+      "roi_shape": [
+        154,
+        195,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 62903
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0051_ps",
+      "side": "L",
+      "image_npy": "train\\wd0051_ps_L_img.npy",
+      "mask_npy": "train\\wd0051_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        145,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0051_ps",
+      "side": "R",
+      "image_npy": "train\\wd0051_ps_R_img.npy",
+      "mask_npy": "train\\wd0051_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        147,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1520
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0052_ps",
+      "side": "L",
+      "image_npy": "train\\wd0052_ps_L_img.npy",
+      "mask_npy": "train\\wd0052_ps_L_mask.npy",
+      "roi_shape": [
+        172,
+        178,
+        126
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 28916
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0052_ps",
+      "side": "R",
+      "image_npy": "train\\wd0052_ps_R_img.npy",
+      "mask_npy": "train\\wd0052_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        148,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 394
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0054_ps",
+      "side": "L",
+      "image_npy": "train\\wd0054_ps_L_img.npy",
+      "mask_npy": "train\\wd0054_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        146,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 364
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0054_ps",
+      "side": "R",
+      "image_npy": "train\\wd0054_ps_R_img.npy",
+      "mask_npy": "train\\wd0054_ps_R_mask.npy",
+      "roi_shape": [
+        158,
+        142,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0056_ps",
+      "side": "L",
+      "image_npy": "train\\wd0056_ps_L_img.npy",
+      "mask_npy": "train\\wd0056_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        143,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0056_ps",
+      "side": "R",
+      "image_npy": "train\\wd0056_ps_R_img.npy",
+      "mask_npy": "train\\wd0056_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        135,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0057_ps",
+      "side": "L",
+      "image_npy": "train\\wd0057_ps_L_img.npy",
+      "mask_npy": "train\\wd0057_ps_L_mask.npy",
+      "roi_shape": [
+        133,
+        138,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1715
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0057_ps",
+      "side": "R",
+      "image_npy": "train\\wd0057_ps_R_img.npy",
+      "mask_npy": "train\\wd0057_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        144,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 39307
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0058_ps",
+      "side": "L",
+      "image_npy": "train\\wd0058_ps_L_img.npy",
+      "mask_npy": "train\\wd0058_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        151,
+        102
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3340
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0058_ps",
+      "side": "R",
+      "image_npy": "train\\wd0058_ps_R_img.npy",
+      "mask_npy": "train\\wd0058_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        164,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0059_ps",
+      "side": "L",
+      "image_npy": "train\\wd0059_ps_L_img.npy",
+      "mask_npy": "train\\wd0059_ps_L_mask.npy",
+      "roi_shape": [
+        199,
+        152,
+        129
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 16424
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0059_ps",
+      "side": "R",
+      "image_npy": "train\\wd0059_ps_R_img.npy",
+      "mask_npy": "train\\wd0059_ps_R_mask.npy",
+      "roi_shape": [
+        181,
+        160,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 484
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0060_ps",
+      "side": "L",
+      "image_npy": "train\\wd0060_ps_L_img.npy",
+      "mask_npy": "train\\wd0060_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        134,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 15469
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0060_ps",
+      "side": "R",
+      "image_npy": "train\\wd0060_ps_R_img.npy",
+      "mask_npy": "train\\wd0060_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        138,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0062_ps",
+      "side": "single",
+      "image_npy": "train\\wd0062_ps_single_img.npy",
+      "mask_npy": "train\\wd0062_ps_single_mask.npy",
+      "roi_shape": [
+        181,
+        155,
+        149
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 991
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0063_ps",
+      "side": "L",
+      "image_npy": "train\\wd0063_ps_L_img.npy",
+      "mask_npy": "train\\wd0063_ps_L_mask.npy",
+      "roi_shape": [
+        152,
+        158,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0063_ps",
+      "side": "R",
+      "image_npy": "train\\wd0063_ps_R_img.npy",
+      "mask_npy": "train\\wd0063_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        143,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 551
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0064_ps",
+      "side": "L",
+      "image_npy": "train\\wd0064_ps_L_img.npy",
+      "mask_npy": "train\\wd0064_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        177,
+        141
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0064_ps",
+      "side": "R",
+      "image_npy": "train\\wd0064_ps_R_img.npy",
+      "mask_npy": "train\\wd0064_ps_R_mask.npy",
+      "roi_shape": [
+        114,
+        114,
+        95
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3254
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0065_ps",
+      "side": "L",
+      "image_npy": "train\\wd0065_ps_L_img.npy",
+      "mask_npy": "train\\wd0065_ps_L_mask.npy",
+      "roi_shape": [
+        193,
+        191,
+        130
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 954
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0065_ps",
+      "side": "R",
+      "image_npy": "train\\wd0065_ps_R_img.npy",
+      "mask_npy": "train\\wd0065_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        144,
+        130
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0068_ps",
+      "side": "L",
+      "image_npy": "train\\wd0068_ps_L_img.npy",
+      "mask_npy": "train\\wd0068_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        145,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0068_ps",
+      "side": "R",
+      "image_npy": "train\\wd0068_ps_R_img.npy",
+      "mask_npy": "train\\wd0068_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        147,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0069_ps",
+      "side": "L",
+      "image_npy": "train\\wd0069_ps_L_img.npy",
+      "mask_npy": "train\\wd0069_ps_L_mask.npy",
+      "roi_shape": [
+        169,
+        136,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3818
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0069_ps",
+      "side": "R",
+      "image_npy": "train\\wd0069_ps_R_img.npy",
+      "mask_npy": "train\\wd0069_ps_R_mask.npy",
+      "roi_shape": [
+        167,
+        149,
+        111
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0075_ps",
+      "side": "L",
+      "image_npy": "train\\wd0075_ps_L_img.npy",
+      "mask_npy": "train\\wd0075_ps_L_mask.npy",
+      "roi_shape": [
+        198,
+        175,
+        132
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0075_ps",
+      "side": "R",
+      "image_npy": "train\\wd0075_ps_R_img.npy",
+      "mask_npy": "train\\wd0075_ps_R_mask.npy",
+      "roi_shape": [
+        163,
+        155,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0076_ps",
+      "side": "L",
+      "image_npy": "train\\wd0076_ps_L_img.npy",
+      "mask_npy": "train\\wd0076_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        134,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 74
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0076_ps",
+      "side": "R",
+      "image_npy": "train\\wd0076_ps_R_img.npy",
+      "mask_npy": "train\\wd0076_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        135,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 30
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0077_ps",
+      "side": "L",
+      "image_npy": "train\\wd0077_ps_L_img.npy",
+      "mask_npy": "train\\wd0077_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        136,
+        102
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6142
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0077_ps",
+      "side": "R",
+      "image_npy": "train\\wd0077_ps_R_img.npy",
+      "mask_npy": "train\\wd0077_ps_R_mask.npy",
+      "roi_shape": [
+        142,
+        149,
+        96
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 350
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0078_ps",
+      "side": "L",
+      "image_npy": "train\\wd0078_ps_L_img.npy",
+      "mask_npy": "train\\wd0078_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        163,
+        109
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1409
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0078_ps",
+      "side": "R",
+      "image_npy": "train\\wd0078_ps_R_img.npy",
+      "mask_npy": "train\\wd0078_ps_R_mask.npy",
+      "roi_shape": [
+        141,
+        150,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0081_ps",
+      "side": "L",
+      "image_npy": "train\\wd0081_ps_L_img.npy",
+      "mask_npy": "train\\wd0081_ps_L_mask.npy",
+      "roi_shape": [
+        130,
+        130,
+        100
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0081_ps",
+      "side": "R",
+      "image_npy": "train\\wd0081_ps_R_img.npy",
+      "mask_npy": "train\\wd0081_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        165,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2576
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0082_ps",
+      "side": "L",
+      "image_npy": "train\\wd0082_ps_L_img.npy",
+      "mask_npy": "train\\wd0082_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        142,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0082_ps",
+      "side": "R",
+      "image_npy": "train\\wd0082_ps_R_img.npy",
+      "mask_npy": "train\\wd0082_ps_R_mask.npy",
+      "roi_shape": [
+        138,
+        131,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0083_ps",
+      "side": "L",
+      "image_npy": "train\\wd0083_ps_L_img.npy",
+      "mask_npy": "train\\wd0083_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        149,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5832
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0083_ps",
+      "side": "R",
+      "image_npy": "train\\wd0083_ps_R_img.npy",
+      "mask_npy": "train\\wd0083_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        162,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0084_ps",
+      "side": "L",
+      "image_npy": "train\\wd0084_ps_L_img.npy",
+      "mask_npy": "train\\wd0084_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        150,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11816
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0084_ps",
+      "side": "R",
+      "image_npy": "train\\wd0084_ps_R_img.npy",
+      "mask_npy": "train\\wd0084_ps_R_mask.npy",
+      "roi_shape": [
+        166,
+        159,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0085_ps",
+      "side": "L",
+      "image_npy": "train\\wd0085_ps_L_img.npy",
+      "mask_npy": "train\\wd0085_ps_L_mask.npy",
+      "roi_shape": [
+        131,
+        115,
+        109
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0085_ps",
+      "side": "R",
+      "image_npy": "train\\wd0085_ps_R_img.npy",
+      "mask_npy": "train\\wd0085_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        147,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0086_ps",
+      "side": "L",
+      "image_npy": "train\\wd0086_ps_L_img.npy",
+      "mask_npy": "train\\wd0086_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        162,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2282
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0086_ps",
+      "side": "R",
+      "image_npy": "train\\wd0086_ps_R_img.npy",
+      "mask_npy": "train\\wd0086_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        156,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0087_ps",
+      "side": "L",
+      "image_npy": "train\\wd0087_ps_L_img.npy",
+      "mask_npy": "train\\wd0087_ps_L_mask.npy",
+      "roi_shape": [
+        151,
+        134,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 131
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0087_ps",
+      "side": "R",
+      "image_npy": "train\\wd0087_ps_R_img.npy",
+      "mask_npy": "train\\wd0087_ps_R_mask.npy",
+      "roi_shape": [
+        170,
+        153,
+        130
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12787
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0088_ps",
+      "side": "L",
+      "image_npy": "train\\wd0088_ps_L_img.npy",
+      "mask_npy": "train\\wd0088_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        143,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6852
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0088_ps",
+      "side": "R",
+      "image_npy": "train\\wd0088_ps_R_img.npy",
+      "mask_npy": "train\\wd0088_ps_R_mask.npy",
+      "roi_shape": [
+        134,
+        137,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 772
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0089_ps",
+      "side": "L",
+      "image_npy": "train\\wd0089_ps_L_img.npy",
+      "mask_npy": "train\\wd0089_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        141,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1156
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0089_ps",
+      "side": "R",
+      "image_npy": "train\\wd0089_ps_R_img.npy",
+      "mask_npy": "train\\wd0089_ps_R_mask.npy",
+      "roi_shape": [
+        146,
+        120,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0090_ps",
+      "side": "L",
+      "image_npy": "train\\wd0090_ps_L_img.npy",
+      "mask_npy": "train\\wd0090_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        138,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0090_ps",
+      "side": "R",
+      "image_npy": "train\\wd0090_ps_R_img.npy",
+      "mask_npy": "train\\wd0090_ps_R_mask.npy",
+      "roi_shape": [
+        157,
+        130,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0092_ps",
+      "side": "L",
+      "image_npy": "train\\wd0092_ps_L_img.npy",
+      "mask_npy": "train\\wd0092_ps_L_mask.npy",
+      "roi_shape": [
+        152,
+        160,
+        102
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0092_ps",
+      "side": "R",
+      "image_npy": "train\\wd0092_ps_R_img.npy",
+      "mask_npy": "train\\wd0092_ps_R_mask.npy",
+      "roi_shape": [
+        144,
+        156,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0093_ps",
+      "side": "L",
+      "image_npy": "train\\wd0093_ps_L_img.npy",
+      "mask_npy": "train\\wd0093_ps_L_mask.npy",
+      "roi_shape": [
+        156,
+        139,
+        134
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0093_ps",
+      "side": "R",
+      "image_npy": "train\\wd0093_ps_R_img.npy",
+      "mask_npy": "train\\wd0093_ps_R_mask.npy",
+      "roi_shape": [
+        136,
+        147,
+        126
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0094_ps",
+      "side": "L",
+      "image_npy": "train\\wd0094_ps_L_img.npy",
+      "mask_npy": "train\\wd0094_ps_L_mask.npy",
+      "roi_shape": [
+        152,
+        148,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0094_ps",
+      "side": "R",
+      "image_npy": "train\\wd0094_ps_R_img.npy",
+      "mask_npy": "train\\wd0094_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        181,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0095_ps",
+      "side": "L",
+      "image_npy": "train\\wd0095_ps_L_img.npy",
+      "mask_npy": "train\\wd0095_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        141,
+        124
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0095_ps",
+      "side": "R",
+      "image_npy": "train\\wd0095_ps_R_img.npy",
+      "mask_npy": "train\\wd0095_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        158,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 572
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0096_ps",
+      "side": "L",
+      "image_npy": "train\\wd0096_ps_L_img.npy",
+      "mask_npy": "train\\wd0096_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        143,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0096_ps",
+      "side": "R",
+      "image_npy": "train\\wd0096_ps_R_img.npy",
+      "mask_npy": "train\\wd0096_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        144,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0099_ps",
+      "side": "L",
+      "image_npy": "train\\wd0099_ps_L_img.npy",
+      "mask_npy": "train\\wd0099_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        134,
+        125
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0099_ps",
+      "side": "R",
+      "image_npy": "train\\wd0099_ps_R_img.npy",
+      "mask_npy": "train\\wd0099_ps_R_mask.npy",
+      "roi_shape": [
+        161,
+        163,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3529
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0100_ps",
+      "side": "L",
+      "image_npy": "train\\wd0100_ps_L_img.npy",
+      "mask_npy": "train\\wd0100_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        148,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 139
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0100_ps",
+      "side": "R",
+      "image_npy": "train\\wd0100_ps_R_img.npy",
+      "mask_npy": "train\\wd0100_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        141,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 34976
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0101_ps",
+      "side": "L",
+      "image_npy": "train\\wd0101_ps_L_img.npy",
+      "mask_npy": "train\\wd0101_ps_L_mask.npy",
+      "roi_shape": [
+        170,
+        129,
+        138
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0101_ps",
+      "side": "R",
+      "image_npy": "train\\wd0101_ps_R_img.npy",
+      "mask_npy": "train\\wd0101_ps_R_mask.npy",
+      "roi_shape": [
+        175,
+        139,
+        126
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0102_ps",
+      "side": "L",
+      "image_npy": "train\\wd0102_ps_L_img.npy",
+      "mask_npy": "train\\wd0102_ps_L_mask.npy",
+      "roi_shape": [
+        147,
+        126,
+        122
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0102_ps",
+      "side": "R",
+      "image_npy": "train\\wd0102_ps_R_img.npy",
+      "mask_npy": "train\\wd0102_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        164,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 492
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0103_ps",
+      "side": "L",
+      "image_npy": "train\\wd0103_ps_L_img.npy",
+      "mask_npy": "train\\wd0103_ps_L_mask.npy",
+      "roi_shape": [
+        168,
+        146,
+        130
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0103_ps",
+      "side": "R",
+      "image_npy": "train\\wd0103_ps_R_img.npy",
+      "mask_npy": "train\\wd0103_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        197,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2006
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0104_ps",
+      "side": "L",
+      "image_npy": "train\\wd0104_ps_L_img.npy",
+      "mask_npy": "train\\wd0104_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        123,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0104_ps",
+      "side": "R",
+      "image_npy": "train\\wd0104_ps_R_img.npy",
+      "mask_npy": "train\\wd0104_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        144,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 19650
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0105_ps",
+      "side": "L",
+      "image_npy": "train\\wd0105_ps_L_img.npy",
+      "mask_npy": "train\\wd0105_ps_L_mask.npy",
+      "roi_shape": [
+        132,
+        163,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 52
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0105_ps",
+      "side": "R",
+      "image_npy": "train\\wd0105_ps_R_img.npy",
+      "mask_npy": "train\\wd0105_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        148,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 302
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0108_ps",
+      "side": "L",
+      "image_npy": "train\\wd0108_ps_L_img.npy",
+      "mask_npy": "train\\wd0108_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        144,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 564
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0108_ps",
+      "side": "R",
+      "image_npy": "train\\wd0108_ps_R_img.npy",
+      "mask_npy": "train\\wd0108_ps_R_mask.npy",
+      "roi_shape": [
+        131,
+        162,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0110_ps",
+      "side": "L",
+      "image_npy": "train\\wd0110_ps_L_img.npy",
+      "mask_npy": "train\\wd0110_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        150,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4438
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0110_ps",
+      "side": "R",
+      "image_npy": "train\\wd0110_ps_R_img.npy",
+      "mask_npy": "train\\wd0110_ps_R_mask.npy",
+      "roi_shape": [
+        160,
+        135,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 782
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0111_ps",
+      "side": "L",
+      "image_npy": "train\\wd0111_ps_L_img.npy",
+      "mask_npy": "train\\wd0111_ps_L_mask.npy",
+      "roi_shape": [
+        128,
+        135,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 877
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0111_ps",
+      "side": "R",
+      "image_npy": "train\\wd0111_ps_R_img.npy",
+      "mask_npy": "train\\wd0111_ps_R_mask.npy",
+      "roi_shape": [
+        128,
+        119,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0113_ps",
+      "side": "L",
+      "image_npy": "train\\wd0113_ps_L_img.npy",
+      "mask_npy": "train\\wd0113_ps_L_mask.npy",
+      "roi_shape": [
+        169,
+        143,
+        127
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 989
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0113_ps",
+      "side": "R",
+      "image_npy": "train\\wd0113_ps_R_img.npy",
+      "mask_npy": "train\\wd0113_ps_R_mask.npy",
+      "roi_shape": [
+        207,
+        245,
+        164
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 102954
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0114_ps",
+      "side": "L",
+      "image_npy": "train\\wd0114_ps_L_img.npy",
+      "mask_npy": "train\\wd0114_ps_L_mask.npy",
+      "roi_shape": [
+        168,
+        143,
+        126
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0114_ps",
+      "side": "R",
+      "image_npy": "train\\wd0114_ps_R_img.npy",
+      "mask_npy": "train\\wd0114_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        181,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2606
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0115_ps",
+      "side": "L",
+      "image_npy": "train\\wd0115_ps_L_img.npy",
+      "mask_npy": "train\\wd0115_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        149,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7276
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0115_ps",
+      "side": "R",
+      "image_npy": "train\\wd0115_ps_R_img.npy",
+      "mask_npy": "train\\wd0115_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        125,
+        102
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 20
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0117_ps",
+      "side": "L",
+      "image_npy": "train\\wd0117_ps_L_img.npy",
+      "mask_npy": "train\\wd0117_ps_L_mask.npy",
+      "roi_shape": [
+        135,
+        125,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8464
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0117_ps",
+      "side": "R",
+      "image_npy": "train\\wd0117_ps_R_img.npy",
+      "mask_npy": "train\\wd0117_ps_R_mask.npy",
+      "roi_shape": [
+        141,
+        131,
+        113
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3469
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0118_ps",
+      "side": "single",
+      "image_npy": "train\\wd0118_ps_single_img.npy",
+      "mask_npy": "train\\wd0118_ps_single_mask.npy",
+      "roi_shape": [
+        166,
+        134,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 26161
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0120_ps",
+      "side": "L",
+      "image_npy": "train\\wd0120_ps_L_img.npy",
+      "mask_npy": "train\\wd0120_ps_L_mask.npy",
+      "roi_shape": [
+        159,
+        142,
+        111
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10005
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0120_ps",
+      "side": "R",
+      "image_npy": "train\\wd0120_ps_R_img.npy",
+      "mask_npy": "train\\wd0120_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        162,
+        107
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 32934
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0123_ps",
+      "side": "L",
+      "image_npy": "train\\wd0123_ps_L_img.npy",
+      "mask_npy": "train\\wd0123_ps_L_mask.npy",
+      "roi_shape": [
+        129,
+        129,
+        97
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 153
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0123_ps",
+      "side": "R",
+      "image_npy": "train\\wd0123_ps_R_img.npy",
+      "mask_npy": "train\\wd0123_ps_R_mask.npy",
+      "roi_shape": [
+        142,
+        149,
+        121
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11553
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0125_ps",
+      "side": "L",
+      "image_npy": "train\\wd0125_ps_L_img.npy",
+      "mask_npy": "train\\wd0125_ps_L_mask.npy",
+      "roi_shape": [
+        137,
+        130,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0125_ps",
+      "side": "R",
+      "image_npy": "train\\wd0125_ps_R_img.npy",
+      "mask_npy": "train\\wd0125_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        165,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 496
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0126_ps",
+      "side": "L",
+      "image_npy": "train\\wd0126_ps_L_img.npy",
+      "mask_npy": "train\\wd0126_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        142,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0126_ps",
+      "side": "R",
+      "image_npy": "train\\wd0126_ps_R_img.npy",
+      "mask_npy": "train\\wd0126_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        146,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3780
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0127_ps",
+      "side": "L",
+      "image_npy": "train\\wd0127_ps_L_img.npy",
+      "mask_npy": "train\\wd0127_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        148,
+        126
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5543
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0127_ps",
+      "side": "R",
+      "image_npy": "train\\wd0127_ps_R_img.npy",
+      "mask_npy": "train\\wd0127_ps_R_mask.npy",
+      "roi_shape": [
+        149,
+        147,
+        105
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0128_ps",
+      "side": "L",
+      "image_npy": "train\\wd0128_ps_L_img.npy",
+      "mask_npy": "train\\wd0128_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        154,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 38716
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0128_ps",
+      "side": "R",
+      "image_npy": "train\\wd0128_ps_R_img.npy",
+      "mask_npy": "train\\wd0128_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        186,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 62901
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0129_ps",
+      "side": "L",
+      "image_npy": "train\\wd0129_ps_L_img.npy",
+      "mask_npy": "train\\wd0129_ps_L_mask.npy",
+      "roi_shape": [
+        130,
+        122,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 17182
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0129_ps",
+      "side": "R",
+      "image_npy": "train\\wd0129_ps_R_img.npy",
+      "mask_npy": "train\\wd0129_ps_R_mask.npy",
+      "roi_shape": [
+        141,
+        157,
+        105
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0131_ps",
+      "side": "L",
+      "image_npy": "train\\wd0131_ps_L_img.npy",
+      "mask_npy": "train\\wd0131_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        153,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 448
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0131_ps",
+      "side": "R",
+      "image_npy": "train\\wd0131_ps_R_img.npy",
+      "mask_npy": "train\\wd0131_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        147,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 66
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0133_ps",
+      "side": "L",
+      "image_npy": "train\\wd0133_ps_L_img.npy",
+      "mask_npy": "train\\wd0133_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        134,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0133_ps",
+      "side": "R",
+      "image_npy": "train\\wd0133_ps_R_img.npy",
+      "mask_npy": "train\\wd0133_ps_R_mask.npy",
+      "roi_shape": [
+        146,
+        140,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0134_ps",
+      "side": "L",
+      "image_npy": "train\\wd0134_ps_L_img.npy",
+      "mask_npy": "train\\wd0134_ps_L_mask.npy",
+      "roi_shape": [
+        161,
+        167,
+        126
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0134_ps",
+      "side": "R",
+      "image_npy": "train\\wd0134_ps_R_img.npy",
+      "mask_npy": "train\\wd0134_ps_R_mask.npy",
+      "roi_shape": [
+        165,
+        171,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1320
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0135_ps",
+      "side": "L",
+      "image_npy": "train\\wd0135_ps_L_img.npy",
+      "mask_npy": "train\\wd0135_ps_L_mask.npy",
+      "roi_shape": [
+        183,
+        173,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2410
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0135_ps",
+      "side": "R",
+      "image_npy": "train\\wd0135_ps_R_img.npy",
+      "mask_npy": "train\\wd0135_ps_R_mask.npy",
+      "roi_shape": [
+        188,
+        210,
+        143
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6092
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0136_ps",
+      "side": "L",
+      "image_npy": "train\\wd0136_ps_L_img.npy",
+      "mask_npy": "train\\wd0136_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        155,
+        134
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0136_ps",
+      "side": "R",
+      "image_npy": "train\\wd0136_ps_R_img.npy",
+      "mask_npy": "train\\wd0136_ps_R_mask.npy",
+      "roi_shape": [
+        161,
+        164,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0137_ps",
+      "side": "L",
+      "image_npy": "train\\wd0137_ps_L_img.npy",
+      "mask_npy": "train\\wd0137_ps_L_mask.npy",
+      "roi_shape": [
+        169,
+        158,
+        121
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0137_ps",
+      "side": "R",
+      "image_npy": "train\\wd0137_ps_R_img.npy",
+      "mask_npy": "train\\wd0137_ps_R_mask.npy",
+      "roi_shape": [
+        244,
+        265,
+        166
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0138_ps",
+      "side": "L",
+      "image_npy": "train\\wd0138_ps_L_img.npy",
+      "mask_npy": "train\\wd0138_ps_L_mask.npy",
+      "roi_shape": [
+        179,
+        176,
+        131
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9738
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0138_ps",
+      "side": "R",
+      "image_npy": "train\\wd0138_ps_R_img.npy",
+      "mask_npy": "train\\wd0138_ps_R_mask.npy",
+      "roi_shape": [
+        171,
+        157,
+        135
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2271
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0140_ps",
+      "side": "L",
+      "image_npy": "train\\wd0140_ps_L_img.npy",
+      "mask_npy": "train\\wd0140_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        143,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0140_ps",
+      "side": "R",
+      "image_npy": "train\\wd0140_ps_R_img.npy",
+      "mask_npy": "train\\wd0140_ps_R_mask.npy",
+      "roi_shape": [
+        131,
+        135,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3600
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0142_ps",
+      "side": "L",
+      "image_npy": "train\\wd0142_ps_L_img.npy",
+      "mask_npy": "train\\wd0142_ps_L_mask.npy",
+      "roi_shape": [
+        171,
+        154,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 251
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0142_ps",
+      "side": "R",
+      "image_npy": "train\\wd0142_ps_R_img.npy",
+      "mask_npy": "train\\wd0142_ps_R_mask.npy",
+      "roi_shape": [
+        185,
+        195,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0143_ps",
+      "side": "L",
+      "image_npy": "train\\wd0143_ps_L_img.npy",
+      "mask_npy": "train\\wd0143_ps_L_mask.npy",
+      "roi_shape": [
+        156,
+        155,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 778
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0143_ps",
+      "side": "R",
+      "image_npy": "train\\wd0143_ps_R_img.npy",
+      "mask_npy": "train\\wd0143_ps_R_mask.npy",
+      "roi_shape": [
+        135,
+        143,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7136
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0144_ps",
+      "side": "single",
+      "image_npy": "train\\wd0144_ps_single_img.npy",
+      "mask_npy": "train\\wd0144_ps_single_mask.npy",
+      "roi_shape": [
+        152,
+        140,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0145_ps",
+      "side": "L",
+      "image_npy": "train\\wd0145_ps_L_img.npy",
+      "mask_npy": "train\\wd0145_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        149,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 15207
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0145_ps",
+      "side": "R",
+      "image_npy": "train\\wd0145_ps_R_img.npy",
+      "mask_npy": "train\\wd0145_ps_R_mask.npy",
+      "roi_shape": [
+        157,
+        144,
+        127
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18361
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0146_ps",
+      "side": "L",
+      "image_npy": "train\\wd0146_ps_L_img.npy",
+      "mask_npy": "train\\wd0146_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        156,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0146_ps",
+      "side": "R",
+      "image_npy": "train\\wd0146_ps_R_img.npy",
+      "mask_npy": "train\\wd0146_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        146,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0147_ps",
+      "side": "L",
+      "image_npy": "train\\wd0147_ps_L_img.npy",
+      "mask_npy": "train\\wd0147_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        140,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0147_ps",
+      "side": "R",
+      "image_npy": "train\\wd0147_ps_R_img.npy",
+      "mask_npy": "train\\wd0147_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        161,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0148_ps",
+      "side": "L",
+      "image_npy": "train\\wd0148_ps_L_img.npy",
+      "mask_npy": "train\\wd0148_ps_L_mask.npy",
+      "roi_shape": [
+        110,
+        97,
+        78
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0148_ps",
+      "side": "R",
+      "image_npy": "train\\wd0148_ps_R_img.npy",
+      "mask_npy": "train\\wd0148_ps_R_mask.npy",
+      "roi_shape": [
+        101,
+        96,
+        78
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0149_ps",
+      "side": "L",
+      "image_npy": "train\\wd0149_ps_L_img.npy",
+      "mask_npy": "train\\wd0149_ps_L_mask.npy",
+      "roi_shape": [
+        154,
+        149,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10076
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0149_ps",
+      "side": "R",
+      "image_npy": "train\\wd0149_ps_R_img.npy",
+      "mask_npy": "train\\wd0149_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        152,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7026
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0150_ps",
+      "side": "L",
+      "image_npy": "train\\wd0150_ps_L_img.npy",
+      "mask_npy": "train\\wd0150_ps_L_mask.npy",
+      "roi_shape": [
+        108,
+        114,
+        78
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1914
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0150_ps",
+      "side": "R",
+      "image_npy": "train\\wd0150_ps_R_img.npy",
+      "mask_npy": "train\\wd0150_ps_R_mask.npy",
+      "roi_shape": [
+        129,
+        128,
+        96
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1788
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0152_ps",
+      "side": "L",
+      "image_npy": "train\\wd0152_ps_L_img.npy",
+      "mask_npy": "train\\wd0152_ps_L_mask.npy",
+      "roi_shape": [
+        134,
+        126,
+        93
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1078
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0152_ps",
+      "side": "R",
+      "image_npy": "train\\wd0152_ps_R_img.npy",
+      "mask_npy": "train\\wd0152_ps_R_mask.npy",
+      "roi_shape": [
+        144,
+        159,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 76
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0154_ps",
+      "side": "L",
+      "image_npy": "train\\wd0154_ps_L_img.npy",
+      "mask_npy": "train\\wd0154_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        175,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 152
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0154_ps",
+      "side": "R",
+      "image_npy": "train\\wd0154_ps_R_img.npy",
+      "mask_npy": "train\\wd0154_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        179,
+        111
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 223
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0155_ps",
+      "side": "L",
+      "image_npy": "train\\wd0155_ps_L_img.npy",
+      "mask_npy": "train\\wd0155_ps_L_mask.npy",
+      "roi_shape": [
+        199,
+        169,
+        132
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0155_ps",
+      "side": "R",
+      "image_npy": "train\\wd0155_ps_R_img.npy",
+      "mask_npy": "train\\wd0155_ps_R_mask.npy",
+      "roi_shape": [
+        178,
+        180,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0156_ps",
+      "side": "L",
+      "image_npy": "train\\wd0156_ps_L_img.npy",
+      "mask_npy": "train\\wd0156_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        158,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0156_ps",
+      "side": "R",
+      "image_npy": "train\\wd0156_ps_R_img.npy",
+      "mask_npy": "train\\wd0156_ps_R_mask.npy",
+      "roi_shape": [
+        167,
+        179,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 19684
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0158_ps",
+      "side": "L",
+      "image_npy": "train\\wd0158_ps_L_img.npy",
+      "mask_npy": "train\\wd0158_ps_L_mask.npy",
+      "roi_shape": [
+        137,
+        161,
+        122
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0158_ps",
+      "side": "R",
+      "image_npy": "train\\wd0158_ps_R_img.npy",
+      "mask_npy": "train\\wd0158_ps_R_mask.npy",
+      "roi_shape": [
+        184,
+        146,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0159_ps",
+      "side": "single",
+      "image_npy": "train\\wd0159_ps_single_img.npy",
+      "mask_npy": "train\\wd0159_ps_single_mask.npy",
+      "roi_shape": [
+        160,
+        164,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10490
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0160_ps",
+      "side": "L",
+      "image_npy": "train\\wd0160_ps_L_img.npy",
+      "mask_npy": "train\\wd0160_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        131,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11644
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0160_ps",
+      "side": "R",
+      "image_npy": "train\\wd0160_ps_R_img.npy",
+      "mask_npy": "train\\wd0160_ps_R_mask.npy",
+      "roi_shape": [
+        146,
+        139,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 44
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0162_ps",
+      "side": "L",
+      "image_npy": "train\\wd0162_ps_L_img.npy",
+      "mask_npy": "train\\wd0162_ps_L_mask.npy",
+      "roi_shape": [
+        160,
+        159,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0162_ps",
+      "side": "R",
+      "image_npy": "train\\wd0162_ps_R_img.npy",
+      "mask_npy": "train\\wd0162_ps_R_mask.npy",
+      "roi_shape": [
+        122,
+        134,
+        92
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1877
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0163_ps",
+      "side": "L",
+      "image_npy": "train\\wd0163_ps_L_img.npy",
+      "mask_npy": "train\\wd0163_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        138,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 593
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0163_ps",
+      "side": "R",
+      "image_npy": "train\\wd0163_ps_R_img.npy",
+      "mask_npy": "train\\wd0163_ps_R_mask.npy",
+      "roi_shape": [
+        159,
+        138,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0164_ps",
+      "side": "L",
+      "image_npy": "train\\wd0164_ps_L_img.npy",
+      "mask_npy": "train\\wd0164_ps_L_mask.npy",
+      "roi_shape": [
+        161,
+        162,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0164_ps",
+      "side": "R",
+      "image_npy": "train\\wd0164_ps_R_img.npy",
+      "mask_npy": "train\\wd0164_ps_R_mask.npy",
+      "roi_shape": [
+        171,
+        161,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5247
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0168_ps",
+      "side": "L",
+      "image_npy": "train\\wd0168_ps_L_img.npy",
+      "mask_npy": "train\\wd0168_ps_L_mask.npy",
+      "roi_shape": [
+        135,
+        149,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0168_ps",
+      "side": "R",
+      "image_npy": "train\\wd0168_ps_R_img.npy",
+      "mask_npy": "train\\wd0168_ps_R_mask.npy",
+      "roi_shape": [
+        127,
+        166,
+        98
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0169_ps",
+      "side": "L",
+      "image_npy": "train\\wd0169_ps_L_img.npy",
+      "mask_npy": "train\\wd0169_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        165,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2694
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0169_ps",
+      "side": "R",
+      "image_npy": "train\\wd0169_ps_R_img.npy",
+      "mask_npy": "train\\wd0169_ps_R_mask.npy",
+      "roi_shape": [
+        137,
+        142,
+        101
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3098
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0172_ps",
+      "side": "L",
+      "image_npy": "train\\wd0172_ps_L_img.npy",
+      "mask_npy": "train\\wd0172_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        127,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 25369
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0172_ps",
+      "side": "R",
+      "image_npy": "train\\wd0172_ps_R_img.npy",
+      "mask_npy": "train\\wd0172_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        131,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1466
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0173_ps",
+      "side": "L",
+      "image_npy": "train\\wd0173_ps_L_img.npy",
+      "mask_npy": "train\\wd0173_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        152,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 518
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0173_ps",
+      "side": "R",
+      "image_npy": "train\\wd0173_ps_R_img.npy",
+      "mask_npy": "train\\wd0173_ps_R_mask.npy",
+      "roi_shape": [
+        154,
+        153,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 376
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0174_ps",
+      "side": "L",
+      "image_npy": "train\\wd0174_ps_L_img.npy",
+      "mask_npy": "train\\wd0174_ps_L_mask.npy",
+      "roi_shape": [
+        131,
+        132,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0174_ps",
+      "side": "R",
+      "image_npy": "train\\wd0174_ps_R_img.npy",
+      "mask_npy": "train\\wd0174_ps_R_mask.npy",
+      "roi_shape": [
+        127,
+        123,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 460
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0177_ps",
+      "side": "single",
+      "image_npy": "train\\wd0177_ps_single_img.npy",
+      "mask_npy": "train\\wd0177_ps_single_mask.npy",
+      "roi_shape": [
+        166,
+        163,
+        146
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7912
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0178_ps",
+      "side": "single",
+      "image_npy": "train\\wd0178_ps_single_img.npy",
+      "mask_npy": "train\\wd0178_ps_single_mask.npy",
+      "roi_shape": [
+        153,
+        165,
+        96
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 184
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0179_ps",
+      "side": "L",
+      "image_npy": "train\\wd0179_ps_L_img.npy",
+      "mask_npy": "train\\wd0179_ps_L_mask.npy",
+      "roi_shape": [
+        151,
+        183,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4140
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0179_ps",
+      "side": "R",
+      "image_npy": "train\\wd0179_ps_R_img.npy",
+      "mask_npy": "train\\wd0179_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        166,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0180_ps",
+      "side": "L",
+      "image_npy": "train\\wd0180_ps_L_img.npy",
+      "mask_npy": "train\\wd0180_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        146,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9006
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0180_ps",
+      "side": "R",
+      "image_npy": "train\\wd0180_ps_R_img.npy",
+      "mask_npy": "train\\wd0180_ps_R_mask.npy",
+      "roi_shape": [
+        158,
+        151,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 20010
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0181_ps",
+      "side": "L",
+      "image_npy": "train\\wd0181_ps_L_img.npy",
+      "mask_npy": "train\\wd0181_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        154,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 372
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0181_ps",
+      "side": "R",
+      "image_npy": "train\\wd0181_ps_R_img.npy",
+      "mask_npy": "train\\wd0181_ps_R_mask.npy",
+      "roi_shape": [
+        144,
+        148,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0183_ps",
+      "side": "L",
+      "image_npy": "train\\wd0183_ps_L_img.npy",
+      "mask_npy": "train\\wd0183_ps_L_mask.npy",
+      "roi_shape": [
+        204,
+        217,
+        171
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3430
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0183_ps",
+      "side": "R",
+      "image_npy": "train\\wd0183_ps_R_img.npy",
+      "mask_npy": "train\\wd0183_ps_R_mask.npy",
+      "roi_shape": [
+        166,
+        139,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0187_ps",
+      "side": "L",
+      "image_npy": "train\\wd0187_ps_L_img.npy",
+      "mask_npy": "train\\wd0187_ps_L_mask.npy",
+      "roi_shape": [
+        161,
+        164,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 162
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0187_ps",
+      "side": "R",
+      "image_npy": "train\\wd0187_ps_R_img.npy",
+      "mask_npy": "train\\wd0187_ps_R_mask.npy",
+      "roi_shape": [
+        151,
+        147,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0189_ps",
+      "side": "L",
+      "image_npy": "train\\wd0189_ps_L_img.npy",
+      "mask_npy": "train\\wd0189_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        138,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 20
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0189_ps",
+      "side": "R",
+      "image_npy": "train\\wd0189_ps_R_img.npy",
+      "mask_npy": "train\\wd0189_ps_R_mask.npy",
+      "roi_shape": [
+        165,
+        168,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7418
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0191_ps",
+      "side": "L",
+      "image_npy": "train\\wd0191_ps_L_img.npy",
+      "mask_npy": "train\\wd0191_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        126,
+        103
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 282
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0191_ps",
+      "side": "R",
+      "image_npy": "train\\wd0191_ps_R_img.npy",
+      "mask_npy": "train\\wd0191_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        153,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1570
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0192_ps",
+      "side": "L",
+      "image_npy": "train\\wd0192_ps_L_img.npy",
+      "mask_npy": "train\\wd0192_ps_L_mask.npy",
+      "roi_shape": [
+        183,
+        154,
+        143
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1084
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0192_ps",
+      "side": "R",
+      "image_npy": "train\\wd0192_ps_R_img.npy",
+      "mask_npy": "train\\wd0192_ps_R_mask.npy",
+      "roi_shape": [
+        131,
+        140,
+        97
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5184
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0195_ps",
+      "side": "L",
+      "image_npy": "train\\wd0195_ps_L_img.npy",
+      "mask_npy": "train\\wd0195_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        132,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0195_ps",
+      "side": "R",
+      "image_npy": "train\\wd0195_ps_R_img.npy",
+      "mask_npy": "train\\wd0195_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        157,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18482
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0196_ps",
+      "side": "L",
+      "image_npy": "train\\wd0196_ps_L_img.npy",
+      "mask_npy": "train\\wd0196_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        136,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0196_ps",
+      "side": "R",
+      "image_npy": "train\\wd0196_ps_R_img.npy",
+      "mask_npy": "train\\wd0196_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        138,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0197_ps",
+      "side": "L",
+      "image_npy": "train\\wd0197_ps_L_img.npy",
+      "mask_npy": "train\\wd0197_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        137,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0197_ps",
+      "side": "R",
+      "image_npy": "train\\wd0197_ps_R_img.npy",
+      "mask_npy": "train\\wd0197_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        133,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0200_ps",
+      "side": "L",
+      "image_npy": "train\\wd0200_ps_L_img.npy",
+      "mask_npy": "train\\wd0200_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        136,
+        125
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0200_ps",
+      "side": "R",
+      "image_npy": "train\\wd0200_ps_R_img.npy",
+      "mask_npy": "train\\wd0200_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        139,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0201_ps",
+      "side": "L",
+      "image_npy": "train\\wd0201_ps_L_img.npy",
+      "mask_npy": "train\\wd0201_ps_L_mask.npy",
+      "roi_shape": [
+        155,
+        150,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 572
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0201_ps",
+      "side": "R",
+      "image_npy": "train\\wd0201_ps_R_img.npy",
+      "mask_npy": "train\\wd0201_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        146,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1138
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0202_ps",
+      "side": "single",
+      "image_npy": "train\\wd0202_ps_single_img.npy",
+      "mask_npy": "train\\wd0202_ps_single_mask.npy",
+      "roi_shape": [
+        157,
+        134,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3584
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0203_ps",
+      "side": "L",
+      "image_npy": "train\\wd0203_ps_L_img.npy",
+      "mask_npy": "train\\wd0203_ps_L_mask.npy",
+      "roi_shape": [
+        172,
+        154,
+        136
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0203_ps",
+      "side": "R",
+      "image_npy": "train\\wd0203_ps_R_img.npy",
+      "mask_npy": "train\\wd0203_ps_R_mask.npy",
+      "roi_shape": [
+        210,
+        216,
+        156
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0204_ps",
+      "side": "L",
+      "image_npy": "train\\wd0204_ps_L_img.npy",
+      "mask_npy": "train\\wd0204_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        142,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 20
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0204_ps",
+      "side": "R",
+      "image_npy": "train\\wd0204_ps_R_img.npy",
+      "mask_npy": "train\\wd0204_ps_R_mask.npy",
+      "roi_shape": [
+        165,
+        188,
+        86
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 28
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0205_ps",
+      "side": "L",
+      "image_npy": "train\\wd0205_ps_L_img.npy",
+      "mask_npy": "train\\wd0205_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        120,
+        119
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0205_ps",
+      "side": "R",
+      "image_npy": "train\\wd0205_ps_R_img.npy",
+      "mask_npy": "train\\wd0205_ps_R_mask.npy",
+      "roi_shape": [
+        142,
+        136,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 16305
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0206_ps",
+      "side": "L",
+      "image_npy": "train\\wd0206_ps_L_img.npy",
+      "mask_npy": "train\\wd0206_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        122,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0206_ps",
+      "side": "R",
+      "image_npy": "train\\wd0206_ps_R_img.npy",
+      "mask_npy": "train\\wd0206_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        160,
+        113
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4454
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0207_ps",
+      "side": "L",
+      "image_npy": "train\\wd0207_ps_L_img.npy",
+      "mask_npy": "train\\wd0207_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        149,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 506
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0207_ps",
+      "side": "R",
+      "image_npy": "train\\wd0207_ps_R_img.npy",
+      "mask_npy": "train\\wd0207_ps_R_mask.npy",
+      "roi_shape": [
+        157,
+        168,
+        115
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0208_ps",
+      "side": "L",
+      "image_npy": "train\\wd0208_ps_L_img.npy",
+      "mask_npy": "train\\wd0208_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        153,
+        125
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0208_ps",
+      "side": "R",
+      "image_npy": "train\\wd0208_ps_R_img.npy",
+      "mask_npy": "train\\wd0208_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        142,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0209_ps",
+      "side": "L",
+      "image_npy": "train\\wd0209_ps_L_img.npy",
+      "mask_npy": "train\\wd0209_ps_L_mask.npy",
+      "roi_shape": [
+        139,
+        137,
+        96
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0209_ps",
+      "side": "R",
+      "image_npy": "train\\wd0209_ps_R_img.npy",
+      "mask_npy": "train\\wd0209_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        156,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 822
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0210_ps",
+      "side": "L",
+      "image_npy": "train\\wd0210_ps_L_img.npy",
+      "mask_npy": "train\\wd0210_ps_L_mask.npy",
+      "roi_shape": [
+        139,
+        135,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0210_ps",
+      "side": "R",
+      "image_npy": "train\\wd0210_ps_R_img.npy",
+      "mask_npy": "train\\wd0210_ps_R_mask.npy",
+      "roi_shape": [
+        154,
+        148,
+        109
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1657
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0211_ps",
+      "side": "L",
+      "image_npy": "train\\wd0211_ps_L_img.npy",
+      "mask_npy": "train\\wd0211_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        134,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 13
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0211_ps",
+      "side": "R",
+      "image_npy": "train\\wd0211_ps_R_img.npy",
+      "mask_npy": "train\\wd0211_ps_R_mask.npy",
+      "roi_shape": [
+        158,
+        152,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9557
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0212_ps",
+      "side": "L",
+      "image_npy": "train\\wd0212_ps_L_img.npy",
+      "mask_npy": "train\\wd0212_ps_L_mask.npy",
+      "roi_shape": [
+        183,
+        173,
+        132
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8450
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0212_ps",
+      "side": "R",
+      "image_npy": "train\\wd0212_ps_R_img.npy",
+      "mask_npy": "train\\wd0212_ps_R_mask.npy",
+      "roi_shape": [
+        197,
+        196,
+        128
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0215_ps",
+      "side": "L",
+      "image_npy": "train\\wd0215_ps_L_img.npy",
+      "mask_npy": "train\\wd0215_ps_L_mask.npy",
+      "roi_shape": [
+        160,
+        170,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 505
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0215_ps",
+      "side": "R",
+      "image_npy": "train\\wd0215_ps_R_img.npy",
+      "mask_npy": "train\\wd0215_ps_R_mask.npy",
+      "roi_shape": [
+        157,
+        148,
+        121
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0216_ps",
+      "side": "L",
+      "image_npy": "train\\wd0216_ps_L_img.npy",
+      "mask_npy": "train\\wd0216_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        154,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 48698
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0216_ps",
+      "side": "R",
+      "image_npy": "train\\wd0216_ps_R_img.npy",
+      "mask_npy": "train\\wd0216_ps_R_mask.npy",
+      "roi_shape": [
+        172,
+        148,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 632
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0219_ps",
+      "side": "L",
+      "image_npy": "train\\wd0219_ps_L_img.npy",
+      "mask_npy": "train\\wd0219_ps_L_mask.npy",
+      "roi_shape": [
+        172,
+        173,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 954
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0219_ps",
+      "side": "R",
+      "image_npy": "train\\wd0219_ps_R_img.npy",
+      "mask_npy": "train\\wd0219_ps_R_mask.npy",
+      "roi_shape": [
+        164,
+        196,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0220_ps",
+      "side": "L",
+      "image_npy": "train\\wd0220_ps_L_img.npy",
+      "mask_npy": "train\\wd0220_ps_L_mask.npy",
+      "roi_shape": [
+        155,
+        135,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11436
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0220_ps",
+      "side": "R",
+      "image_npy": "train\\wd0220_ps_R_img.npy",
+      "mask_npy": "train\\wd0220_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        132,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5638
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0221_ps",
+      "side": "single",
+      "image_npy": "train\\wd0221_ps_single_img.npy",
+      "mask_npy": "train\\wd0221_ps_single_mask.npy",
+      "roi_shape": [
+        181,
+        175,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 426
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0222_ps",
+      "side": "L",
+      "image_npy": "train\\wd0222_ps_L_img.npy",
+      "mask_npy": "train\\wd0222_ps_L_mask.npy",
+      "roi_shape": [
+        230,
+        204,
+        170
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2384
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0222_ps",
+      "side": "R",
+      "image_npy": "train\\wd0222_ps_R_img.npy",
+      "mask_npy": "train\\wd0222_ps_R_mask.npy",
+      "roi_shape": [
+        187,
+        168,
+        146
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 267
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0223_ps",
+      "side": "L",
+      "image_npy": "train\\wd0223_ps_L_img.npy",
+      "mask_npy": "train\\wd0223_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        158,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 144
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0223_ps",
+      "side": "R",
+      "image_npy": "train\\wd0223_ps_R_img.npy",
+      "mask_npy": "train\\wd0223_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        153,
+        132
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1348
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0224_ps",
+      "side": "L",
+      "image_npy": "train\\wd0224_ps_L_img.npy",
+      "mask_npy": "train\\wd0224_ps_L_mask.npy",
+      "roi_shape": [
+        134,
+        136,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0224_ps",
+      "side": "R",
+      "image_npy": "train\\wd0224_ps_R_img.npy",
+      "mask_npy": "train\\wd0224_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        142,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2847
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0225_ps",
+      "side": "L",
+      "image_npy": "train\\wd0225_ps_L_img.npy",
+      "mask_npy": "train\\wd0225_ps_L_mask.npy",
+      "roi_shape": [
+        158,
+        148,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 202
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0225_ps",
+      "side": "R",
+      "image_npy": "train\\wd0225_ps_R_img.npy",
+      "mask_npy": "train\\wd0225_ps_R_mask.npy",
+      "roi_shape": [
+        151,
+        159,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4870
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0227_ps",
+      "side": "L",
+      "image_npy": "train\\wd0227_ps_L_img.npy",
+      "mask_npy": "train\\wd0227_ps_L_mask.npy",
+      "roi_shape": [
+        151,
+        142,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 65
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0227_ps",
+      "side": "R",
+      "image_npy": "train\\wd0227_ps_R_img.npy",
+      "mask_npy": "train\\wd0227_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        164,
+        107
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1116
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0229_ps",
+      "side": "L",
+      "image_npy": "train\\wd0229_ps_L_img.npy",
+      "mask_npy": "train\\wd0229_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        128,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6232
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0229_ps",
+      "side": "R",
+      "image_npy": "train\\wd0229_ps_R_img.npy",
+      "mask_npy": "train\\wd0229_ps_R_mask.npy",
+      "roi_shape": [
+        194,
+        162,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 20500
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0230_ps",
+      "side": "L",
+      "image_npy": "train\\wd0230_ps_L_img.npy",
+      "mask_npy": "train\\wd0230_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        147,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9615
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0230_ps",
+      "side": "R",
+      "image_npy": "train\\wd0230_ps_R_img.npy",
+      "mask_npy": "train\\wd0230_ps_R_mask.npy",
+      "roi_shape": [
+        127,
+        127,
+        97
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3826
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0231_ps",
+      "side": "L",
+      "image_npy": "train\\wd0231_ps_L_img.npy",
+      "mask_npy": "train\\wd0231_ps_L_mask.npy",
+      "roi_shape": [
+        158,
+        126,
+        125
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0231_ps",
+      "side": "R",
+      "image_npy": "train\\wd0231_ps_R_img.npy",
+      "mask_npy": "train\\wd0231_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        143,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0233_ps",
+      "side": "L",
+      "image_npy": "train\\wd0233_ps_L_img.npy",
+      "mask_npy": "train\\wd0233_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        148,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0233_ps",
+      "side": "R",
+      "image_npy": "train\\wd0233_ps_R_img.npy",
+      "mask_npy": "train\\wd0233_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        153,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0235_ps",
+      "side": "L",
+      "image_npy": "train\\wd0235_ps_L_img.npy",
+      "mask_npy": "train\\wd0235_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        147,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0235_ps",
+      "side": "R",
+      "image_npy": "train\\wd0235_ps_R_img.npy",
+      "mask_npy": "train\\wd0235_ps_R_mask.npy",
+      "roi_shape": [
+        149,
+        150,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3238
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0236_ps",
+      "side": "L",
+      "image_npy": "train\\wd0236_ps_L_img.npy",
+      "mask_npy": "train\\wd0236_ps_L_mask.npy",
+      "roi_shape": [
+        177,
+        174,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3444
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0236_ps",
+      "side": "R",
+      "image_npy": "train\\wd0236_ps_R_img.npy",
+      "mask_npy": "train\\wd0236_ps_R_mask.npy",
+      "roi_shape": [
+        154,
+        139,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0239_ps",
+      "side": "L",
+      "image_npy": "train\\wd0239_ps_L_img.npy",
+      "mask_npy": "train\\wd0239_ps_L_mask.npy",
+      "roi_shape": [
+        189,
+        221,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 120340
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0239_ps",
+      "side": "R",
+      "image_npy": "train\\wd0239_ps_R_img.npy",
+      "mask_npy": "train\\wd0239_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        147,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 80
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0240_ps",
+      "side": "L",
+      "image_npy": "train\\wd0240_ps_L_img.npy",
+      "mask_npy": "train\\wd0240_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        157,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0240_ps",
+      "side": "R",
+      "image_npy": "train\\wd0240_ps_R_img.npy",
+      "mask_npy": "train\\wd0240_ps_R_mask.npy",
+      "roi_shape": [
+        137,
+        165,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0242_ps",
+      "side": "L",
+      "image_npy": "train\\wd0242_ps_L_img.npy",
+      "mask_npy": "train\\wd0242_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        144,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 710
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0242_ps",
+      "side": "R",
+      "image_npy": "train\\wd0242_ps_R_img.npy",
+      "mask_npy": "train\\wd0242_ps_R_mask.npy",
+      "roi_shape": [
+        138,
+        141,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0243_ps",
+      "side": "L",
+      "image_npy": "train\\wd0243_ps_L_img.npy",
+      "mask_npy": "train\\wd0243_ps_L_mask.npy",
+      "roi_shape": [
+        147,
+        147,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 76
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0243_ps",
+      "side": "R",
+      "image_npy": "train\\wd0243_ps_R_img.npy",
+      "mask_npy": "train\\wd0243_ps_R_mask.npy",
+      "roi_shape": [
+        149,
+        134,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0244_ps",
+      "side": "L",
+      "image_npy": "train\\wd0244_ps_L_img.npy",
+      "mask_npy": "train\\wd0244_ps_L_mask.npy",
+      "roi_shape": [
+        158,
+        157,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0244_ps",
+      "side": "R",
+      "image_npy": "train\\wd0244_ps_R_img.npy",
+      "mask_npy": "train\\wd0244_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        175,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0245_ps",
+      "side": "L",
+      "image_npy": "train\\wd0245_ps_L_img.npy",
+      "mask_npy": "train\\wd0245_ps_L_mask.npy",
+      "roi_shape": [
+        169,
+        138,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0245_ps",
+      "side": "R",
+      "image_npy": "train\\wd0245_ps_R_img.npy",
+      "mask_npy": "train\\wd0245_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        149,
+        119
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4972
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0246_ps",
+      "side": "L",
+      "image_npy": "train\\wd0246_ps_L_img.npy",
+      "mask_npy": "train\\wd0246_ps_L_mask.npy",
+      "roi_shape": [
+        197,
+        183,
+        134
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0246_ps",
+      "side": "R",
+      "image_npy": "train\\wd0246_ps_R_img.npy",
+      "mask_npy": "train\\wd0246_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        150,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2606
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0247_ps",
+      "side": "L",
+      "image_npy": "train\\wd0247_ps_L_img.npy",
+      "mask_npy": "train\\wd0247_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        164,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1334
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0247_ps",
+      "side": "R",
+      "image_npy": "train\\wd0247_ps_R_img.npy",
+      "mask_npy": "train\\wd0247_ps_R_mask.npy",
+      "roi_shape": [
+        170,
+        148,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 118
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0251_ps",
+      "side": "L",
+      "image_npy": "train\\wd0251_ps_L_img.npy",
+      "mask_npy": "train\\wd0251_ps_L_mask.npy",
+      "roi_shape": [
+        168,
+        177,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0251_ps",
+      "side": "R",
+      "image_npy": "train\\wd0251_ps_R_img.npy",
+      "mask_npy": "train\\wd0251_ps_R_mask.npy",
+      "roi_shape": [
+        163,
+        166,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 14
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0254_ps",
+      "side": "L",
+      "image_npy": "train\\wd0254_ps_L_img.npy",
+      "mask_npy": "train\\wd0254_ps_L_mask.npy",
+      "roi_shape": [
+        155,
+        149,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0254_ps",
+      "side": "R",
+      "image_npy": "train\\wd0254_ps_R_img.npy",
+      "mask_npy": "train\\wd0254_ps_R_mask.npy",
+      "roi_shape": [
+        157,
+        162,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 556
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0255_ps",
+      "side": "L",
+      "image_npy": "train\\wd0255_ps_L_img.npy",
+      "mask_npy": "train\\wd0255_ps_L_mask.npy",
+      "roi_shape": [
+        158,
+        146,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 434
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0255_ps",
+      "side": "R",
+      "image_npy": "train\\wd0255_ps_R_img.npy",
+      "mask_npy": "train\\wd0255_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        162,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0256_ps",
+      "side": "L",
+      "image_npy": "train\\wd0256_ps_L_img.npy",
+      "mask_npy": "train\\wd0256_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        158,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0256_ps",
+      "side": "R",
+      "image_npy": "train\\wd0256_ps_R_img.npy",
+      "mask_npy": "train\\wd0256_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        135,
+        99
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 361
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0258_ps",
+      "side": "L",
+      "image_npy": "train\\wd0258_ps_L_img.npy",
+      "mask_npy": "train\\wd0258_ps_L_mask.npy",
+      "roi_shape": [
+        147,
+        151,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "train",
+      "patient_id": "wd0258_ps",
+      "side": "R",
+      "image_npy": "train\\wd0258_ps_R_img.npy",
+      "mask_npy": "train\\wd0258_ps_R_mask.npy",
+      "roi_shape": [
+        149,
+        170,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0004_ps",
+      "side": "L",
+      "image_npy": "val\\wd0004_ps_L_img.npy",
+      "mask_npy": "val\\wd0004_ps_L_mask.npy",
+      "roi_shape": [
+        140,
+        156,
+        99
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1851
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0004_ps",
+      "side": "R",
+      "image_npy": "val\\wd0004_ps_R_img.npy",
+      "mask_npy": "val\\wd0004_ps_R_mask.npy",
+      "roi_shape": [
+        130,
+        126,
+        88
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 220
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0008_ps",
+      "side": "L",
+      "image_npy": "val\\wd0008_ps_L_img.npy",
+      "mask_npy": "val\\wd0008_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        134,
+        125
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0008_ps",
+      "side": "R",
+      "image_npy": "val\\wd0008_ps_R_img.npy",
+      "mask_npy": "val\\wd0008_ps_R_mask.npy",
+      "roi_shape": [
+        137,
+        129,
+        122
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0014_ps",
+      "side": "L",
+      "image_npy": "val\\wd0014_ps_L_img.npy",
+      "mask_npy": "val\\wd0014_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        135,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0014_ps",
+      "side": "R",
+      "image_npy": "val\\wd0014_ps_R_img.npy",
+      "mask_npy": "val\\wd0014_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        110,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0016_ps",
+      "side": "L",
+      "image_npy": "val\\wd0016_ps_L_img.npy",
+      "mask_npy": "val\\wd0016_ps_L_mask.npy",
+      "roi_shape": [
+        152,
+        152,
+        125
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0016_ps",
+      "side": "R",
+      "image_npy": "val\\wd0016_ps_R_img.npy",
+      "mask_npy": "val\\wd0016_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        175,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0040_ps",
+      "side": "L",
+      "image_npy": "val\\wd0040_ps_L_img.npy",
+      "mask_npy": "val\\wd0040_ps_L_mask.npy",
+      "roi_shape": [
+        139,
+        142,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9470
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0040_ps",
+      "side": "R",
+      "image_npy": "val\\wd0040_ps_R_img.npy",
+      "mask_npy": "val\\wd0040_ps_R_mask.npy",
+      "roi_shape": [
+        135,
+        139,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0043_ps",
+      "side": "L",
+      "image_npy": "val\\wd0043_ps_L_img.npy",
+      "mask_npy": "val\\wd0043_ps_L_mask.npy",
+      "roi_shape": [
+        134,
+        125,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0043_ps",
+      "side": "R",
+      "image_npy": "val\\wd0043_ps_R_img.npy",
+      "mask_npy": "val\\wd0043_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        137,
+        121
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9051
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0048_ps",
+      "side": "L",
+      "image_npy": "val\\wd0048_ps_L_img.npy",
+      "mask_npy": "val\\wd0048_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        141,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0048_ps",
+      "side": "R",
+      "image_npy": "val\\wd0048_ps_R_img.npy",
+      "mask_npy": "val\\wd0048_ps_R_mask.npy",
+      "roi_shape": [
+        138,
+        155,
+        98
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0067_ps",
+      "side": "L",
+      "image_npy": "val\\wd0067_ps_L_img.npy",
+      "mask_npy": "val\\wd0067_ps_L_mask.npy",
+      "roi_shape": [
+        160,
+        136,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4522
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0067_ps",
+      "side": "R",
+      "image_npy": "val\\wd0067_ps_R_img.npy",
+      "mask_npy": "val\\wd0067_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        139,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 136
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0070_ps",
+      "side": "L",
+      "image_npy": "val\\wd0070_ps_L_img.npy",
+      "mask_npy": "val\\wd0070_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        144,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5408
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0070_ps",
+      "side": "R",
+      "image_npy": "val\\wd0070_ps_R_img.npy",
+      "mask_npy": "val\\wd0070_ps_R_mask.npy",
+      "roi_shape": [
+        155,
+        155,
+        109
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0072_ps",
+      "side": "L",
+      "image_npy": "val\\wd0072_ps_L_img.npy",
+      "mask_npy": "val\\wd0072_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        148,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 284
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0072_ps",
+      "side": "R",
+      "image_npy": "val\\wd0072_ps_R_img.npy",
+      "mask_npy": "val\\wd0072_ps_R_mask.npy",
+      "roi_shape": [
+        137,
+        150,
+        113
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 344
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0073_ps",
+      "side": "L",
+      "image_npy": "val\\wd0073_ps_L_img.npy",
+      "mask_npy": "val\\wd0073_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        133,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 83
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0073_ps",
+      "side": "R",
+      "image_npy": "val\\wd0073_ps_R_img.npy",
+      "mask_npy": "val\\wd0073_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        119,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0079_ps",
+      "side": "L",
+      "image_npy": "val\\wd0079_ps_L_img.npy",
+      "mask_npy": "val\\wd0079_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        120,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11412
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0079_ps",
+      "side": "R",
+      "image_npy": "val\\wd0079_ps_R_img.npy",
+      "mask_npy": "val\\wd0079_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        124,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7573
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0080_ps",
+      "side": "L",
+      "image_npy": "val\\wd0080_ps_L_img.npy",
+      "mask_npy": "val\\wd0080_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        142,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1358
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0080_ps",
+      "side": "R",
+      "image_npy": "val\\wd0080_ps_R_img.npy",
+      "mask_npy": "val\\wd0080_ps_R_mask.npy",
+      "roi_shape": [
+        184,
+        191,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0091_ps",
+      "side": "L",
+      "image_npy": "val\\wd0091_ps_L_img.npy",
+      "mask_npy": "val\\wd0091_ps_L_mask.npy",
+      "roi_shape": [
+        131,
+        156,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5752
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0091_ps",
+      "side": "R",
+      "image_npy": "val\\wd0091_ps_R_img.npy",
+      "mask_npy": "val\\wd0091_ps_R_mask.npy",
+      "roi_shape": [
+        134,
+        156,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 26
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0112_ps",
+      "side": "L",
+      "image_npy": "val\\wd0112_ps_L_img.npy",
+      "mask_npy": "val\\wd0112_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        150,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7143
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0112_ps",
+      "side": "R",
+      "image_npy": "val\\wd0112_ps_R_img.npy",
+      "mask_npy": "val\\wd0112_ps_R_mask.npy",
+      "roi_shape": [
+        161,
+        155,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 26270
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0122_ps",
+      "side": "L",
+      "image_npy": "val\\wd0122_ps_L_img.npy",
+      "mask_npy": "val\\wd0122_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        144,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 35
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0122_ps",
+      "side": "R",
+      "image_npy": "val\\wd0122_ps_R_img.npy",
+      "mask_npy": "val\\wd0122_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        148,
+        111
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 11274
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0124_ps",
+      "side": "L",
+      "image_npy": "val\\wd0124_ps_L_img.npy",
+      "mask_npy": "val\\wd0124_ps_L_mask.npy",
+      "roi_shape": [
+        146,
+        151,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6282
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0124_ps",
+      "side": "R",
+      "image_npy": "val\\wd0124_ps_R_img.npy",
+      "mask_npy": "val\\wd0124_ps_R_mask.npy",
+      "roi_shape": [
+        180,
+        176,
+        144
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 130
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0130_ps",
+      "side": "L",
+      "image_npy": "val\\wd0130_ps_L_img.npy",
+      "mask_npy": "val\\wd0130_ps_L_mask.npy",
+      "roi_shape": [
+        143,
+        131,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0130_ps",
+      "side": "R",
+      "image_npy": "val\\wd0130_ps_R_img.npy",
+      "mask_npy": "val\\wd0130_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        165,
+        130
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0132_ps",
+      "side": "L",
+      "image_npy": "val\\wd0132_ps_L_img.npy",
+      "mask_npy": "val\\wd0132_ps_L_mask.npy",
+      "roi_shape": [
+        166,
+        143,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 27
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0132_ps",
+      "side": "R",
+      "image_npy": "val\\wd0132_ps_R_img.npy",
+      "mask_npy": "val\\wd0132_ps_R_mask.npy",
+      "roi_shape": [
+        164,
+        148,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8534
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0141_ps",
+      "side": "L",
+      "image_npy": "val\\wd0141_ps_L_img.npy",
+      "mask_npy": "val\\wd0141_ps_L_mask.npy",
+      "roi_shape": [
+        166,
+        156,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 138
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0141_ps",
+      "side": "R",
+      "image_npy": "val\\wd0141_ps_R_img.npy",
+      "mask_npy": "val\\wd0141_ps_R_mask.npy",
+      "roi_shape": [
+        179,
+        183,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2026
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0151_ps",
+      "side": "L",
+      "image_npy": "val\\wd0151_ps_L_img.npy",
+      "mask_npy": "val\\wd0151_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        145,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 9316
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0151_ps",
+      "side": "R",
+      "image_npy": "val\\wd0151_ps_R_img.npy",
+      "mask_npy": "val\\wd0151_ps_R_mask.npy",
+      "roi_shape": [
+        131,
+        163,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0157_ps",
+      "side": "L",
+      "image_npy": "val\\wd0157_ps_L_img.npy",
+      "mask_npy": "val\\wd0157_ps_L_mask.npy",
+      "roi_shape": [
+        148,
+        144,
+        124
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0157_ps",
+      "side": "R",
+      "image_npy": "val\\wd0157_ps_R_img.npy",
+      "mask_npy": "val\\wd0157_ps_R_mask.npy",
+      "roi_shape": [
+        146,
+        137,
+        121
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0165_ps",
+      "side": "L",
+      "image_npy": "val\\wd0165_ps_L_img.npy",
+      "mask_npy": "val\\wd0165_ps_L_mask.npy",
+      "roi_shape": [
+        144,
+        127,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0165_ps",
+      "side": "R",
+      "image_npy": "val\\wd0165_ps_R_img.npy",
+      "mask_npy": "val\\wd0165_ps_R_mask.npy",
+      "roi_shape": [
+        119,
+        118,
+        90
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1675
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0166_ps",
+      "side": "L",
+      "image_npy": "val\\wd0166_ps_L_img.npy",
+      "mask_npy": "val\\wd0166_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        159,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0166_ps",
+      "side": "R",
+      "image_npy": "val\\wd0166_ps_R_img.npy",
+      "mask_npy": "val\\wd0166_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        162,
+        100
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 74
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0170_ps",
+      "side": "L",
+      "image_npy": "val\\wd0170_ps_L_img.npy",
+      "mask_npy": "val\\wd0170_ps_L_mask.npy",
+      "roi_shape": [
+        149,
+        142,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0170_ps",
+      "side": "R",
+      "image_npy": "val\\wd0170_ps_R_img.npy",
+      "mask_npy": "val\\wd0170_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        149,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0171_ps",
+      "side": "L",
+      "image_npy": "val\\wd0171_ps_L_img.npy",
+      "mask_npy": "val\\wd0171_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        132,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0171_ps",
+      "side": "R",
+      "image_npy": "val\\wd0171_ps_R_img.npy",
+      "mask_npy": "val\\wd0171_ps_R_mask.npy",
+      "roi_shape": [
+        134,
+        153,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 13064
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0184_ps",
+      "side": "L",
+      "image_npy": "val\\wd0184_ps_L_img.npy",
+      "mask_npy": "val\\wd0184_ps_L_mask.npy",
+      "roi_shape": [
+        125,
+        115,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0184_ps",
+      "side": "R",
+      "image_npy": "val\\wd0184_ps_R_img.npy",
+      "mask_npy": "val\\wd0184_ps_R_mask.npy",
+      "roi_shape": [
+        134,
+        120,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1868
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0186_ps",
+      "side": "L",
+      "image_npy": "val\\wd0186_ps_L_img.npy",
+      "mask_npy": "val\\wd0186_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        134,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3413
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0186_ps",
+      "side": "R",
+      "image_npy": "val\\wd0186_ps_R_img.npy",
+      "mask_npy": "val\\wd0186_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        140,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0190_ps",
+      "side": "L",
+      "image_npy": "val\\wd0190_ps_L_img.npy",
+      "mask_npy": "val\\wd0190_ps_L_mask.npy",
+      "roi_shape": [
+        162,
+        132,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5288
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0190_ps",
+      "side": "R",
+      "image_npy": "val\\wd0190_ps_R_img.npy",
+      "mask_npy": "val\\wd0190_ps_R_mask.npy",
+      "roi_shape": [
+        184,
+        162,
+        133
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7258
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0193_ps",
+      "side": "L",
+      "image_npy": "val\\wd0193_ps_L_img.npy",
+      "mask_npy": "val\\wd0193_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        149,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 102
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0193_ps",
+      "side": "R",
+      "image_npy": "val\\wd0193_ps_R_img.npy",
+      "mask_npy": "val\\wd0193_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        151,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0194_ps",
+      "side": "L",
+      "image_npy": "val\\wd0194_ps_L_img.npy",
+      "mask_npy": "val\\wd0194_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        137,
+        116
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 132
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0194_ps",
+      "side": "R",
+      "image_npy": "val\\wd0194_ps_R_img.npy",
+      "mask_npy": "val\\wd0194_ps_R_mask.npy",
+      "roi_shape": [
+        118,
+        125,
+        86
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0228_ps",
+      "side": "L",
+      "image_npy": "val\\wd0228_ps_L_img.npy",
+      "mask_npy": "val\\wd0228_ps_L_mask.npy",
+      "roi_shape": [
+        170,
+        156,
+        130
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 25
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0228_ps",
+      "side": "R",
+      "image_npy": "val\\wd0228_ps_R_img.npy",
+      "mask_npy": "val\\wd0228_ps_R_mask.npy",
+      "roi_shape": [
+        182,
+        184,
+        125
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1786
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0234_ps",
+      "side": "L",
+      "image_npy": "val\\wd0234_ps_L_img.npy",
+      "mask_npy": "val\\wd0234_ps_L_mask.npy",
+      "roi_shape": [
+        168,
+        165,
+        126
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 996
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0234_ps",
+      "side": "R",
+      "image_npy": "val\\wd0234_ps_R_img.npy",
+      "mask_npy": "val\\wd0234_ps_R_mask.npy",
+      "roi_shape": [
+        161,
+        185,
+        124
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0241_ps",
+      "side": "L",
+      "image_npy": "val\\wd0241_ps_L_img.npy",
+      "mask_npy": "val\\wd0241_ps_L_mask.npy",
+      "roi_shape": [
+        180,
+        165,
+        140
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 123840
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0241_ps",
+      "side": "R",
+      "image_npy": "val\\wd0241_ps_R_img.npy",
+      "mask_npy": "val\\wd0241_ps_R_mask.npy",
+      "roi_shape": [
+        188,
+        206,
+        164
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 115996
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0249_ps",
+      "side": "L",
+      "image_npy": "val\\wd0249_ps_L_img.npy",
+      "mask_npy": "val\\wd0249_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        153,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 14
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0249_ps",
+      "side": "R",
+      "image_npy": "val\\wd0249_ps_R_img.npy",
+      "mask_npy": "val\\wd0249_ps_R_mask.npy",
+      "roi_shape": [
+        183,
+        182,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0252_ps",
+      "side": "single",
+      "image_npy": "val\\wd0252_ps_single_img.npy",
+      "mask_npy": "val\\wd0252_ps_single_mask.npy",
+      "roi_shape": [
+        164,
+        156,
+        130
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0253_ps",
+      "side": "single",
+      "image_npy": "val\\wd0253_ps_single_img.npy",
+      "mask_npy": "val\\wd0253_ps_single_mask.npy",
+      "roi_shape": [
+        151,
+        161,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 42
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0259_ps",
+      "side": "L",
+      "image_npy": "val\\wd0259_ps_L_img.npy",
+      "mask_npy": "val\\wd0259_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        147,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "val",
+      "patient_id": "wd0259_ps",
+      "side": "R",
+      "image_npy": "val\\wd0259_ps_R_img.npy",
+      "mask_npy": "val\\wd0259_ps_R_mask.npy",
+      "roi_shape": [
+        162,
+        142,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0003_ps",
+      "side": "single",
+      "image_npy": "test\\wd0003_ps_single_img.npy",
+      "mask_npy": "test\\wd0003_ps_single_mask.npy",
+      "roi_shape": [
+        147,
+        179,
+        131
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 21
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0007_ps",
+      "side": "L",
+      "image_npy": "test\\wd0007_ps_L_img.npy",
+      "mask_npy": "test\\wd0007_ps_L_mask.npy",
+      "roi_shape": [
+        127,
+        132,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0007_ps",
+      "side": "R",
+      "image_npy": "test\\wd0007_ps_R_img.npy",
+      "mask_npy": "test\\wd0007_ps_R_mask.npy",
+      "roi_shape": [
+        121,
+        151,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0017_ps",
+      "side": "L",
+      "image_npy": "test\\wd0017_ps_L_img.npy",
+      "mask_npy": "test\\wd0017_ps_L_mask.npy",
+      "roi_shape": [
+        142,
+        131,
+        122
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0017_ps",
+      "side": "R",
+      "image_npy": "test\\wd0017_ps_R_img.npy",
+      "mask_npy": "test\\wd0017_ps_R_mask.npy",
+      "roi_shape": [
+        145,
+        151,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0020_ps",
+      "side": "L",
+      "image_npy": "test\\wd0020_ps_L_img.npy",
+      "mask_npy": "test\\wd0020_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        153,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0020_ps",
+      "side": "R",
+      "image_npy": "test\\wd0020_ps_R_img.npy",
+      "mask_npy": "test\\wd0020_ps_R_mask.npy",
+      "roi_shape": [
+        156,
+        143,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0035_ps",
+      "side": "L",
+      "image_npy": "test\\wd0035_ps_L_img.npy",
+      "mask_npy": "test\\wd0035_ps_L_mask.npy",
+      "roi_shape": [
+        145,
+        138,
+        133
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5883
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0035_ps",
+      "side": "R",
+      "image_npy": "test\\wd0035_ps_R_img.npy",
+      "mask_npy": "test\\wd0035_ps_R_mask.npy",
+      "roi_shape": [
+        138,
+        139,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 7
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0037_ps",
+      "side": "L",
+      "image_npy": "test\\wd0037_ps_L_img.npy",
+      "mask_npy": "test\\wd0037_ps_L_mask.npy",
+      "roi_shape": [
+        153,
+        126,
+        121
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0037_ps",
+      "side": "R",
+      "image_npy": "test\\wd0037_ps_R_img.npy",
+      "mask_npy": "test\\wd0037_ps_R_mask.npy",
+      "roi_shape": [
+        163,
+        129,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0041_ps",
+      "side": "L",
+      "image_npy": "test\\wd0041_ps_L_img.npy",
+      "mask_npy": "test\\wd0041_ps_L_mask.npy",
+      "roi_shape": [
+        161,
+        147,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0041_ps",
+      "side": "R",
+      "image_npy": "test\\wd0041_ps_R_img.npy",
+      "mask_npy": "test\\wd0041_ps_R_mask.npy",
+      "roi_shape": [
+        161,
+        178,
+        126
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 158
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0046_ps",
+      "side": "single",
+      "image_npy": "test\\wd0046_ps_single_img.npy",
+      "mask_npy": "test\\wd0046_ps_single_mask.npy",
+      "roi_shape": [
+        138,
+        132,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 222
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0053_ps",
+      "side": "L",
+      "image_npy": "test\\wd0053_ps_L_img.npy",
+      "mask_npy": "test\\wd0053_ps_L_mask.npy",
+      "roi_shape": [
+        141,
+        140,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0053_ps",
+      "side": "R",
+      "image_npy": "test\\wd0053_ps_R_img.npy",
+      "mask_npy": "test\\wd0053_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        133,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0055_ps",
+      "side": "L",
+      "image_npy": "test\\wd0055_ps_L_img.npy",
+      "mask_npy": "test\\wd0055_ps_L_mask.npy",
+      "roi_shape": [
+        156,
+        176,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 12776
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0055_ps",
+      "side": "R",
+      "image_npy": "test\\wd0055_ps_R_img.npy",
+      "mask_npy": "test\\wd0055_ps_R_mask.npy",
+      "roi_shape": [
+        153,
+        169,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 18031
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0061_ps",
+      "side": "L",
+      "image_npy": "test\\wd0061_ps_L_img.npy",
+      "mask_npy": "test\\wd0061_ps_L_mask.npy",
+      "roi_shape": [
+        112,
+        121,
+        94
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0061_ps",
+      "side": "R",
+      "image_npy": "test\\wd0061_ps_R_img.npy",
+      "mask_npy": "test\\wd0061_ps_R_mask.npy",
+      "roi_shape": [
+        137,
+        131,
+        99
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 13132
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0066_ps",
+      "side": "L",
+      "image_npy": "test\\wd0066_ps_L_img.npy",
+      "mask_npy": "test\\wd0066_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        177,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0066_ps",
+      "side": "R",
+      "image_npy": "test\\wd0066_ps_R_img.npy",
+      "mask_npy": "test\\wd0066_ps_R_mask.npy",
+      "roi_shape": [
+        164,
+        142,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0071_ps",
+      "side": "L",
+      "image_npy": "test\\wd0071_ps_L_img.npy",
+      "mask_npy": "test\\wd0071_ps_L_mask.npy",
+      "roi_shape": [
+        166,
+        148,
+        120
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2996
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0071_ps",
+      "side": "R",
+      "image_npy": "test\\wd0071_ps_R_img.npy",
+      "mask_npy": "test\\wd0071_ps_R_mask.npy",
+      "roi_shape": [
+        150,
+        172,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 894
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0074_ps",
+      "side": "L",
+      "image_npy": "test\\wd0074_ps_L_img.npy",
+      "mask_npy": "test\\wd0074_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        150,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 2066
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0074_ps",
+      "side": "R",
+      "image_npy": "test\\wd0074_ps_R_img.npy",
+      "mask_npy": "test\\wd0074_ps_R_mask.npy",
+      "roi_shape": [
+        134,
+        153,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0098_ps",
+      "side": "L",
+      "image_npy": "test\\wd0098_ps_L_img.npy",
+      "mask_npy": "test\\wd0098_ps_L_mask.npy",
+      "roi_shape": [
+        163,
+        151,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 102
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0098_ps",
+      "side": "R",
+      "image_npy": "test\\wd0098_ps_R_img.npy",
+      "mask_npy": "test\\wd0098_ps_R_mask.npy",
+      "roi_shape": [
+        170,
+        159,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 14
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0106_ps",
+      "side": "L",
+      "image_npy": "test\\wd0106_ps_L_img.npy",
+      "mask_npy": "test\\wd0106_ps_L_mask.npy",
+      "roi_shape": [
+        176,
+        209,
+        138
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1694
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0106_ps",
+      "side": "R",
+      "image_npy": "test\\wd0106_ps_R_img.npy",
+      "mask_npy": "test\\wd0106_ps_R_mask.npy",
+      "roi_shape": [
+        140,
+        144,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 88
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0107_ps",
+      "side": "L",
+      "image_npy": "test\\wd0107_ps_L_img.npy",
+      "mask_npy": "test\\wd0107_ps_L_mask.npy",
+      "roi_shape": [
+        172,
+        149,
+        122
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 350
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0107_ps",
+      "side": "R",
+      "image_npy": "test\\wd0107_ps_R_img.npy",
+      "mask_npy": "test\\wd0107_ps_R_mask.npy",
+      "roi_shape": [
+        120,
+        111,
+        82
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0109_ps",
+      "side": "L",
+      "image_npy": "test\\wd0109_ps_L_img.npy",
+      "mask_npy": "test\\wd0109_ps_L_mask.npy",
+      "roi_shape": [
+        139,
+        130,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0109_ps",
+      "side": "R",
+      "image_npy": "test\\wd0109_ps_R_img.npy",
+      "mask_npy": "test\\wd0109_ps_R_mask.npy",
+      "roi_shape": [
+        143,
+        132,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1712
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0116_ps",
+      "side": "L",
+      "image_npy": "test\\wd0116_ps_L_img.npy",
+      "mask_npy": "test\\wd0116_ps_L_mask.npy",
+      "roi_shape": [
+        188,
+        178,
+        146
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5083
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0116_ps",
+      "side": "R",
+      "image_npy": "test\\wd0116_ps_R_img.npy",
+      "mask_npy": "test\\wd0116_ps_R_mask.npy",
+      "roi_shape": [
+        173,
+        151,
+        140
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10411
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0119_ps",
+      "side": "L",
+      "image_npy": "test\\wd0119_ps_L_img.npy",
+      "mask_npy": "test\\wd0119_ps_L_mask.npy",
+      "roi_shape": [
+        173,
+        165,
+        130
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 449
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0119_ps",
+      "side": "R",
+      "image_npy": "test\\wd0119_ps_R_img.npy",
+      "mask_npy": "test\\wd0119_ps_R_mask.npy",
+      "roi_shape": [
+        152,
+        144,
+        128
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0121_ps",
+      "side": "L",
+      "image_npy": "test\\wd0121_ps_L_img.npy",
+      "mask_npy": "test\\wd0121_ps_L_mask.npy",
+      "roi_shape": [
+        169,
+        165,
+        131
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0121_ps",
+      "side": "R",
+      "image_npy": "test\\wd0121_ps_R_img.npy",
+      "mask_npy": "test\\wd0121_ps_R_mask.npy",
+      "roi_shape": [
+        185,
+        185,
+        137
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 21436
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0139_ps",
+      "side": "L",
+      "image_npy": "test\\wd0139_ps_L_img.npy",
+      "mask_npy": "test\\wd0139_ps_L_mask.npy",
+      "roi_shape": [
+        151,
+        138,
+        118
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 6010
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0139_ps",
+      "side": "R",
+      "image_npy": "test\\wd0139_ps_R_img.npy",
+      "mask_npy": "test\\wd0139_ps_R_mask.npy",
+      "roi_shape": [
+        169,
+        129,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0153_ps",
+      "side": "L",
+      "image_npy": "test\\wd0153_ps_L_img.npy",
+      "mask_npy": "test\\wd0153_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        153,
+        117
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 34
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0153_ps",
+      "side": "R",
+      "image_npy": "test\\wd0153_ps_R_img.npy",
+      "mask_npy": "test\\wd0153_ps_R_mask.npy",
+      "roi_shape": [
+        170,
+        162,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0161_ps",
+      "side": "L",
+      "image_npy": "test\\wd0161_ps_L_img.npy",
+      "mask_npy": "test\\wd0161_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        135,
+        101
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0161_ps",
+      "side": "R",
+      "image_npy": "test\\wd0161_ps_R_img.npy",
+      "mask_npy": "test\\wd0161_ps_R_mask.npy",
+      "roi_shape": [
+        142,
+        151,
+        105
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8059
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0167_ps",
+      "side": "L",
+      "image_npy": "test\\wd0167_ps_L_img.npy",
+      "mask_npy": "test\\wd0167_ps_L_mask.npy",
+      "roi_shape": [
+        157,
+        143,
+        114
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 227
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0167_ps",
+      "side": "R",
+      "image_npy": "test\\wd0167_ps_R_img.npy",
+      "mask_npy": "test\\wd0167_ps_R_mask.npy",
+      "roi_shape": [
+        141,
+        124,
+        103
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 60
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0175_ps",
+      "side": "L",
+      "image_npy": "test\\wd0175_ps_L_img.npy",
+      "mask_npy": "test\\wd0175_ps_L_mask.npy",
+      "roi_shape": [
+        165,
+        144,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 552
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0175_ps",
+      "side": "R",
+      "image_npy": "test\\wd0175_ps_R_img.npy",
+      "mask_npy": "test\\wd0175_ps_R_mask.npy",
+      "roi_shape": [
+        146,
+        138,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0176_ps",
+      "side": "L",
+      "image_npy": "test\\wd0176_ps_L_img.npy",
+      "mask_npy": "test\\wd0176_ps_L_mask.npy",
+      "roi_shape": [
+        190,
+        159,
+        166
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 13531
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0176_ps",
+      "side": "R",
+      "image_npy": "test\\wd0176_ps_R_img.npy",
+      "mask_npy": "test\\wd0176_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        164,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0185_ps",
+      "side": "L",
+      "image_npy": "test\\wd0185_ps_L_img.npy",
+      "mask_npy": "test\\wd0185_ps_L_mask.npy",
+      "roi_shape": [
+        180,
+        202,
+        135
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 30218
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0185_ps",
+      "side": "R",
+      "image_npy": "test\\wd0185_ps_R_img.npy",
+      "mask_npy": "test\\wd0185_ps_R_mask.npy",
+      "roi_shape": [
+        147,
+        153,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 64
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0198_ps",
+      "side": "L",
+      "image_npy": "test\\wd0198_ps_L_img.npy",
+      "mask_npy": "test\\wd0198_ps_L_mask.npy",
+      "roi_shape": [
+        135,
+        144,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0198_ps",
+      "side": "R",
+      "image_npy": "test\\wd0198_ps_R_img.npy",
+      "mask_npy": "test\\wd0198_ps_R_mask.npy",
+      "roi_shape": [
+        117,
+        128,
+        84
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0199_ps",
+      "side": "L",
+      "image_npy": "test\\wd0199_ps_L_img.npy",
+      "mask_npy": "test\\wd0199_ps_L_mask.npy",
+      "roi_shape": [
+        150,
+        147,
+        124
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 148
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0199_ps",
+      "side": "R",
+      "image_npy": "test\\wd0199_ps_R_img.npy",
+      "mask_npy": "test\\wd0199_ps_R_mask.npy",
+      "roi_shape": [
+        158,
+        169,
+        136
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1456
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0213_ps",
+      "side": "single",
+      "image_npy": "test\\wd0213_ps_single_img.npy",
+      "mask_npy": "test\\wd0213_ps_single_mask.npy",
+      "roi_shape": [
+        147,
+        123,
+        108
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 824
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0214_ps",
+      "side": "L",
+      "image_npy": "test\\wd0214_ps_L_img.npy",
+      "mask_npy": "test\\wd0214_ps_L_mask.npy",
+      "roi_shape": [
+        151,
+        130,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 5879
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0214_ps",
+      "side": "R",
+      "image_npy": "test\\wd0214_ps_R_img.npy",
+      "mask_npy": "test\\wd0214_ps_R_mask.npy",
+      "roi_shape": [
+        132,
+        110,
+        93
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1312
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0217_ps",
+      "side": "L",
+      "image_npy": "test\\wd0217_ps_L_img.npy",
+      "mask_npy": "test\\wd0217_ps_L_mask.npy",
+      "roi_shape": [
+        174,
+        182,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10223
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0217_ps",
+      "side": "R",
+      "image_npy": "test\\wd0217_ps_R_img.npy",
+      "mask_npy": "test\\wd0217_ps_R_mask.npy",
+      "roi_shape": [
+        148,
+        131,
+        115
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3317
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0226_ps",
+      "side": "L",
+      "image_npy": "test\\wd0226_ps_L_img.npy",
+      "mask_npy": "test\\wd0226_ps_L_mask.npy",
+      "roi_shape": [
+        155,
+        148,
+        131
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0226_ps",
+      "side": "R",
+      "image_npy": "test\\wd0226_ps_R_img.npy",
+      "mask_npy": "test\\wd0226_ps_R_mask.npy",
+      "roi_shape": [
+        154,
+        186,
+        123
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4596
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0237_ps",
+      "side": "L",
+      "image_npy": "test\\wd0237_ps_L_img.npy",
+      "mask_npy": "test\\wd0237_ps_L_mask.npy",
+      "roi_shape": [
+        133,
+        136,
+        112
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 36
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0237_ps",
+      "side": "R",
+      "image_npy": "test\\wd0237_ps_R_img.npy",
+      "mask_npy": "test\\wd0237_ps_R_mask.npy",
+      "roi_shape": [
+        133,
+        131,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 4358
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0238_ps",
+      "side": "L",
+      "image_npy": "test\\wd0238_ps_L_img.npy",
+      "mask_npy": "test\\wd0238_ps_L_mask.npy",
+      "roi_shape": [
+        147,
+        142,
+        110
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 3087
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0238_ps",
+      "side": "R",
+      "image_npy": "test\\wd0238_ps_R_img.npy",
+      "mask_npy": "test\\wd0238_ps_R_mask.npy",
+      "roi_shape": [
+        135,
+        121,
+        99
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 8242
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0248_ps",
+      "side": "L",
+      "image_npy": "test\\wd0248_ps_L_img.npy",
+      "mask_npy": "test\\wd0248_ps_L_mask.npy",
+      "roi_shape": [
+        138,
+        139,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0248_ps",
+      "side": "R",
+      "image_npy": "test\\wd0248_ps_R_img.npy",
+      "mask_npy": "test\\wd0248_ps_R_mask.npy",
+      "roi_shape": [
+        141,
+        149,
+        112
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0250_ps",
+      "side": "L",
+      "image_npy": "test\\wd0250_ps_L_img.npy",
+      "mask_npy": "test\\wd0250_ps_L_mask.npy",
+      "roi_shape": [
+        139,
+        130,
+        106
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 41
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0250_ps",
+      "side": "R",
+      "image_npy": "test\\wd0250_ps_R_img.npy",
+      "mask_npy": "test\\wd0250_ps_R_mask.npy",
+      "roi_shape": [
+        139,
+        136,
+        104
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1945
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0257_ps",
+      "side": "L",
+      "image_npy": "test\\wd0257_ps_L_img.npy",
+      "mask_npy": "test\\wd0257_ps_L_mask.npy",
+      "roi_shape": [
+        172,
+        163,
+        134
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 10910
+    },
+    {
+      "split": "test",
+      "patient_id": "wd0257_ps",
+      "side": "R",
+      "image_npy": "test\\wd0257_ps_R_img.npy",
+      "mask_npy": "test\\wd0257_ps_R_mask.npy",
+      "roi_shape": [
+        163,
+        151,
+        128
+      ],
+      "has_stone": true,
+      "stone_voxels_in_roi": 1264
+    }
+  ]
+}

@@ -9,12 +9,28 @@ import numpy as np
 from matplotlib.widgets import RadioButtons, Slider
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def resolve_pair(image: Path, mask: Path | None) -> tuple[Path, Path]:
     if image.name.endswith("_mask.nii.gz"):
         inferred_mask = image
-        image = image.with_name(image.name.replace("_mask.nii.gz", "_image.nii.gz"))
+        image_stem = image.name[: -len("_mask.nii.gz")]
+        image = next(
+            (
+                candidate
+                for candidate in (
+                    image.with_name(f"{image_stem}_image.nii.gz"),
+                    image.with_name(f"{image_stem}_img.nii.gz"),
+                )
+                if candidate.exists()
+            ),
+            image.with_name(f"{image_stem}_image.nii.gz"),
+        )
     elif image.name.endswith("_image.nii.gz"):
         inferred_mask = image.with_name(image.name.replace("_image.nii.gz", "_mask.nii.gz"))
+    elif image.name.endswith("_img.nii.gz"):
+        inferred_mask = image.with_name(image.name.replace("_img.nii.gz", "_mask.nii.gz"))
     elif mask is not None:
         inferred_mask = mask
     else:
@@ -28,18 +44,28 @@ def resolve_pair(image: Path, mask: Path | None) -> tuple[Path, Path]:
     return image, selected_mask
 
 
-def load_volumes(image_path: Path, mask_path: Path) -> tuple[np.ndarray, np.ndarray, list[int]]:
+def load_volumes(
+    image_path: Path, mask_path: Path
+) -> tuple[np.ndarray, np.ndarray, list[int], np.ndarray, tuple[str | None, ...]]:
     image_nifti = nib.load(str(image_path))
     mask_nifti = nib.load(str(mask_path))
     image = np.asarray(image_nifti.dataobj, dtype=np.float32)
     mask = np.asarray(mask_nifti.dataobj)
     if image.shape != mask.shape:
         raise ValueError(f"Image and mask shapes differ: {image.shape} != {mask.shape}")
+    if not np.allclose(image_nifti.affine, mask_nifti.affine):
+        raise ValueError("Image and mask affine matrices differ")
 
     labels = [int(value) for value in np.unique(mask) if value != 0]
     if not labels:
         raise ValueError("Mask contains no non-zero labels")
-    return image, mask, labels
+    return (
+        image,
+        mask,
+        labels,
+        np.asarray(image_nifti.header.get_zooms()[:3], dtype=float),
+        nib.aff2axcodes(image_nifti.affine),
+    )
 
 
 def initial_window(image: np.ndarray) -> tuple[float, float]:
@@ -64,9 +90,9 @@ def extract_views(
 def show_viewer(
     image_path: Path, mask_path: Path, selected_label: int | None = None
 ) -> None:
-    image, mask, labels = load_volumes(image_path, mask_path)
+    image, mask, labels, spacing, orientation = load_volumes(image_path, mask_path)
     if selected_label is None:
-        selected_label = labels[0]
+        selected_label = 1 if 1 in labels else labels[0]
     elif selected_label not in labels:
         raise ValueError(f"Mask label {selected_label} is not present; available labels: {labels}")
 
@@ -83,17 +109,30 @@ def show_viewer(
         return level_slider.val - window_slider.val / 2, level_slider.val + window_slider.val / 2
 
     images, masks = extract_views(image, mask, tuple(indices), current_label)
+    extents = [
+        (0, image.shape[1] * spacing[1], 0, image.shape[2] * spacing[2]),
+        (0, image.shape[0] * spacing[0], 0, image.shape[2] * spacing[2]),
+        (0, image.shape[0] * spacing[0], 0, image.shape[1] * spacing[1]),
+    ]
     for axis_index, (axis, title, image_slice, mask_slice) in enumerate(
         zip(axes, titles, images, masks)
     ):
-        image_artist = axis.imshow(image_slice, cmap="gray", origin="lower")
+        image_artist = axis.imshow(
+            image_slice,
+            cmap="gray",
+            origin="lower",
+            extent=extents[axis_index],
+            aspect="equal",
+        )
         mask_artist = axis.imshow(
             np.ma.masked_where(~mask_slice, np.ones_like(image_slice)),
-            cmap="Reds",
+            cmap="Reds" if current_label == 1 else "Blues",
             vmin=0,
             vmax=1,
             alpha=0.55,
             origin="lower",
+            extent=extents[axis_index],
+            aspect="equal",
         )
         axis.set_title(f"{title}: {indices[axis_index]}")
         axis.axis("off")
@@ -126,6 +165,7 @@ def show_viewer(
             image_artist.set_data(image_slice)
             image_artist.set_clim(vmin, vmax)
             mask_artist.set_data(np.ma.masked_where(~mask_slice, np.ones_like(image_slice)))
+            mask_artist.set_cmap("Reds" if current_label == 1 else "Blues")
             axis.set_title(f"{titles[axis_index]}: {int(sliders[axis_index].val)}")
         figure.canvas.draw_idle()
 
@@ -134,12 +174,16 @@ def show_viewer(
     refresh()
 
     radio_axis = figure.add_axes([0.86, 0.35, 0.1, 0.18])
-    radio = RadioButtons(radio_axis, [f"Label {label}" for label in labels], active=labels.index(current_label))
+    radio = RadioButtons(
+        radio_axis,
+        [f"{label} - {'stone' if label == 1 else 'kidney' if label == 2 else 'other'}" for label in labels],
+        active=labels.index(current_label),
+    )
     radio_axis.set_title("Mask")
 
     def select_label(label_text: str) -> None:
         nonlocal current_label
-        current_label = int(label_text.removeprefix("Label "))
+        current_label = int(label_text.split()[0])
         refresh()
 
     radio.on_clicked(select_label)
@@ -158,24 +202,49 @@ def show_viewer(
     figure.canvas.mpl_connect("scroll_event", on_scroll)
     figure.suptitle(
         f"{image_path.name} | {mask_path.name}\n"
-        "Mouse wheel on a view selects adjacent slice; choose the displayed mask label on the right."
+        f"Orientation: {''.join(code or '?' for code in orientation)} | spacing: "
+        f"{spacing[0]:.2f} x {spacing[1]:.2f} x {spacing[2]:.2f} mm\n"
+        "Mouse wheel: adjacent slice | Mask: 1 stone / 2 kidney"
     )
     plt.show()
+
+
+def resolve_debug_pair(
+    directory: Path, patient: str | None, side: str | None
+) -> tuple[Path, Path]:
+    images = sorted(directory.glob("*_img.nii.gz"))
+    if patient:
+        images = [image for image in images if image.name.startswith(f"{patient}_")]
+    if side:
+        images = [image for image in images if image.name.endswith(f"_{side}_img.nii.gz")]
+    if len(images) != 1:
+        available = ", ".join(image.name for image in images[:10]) or "none"
+        raise ValueError(
+            f"Select one debug ROI with --patient and/or --side; matching images: {available}"
+        )
+    return resolve_pair(images[0], None)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "image",
+        nargs="?",
         type=Path,
-        help="Path to *_image.nii.gz or *_mask.nii.gz; the paired file is inferred.",
+        default=ROOT / "datasets" / "chinese" / "preprocessed_roi" / "debug_nifti",
+        help="NIfTI file or debug_nifti directory; the paired image/mask is inferred.",
     )
     parser.add_argument("--mask", type=Path, help="Explicit mask path")
     parser.add_argument("--label", type=int, help="Mask label to show initially")
+    parser.add_argument("--patient", help="Patient ID when opening a debug ROI directory")
+    parser.add_argument("--side", choices=("L", "R", "single"), help="ROI side")
     args = parser.parse_args()
 
     try:
-        image, mask = resolve_pair(args.image, args.mask)
+        if args.image.is_dir():
+            image, mask = resolve_debug_pair(args.image, args.patient, args.side)
+        else:
+            image, mask = resolve_pair(args.image, args.mask)
         show_viewer(image, mask, args.label)
     except ValueError as exc:
         parser.error(str(exc))

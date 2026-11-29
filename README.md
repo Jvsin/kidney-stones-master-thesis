@@ -72,11 +72,25 @@ przez powtarzaną opcję `--exclude-patient`.
 
 ## Viewer NIfTI
 
-Instalując `matplotlib`, można przejrzeć obraz i wybraną etykietę maski:
+Pełny, oryginalny wolumen z maską można otworzyć podając ścieżkę do pliku
+obrazu. Viewer automatycznie znajduje maskę o tej samej nazwie:
 
 ```powershell
 python tools\view_nifti.py datasets\chinese\part1\wd0000_ps_image.nii.gz
 ```
+
+Można również otworzyć pełny wolumen po ujednoliceniu orientacji RAS,
+podmieniając część odpowiedzialną za split i katalog pacjenta:
+
+```powershell
+python tools\view_nifti.py datasets\chinese\preprocessed_ras\train\wd0000_ps\wd0000_ps_image.nii.gz
+```
+
+Zmienianie pacjenta wymaga zmiany:
+
+- części `part1`/`part2`/... dla danych oryginalnych,
+- splitu `train`/`val`/`test` dla danych po preprocessingu,
+- identyfikatora pacjenta, np. `wd0000_ps`.
 
 Do wyboru etykiety maski służy panel `Mask`, bez automatycznego założenia,
 która etykieta oznacza kamień, a która nerki. Przekroje X/Y/Z zmienia się
@@ -89,6 +103,34 @@ python tools\view_nifti.py datasets\chinese\part1\wd0000_ps_mask.nii.gz --label 
 
 Jeżeli nazwy nie mają standardowych sufiksów `_image` i `_mask`, ścieżkę maski
 można wskazać osobno przez `--mask`.
+
+Debugowe ROI z `preprocessed_roi/debug_nifti` można wybierać bezpośrednio:
+
+```powershell
+python tools\view_nifti.py datasets\chinese\preprocessed_roi\debug_nifti --patient wd0000_ps --side L
+```
+
+Viewer domyślnie pokazuje etykietę 1 jako kamień, a etykietę 2 jako nerkę.
+Widoki są skalowane zgodnie z rzeczywistym spacingiem w milimetrach.
+
+Do szybkiego podglądu wyłącznie przekrojów Z służy:
+
+```powershell
+python tools\view_nifti_only_z.py datasets\chinese\preprocessed_roi\debug_nifti --patient wd0000_ps --side L
+python tools\view_nifti_only_z.py datasets\chinese\preprocessed_roi\debug_nifti --patient wd0000_ps --side L --no-mask
+```
+
+Panel wyboru maski znajduje się poza obrazem. Można przełączać `Image only`,
+`1 - stone` i `2 - kidney`.
+
+Pełny obraz bez nakładki maski, ale wyłącznie w osi Z, można otworzyć przez:
+
+```powershell
+python tools\view_nifti_only_z.py datasets\chinese\part1\wd0000_ps_image.nii.gz --no-mask
+```
+
+Oryginalny `view_nifti.py` nie posiada opcji `--no-mask`, ponieważ jego
+standardowe działanie wymaga pary obraz–maska.
 
 ## Ujednolicenie orientacji
 
@@ -110,6 +152,77 @@ wyjściową, kształt i spacing dla każdego pacjenta.
 Preprocessing dodatkowo wyklucza `wd0097_ps` i `wd0232_ps`, ponieważ obrazy i
 maski tych pacjentów mają różną geometrię i nie można ich bezpiecznie zapisać
 jako pary po reorientacji. Wykluczenia są zapisane w `manifest.json`.
+
+## Resampling i ROI nerek
+
+Na podstawie `preprocessed_ras/manifest.json` skrypt resampluje CT do spacingu
+`(0.75, 0.75, 1.25)` mm i wycina maksymalnie dwie nerki na pacjenta:
+
+```powershell
+python preprocessing\preprocess_chinese_roi.py
+```
+
+Wynikowe `.npy` trafiają do `datasets/chinese/preprocessed_roi/train|val|test`.
+Raport utraty wokseli kamienia jest zapisywany w `preprocessing_report.csv`,
+lista ROI w `manifest.json`, a pierwsze pięć ROI także jako `.nii.gz` w
+`debug_nifti/`.
+
+Domyślnie CT jest resamplowany przez `nibabel.processing.resample_to_output`,
+a maska metodą nearest-neighbor dokładnie do siatki i affine obrazu
+przez `resample_from_to`. Opcjonalnie można sprawdzić liniową interpolację
+osobnych masek binarnych kamienia i nerek z progiem 0.5:
+
+```powershell
+python preprocessing\preprocess_chinese_roi.py --output datasets\chinese\preprocessed_roi_soft --mask-mode soft-classwise
+```
+
+Trzeci tryb, Shape-Based Interpolation, liczy osobny Signed Distance Transform
+dla nerek i kamienia. Kamień nakłada się jako ostatnia klasa, a małe składowe,
+które znikłyby w progu SDT, są zachowywane przez fallback nearest-neighbor:
+
+```powershell
+python preprocessing\preprocess_chinese_roi.py --output datasets\chinese\preprocessed_roi_sdt --mask-mode sdt
+```
+
+Pełny zbiór SDT znajduje się w
+`datasets/chinese/preprocessed_roi_sdt`. Flaga
+`--exclude-cropped-stone-patients` jest domyślnie wyłączona; pacjenci z
+uciętym kamieniem pozostają w raporcie i można ich jawnie odfiltrować.
+
+Do szybkiego podglądu pojedynczego pacjenta można ograniczyć przebieg:
+
+```powershell
+python preprocessing\preprocess_chinese_roi.py --output datasets\chinese\preprocessed_roi_sdt_preview --mask-mode sdt --patient wd0002_ps
+```
+
+Wariant podglądowy zapisuje ROI `.npy` oraz debugowe `.nii.gz` dla wybranego
+pacjenta.
+
+Tryb SDT wykorzystuje `distance_transform_edt` z oryginalnym spacingiem
+indeksowym. Dla każdej klasy wykorzystywany jest osobny Signed Distance
+Transform, przeskalowany liniowo na dokładną siatkę resamplowanego CT.
+Najpierw nakładana jest nerka (`2`), następnie kamień (`1`), dzięki czemu
+kamień ma priorytet. Brakujące składowe kamienia uzupełnia fallback
+nearest-neighbor.
+
+Przed pełnym uruchomieniem sprawdzono pięć najmniejszych przypadków. SDT ze
+`sampling=orig_spacing` średnio zachowywało 0,354 objętości kamienia, natomiast
+wersja bez `sampling` 0,524. Zgodnie z regułą jakości przyjęto bezpieczniejszy
+wariant indeksowy; wersję fizyczną można włączyć flagą `--sdt-physical-space`.
+
+Więcej losowych ROI do walidacji można wygenerować bez ponownego przetwarzania
+całego zbioru:
+
+```powershell
+python preprocessing\export_roi_debug_nifti.py --count-per-split 10 --seed 42 --workers 4
+```
+
+Skrypt wybiera po 10 pacjentów z kamieniem z każdego splitu, eksportuje obie
+strony do `debug_nifti/` i zapisuje deterministyczną listę w
+`selection_seed_<seed>.csv`.
+
+Raport CSV zawiera średnie i maksymalne HU kamienia oraz procent wokseli
+kamienia z `HU > 130` przed i po resamplingu.
 
 ## Dane medyczne i Git
 

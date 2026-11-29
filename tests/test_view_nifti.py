@@ -9,7 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.view_nifti import extract_views, initial_window, resolve_pair  # noqa: E402
+from tools.view_nifti import (  # noqa: E402
+    extract_views,
+    initial_window,
+    resolve_debug_pair,
+    resolve_pair,
+)
 
 
 class ViewNiftiTests(unittest.TestCase):
@@ -39,6 +44,21 @@ class ViewNiftiTests(unittest.TestCase):
 
     def test_initial_window_handles_constant_image(self):
         self.assertEqual(initial_window(np.ones((2, 2, 2))), (1.5, 1.0))
+
+    def test_resolves_roi_debug_img_and_mask_names(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            directory = Path(temporary_directory)
+            image = directory / "patient_ps_L_img.nii.gz"
+            mask = directory / "patient_ps_L_mask.nii.gz"
+            image.touch()
+            mask.touch()
+
+            resolved_image, resolved_mask = resolve_debug_pair(
+                directory, "patient_ps", "L"
+            )
+
+            self.assertEqual(resolved_image, image)
+            self.assertEqual(resolved_mask, mask)
 
 
 if __name__ == "__main__":
