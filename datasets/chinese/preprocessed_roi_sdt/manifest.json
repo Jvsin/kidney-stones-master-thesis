@@ -84,7 +84,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1257
+      "stone_voxels_in_roi": 1250
     },
     {
       "split": "train",
@@ -98,7 +98,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3140
+      "stone_voxels_in_roi": 2799
     },
     {
       "split": "train",
@@ -154,7 +154,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1806
+      "stone_voxels_in_roi": 2022
     },
     {
       "split": "train",
@@ -168,7 +168,7 @@
         95
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1459
+      "stone_voxels_in_roi": 1447
     },
     {
       "split": "train",
@@ -182,7 +182,7 @@
         126
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 94
+      "stone_voxels_in_roi": 123
     },
     {
       "split": "train",
@@ -294,7 +294,7 @@
         100
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 672
+      "stone_voxels_in_roi": 675
     },
     {
       "split": "train",
@@ -336,7 +336,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 963
+      "stone_voxels_in_roi": 938
     },
     {
       "split": "train",
@@ -378,7 +378,7 @@
         102
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 15618
+      "stone_voxels_in_roi": 15910
     },
     {
       "split": "train",
@@ -434,7 +434,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4
+      "stone_voxels_in_roi": 10
     },
     {
       "split": "train",
@@ -546,7 +546,7 @@
         101
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 72
+      "stone_voxels_in_roi": 91
     },
     {
       "split": "train",
@@ -602,7 +602,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1565
+      "stone_voxels_in_roi": 1654
     },
     {
       "split": "train",
@@ -616,7 +616,7 @@
         97
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1840
+      "stone_voxels_in_roi": 1916
     },
     {
       "split": "train",
@@ -644,7 +644,7 @@
         98
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3868
+      "stone_voxels_in_roi": 3853
     },
     {
       "split": "train",
@@ -700,7 +700,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 189
+      "stone_voxels_in_roi": 244
     },
     {
       "split": "train",
@@ -728,7 +728,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8875
+      "stone_voxels_in_roi": 9402
     },
     {
       "split": "train",
@@ -742,7 +742,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4735
+      "stone_voxels_in_roi": 5345
     },
     {
       "split": "train",
@@ -756,7 +756,7 @@
         91
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 817
+      "stone_voxels_in_roi": 835
     },
     {
       "split": "train",
@@ -784,7 +784,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4415
+      "stone_voxels_in_roi": 4256
     },
     {
       "split": "train",
@@ -812,7 +812,7 @@
         122
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 174
+      "stone_voxels_in_roi": 152
     },
     {
       "split": "train",
@@ -826,7 +826,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5
+      "stone_voxels_in_roi": 7
     },
     {
       "split": "train",
@@ -840,7 +840,7 @@
         149
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10037
+      "stone_voxels_in_roi": 9860
     },
     {
       "split": "train",
@@ -854,7 +854,7 @@
         163
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 42451
+      "stone_voxels_in_roi": 43502
     },
     {
       "split": "train",
@@ -868,7 +868,7 @@
         103
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3018
+      "stone_voxels_in_roi": 2936
     },
     {
       "split": "train",
@@ -896,7 +896,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 30203
+      "stone_voxels_in_roi": 29301
     },
     {
       "split": "train",
@@ -910,7 +910,7 @@
         138
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 138790
+      "stone_voxels_in_roi": 136844
     },
     {
       "split": "train",
@@ -924,7 +924,7 @@
         100
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2650
+      "stone_voxels_in_roi": 2603
     },
     {
       "split": "train",
@@ -938,7 +938,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2106
+      "stone_voxels_in_roi": 2094
     },
     {
       "split": "train",
@@ -994,7 +994,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 62761
+      "stone_voxels_in_roi": 62238
     },
     {
       "split": "train",
@@ -1022,7 +1022,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1453
+      "stone_voxels_in_roi": 1435
     },
     {
       "split": "train",
@@ -1036,7 +1036,7 @@
         125
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 27458
+      "stone_voxels_in_roi": 29897
     },
     {
       "split": "train",
@@ -1050,7 +1050,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 299
+      "stone_voxels_in_roi": 267
     },
     {
       "split": "train",
@@ -1064,7 +1064,7 @@
         122
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 302
+      "stone_voxels_in_roi": 339
     },
     {
       "split": "train",
@@ -1120,7 +1120,7 @@
         104
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1645
+      "stone_voxels_in_roi": 1624
     },
     {
       "split": "train",
@@ -1134,7 +1134,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 39049
+      "stone_voxels_in_roi": 38710
     },
     {
       "split": "train",
@@ -1148,7 +1148,7 @@
         102
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3277
+      "stone_voxels_in_roi": 3145
     },
     {
       "split": "train",
@@ -1176,7 +1176,7 @@
         129
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 16453
+      "stone_voxels_in_roi": 16023
     },
     {
       "split": "train",
@@ -1190,7 +1190,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 471
+      "stone_voxels_in_roi": 449
     },
     {
       "split": "train",
@@ -1204,7 +1204,7 @@
         108
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 15532
+      "stone_voxels_in_roi": 15272
     },
     {
       "split": "train",
@@ -1232,7 +1232,7 @@
         149
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 989
+      "stone_voxels_in_roi": 944
     },
     {
       "split": "train",
@@ -1260,7 +1260,7 @@
         104
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 552
+      "stone_voxels_in_roi": 570
     },
     {
       "split": "train",
@@ -1288,7 +1288,7 @@
         95
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3263
+      "stone_voxels_in_roi": 2903
     },
     {
       "split": "train",
@@ -1302,7 +1302,7 @@
         129
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 824
+      "stone_voxels_in_roi": 954
     },
     {
       "split": "train",
@@ -1358,7 +1358,7 @@
         105
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3804
+      "stone_voxels_in_roi": 3687
     },
     {
       "split": "train",
@@ -1414,7 +1414,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 58
+      "stone_voxels_in_roi": 71
     },
     {
       "split": "train",
@@ -1442,7 +1442,7 @@
         102
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5989
+      "stone_voxels_in_roi": 5769
     },
     {
       "split": "train",
@@ -1456,7 +1456,7 @@
         96
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 323
+      "stone_voxels_in_roi": 339
     },
     {
       "split": "train",
@@ -1470,7 +1470,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1409
+      "stone_voxels_in_roi": 1340
     },
     {
       "split": "train",
@@ -1512,7 +1512,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2467
+      "stone_voxels_in_roi": 2666
     },
     {
       "split": "train",
@@ -1554,7 +1554,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5372
+      "stone_voxels_in_roi": 5428
     },
     {
       "split": "train",
@@ -1582,7 +1582,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 11568
+      "stone_voxels_in_roi": 11843
     },
     {
       "split": "train",
@@ -1638,7 +1638,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2272
+      "stone_voxels_in_roi": 2256
     },
     {
       "split": "train",
@@ -1666,7 +1666,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 121
+      "stone_voxels_in_roi": 122
     },
     {
       "split": "train",
@@ -1680,7 +1680,7 @@
         130
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 12552
+      "stone_voxels_in_roi": 11864
     },
     {
       "split": "train",
@@ -1694,7 +1694,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 6744
+      "stone_voxels_in_roi": 6525
     },
     {
       "split": "train",
@@ -1708,7 +1708,7 @@
         112
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 769
+      "stone_voxels_in_roi": 697
     },
     {
       "split": "train",
@@ -1722,7 +1722,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1094
+      "stone_voxels_in_roi": 1160
     },
     {
       "split": "train",
@@ -1876,7 +1876,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 503
+      "stone_voxels_in_roi": 449
     },
     {
       "split": "train",
@@ -1932,7 +1932,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3525
+      "stone_voxels_in_roi": 3345
     },
     {
       "split": "train",
@@ -1946,7 +1946,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 138
+      "stone_voxels_in_roi": 124
     },
     {
       "split": "train",
@@ -1960,7 +1960,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 34917
+      "stone_voxels_in_roi": 34481
     },
     {
       "split": "train",
@@ -2016,7 +2016,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 482
+      "stone_voxels_in_roi": 547
     },
     {
       "split": "train",
@@ -2044,7 +2044,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1870
+      "stone_voxels_in_roi": 1960
     },
     {
       "split": "train",
@@ -2072,7 +2072,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 19662
+      "stone_voxels_in_roi": 19458
     },
     {
       "split": "train",
@@ -2100,7 +2100,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 257
+      "stone_voxels_in_roi": 356
     },
     {
       "split": "train",
@@ -2114,7 +2114,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 505
+      "stone_voxels_in_roi": 591
     },
     {
       "split": "train",
@@ -2142,7 +2142,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4507
+      "stone_voxels_in_roi": 4553
     },
     {
       "split": "train",
@@ -2156,7 +2156,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 740
+      "stone_voxels_in_roi": 807
     },
     {
       "split": "train",
@@ -2170,7 +2170,7 @@
         105
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 874
+      "stone_voxels_in_roi": 814
     },
     {
       "split": "train",
@@ -2198,7 +2198,7 @@
         127
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 956
+      "stone_voxels_in_roi": 900
     },
     {
       "split": "train",
@@ -2212,7 +2212,7 @@
         164
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 102802
+      "stone_voxels_in_roi": 98797
     },
     {
       "split": "train",
@@ -2240,7 +2240,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2291
+      "stone_voxels_in_roi": 2752
     },
     {
       "split": "train",
@@ -2254,7 +2254,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7255
+      "stone_voxels_in_roi": 7184
     },
     {
       "split": "train",
@@ -2282,7 +2282,7 @@
         105
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8424
+      "stone_voxels_in_roi": 8129
     },
     {
       "split": "train",
@@ -2296,7 +2296,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3466
+      "stone_voxels_in_roi": 3275
     },
     {
       "split": "train",
@@ -2310,7 +2310,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 26120
+      "stone_voxels_in_roi": 26021
     },
     {
       "split": "train",
@@ -2324,7 +2324,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10094
+      "stone_voxels_in_roi": 9983
     },
     {
       "split": "train",
@@ -2338,7 +2338,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 32736
+      "stone_voxels_in_roi": 31947
     },
     {
       "split": "train",
@@ -2366,7 +2366,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 11521
+      "stone_voxels_in_roi": 11356
     },
     {
       "split": "train",
@@ -2422,7 +2422,7 @@
         105
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3284
+      "stone_voxels_in_roi": 3899
     },
     {
       "split": "train",
@@ -2436,7 +2436,7 @@
         126
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5508
+      "stone_voxels_in_roi": 5472
     },
     {
       "split": "train",
@@ -2464,7 +2464,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 38589
+      "stone_voxels_in_roi": 38344
     },
     {
       "split": "train",
@@ -2478,7 +2478,7 @@
         134
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 62971
+      "stone_voxels_in_roi": 62714
     },
     {
       "split": "train",
@@ -2492,7 +2492,7 @@
         98
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 17063
+      "stone_voxels_in_roi": 15683
     },
     {
       "split": "train",
@@ -2520,7 +2520,7 @@
         112
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 431
+      "stone_voxels_in_roi": 429
     },
     {
       "split": "train",
@@ -2534,7 +2534,7 @@
         106
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 66
+      "stone_voxels_in_roi": 65
     },
     {
       "split": "train",
@@ -2618,7 +2618,7 @@
         143
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 6104
+      "stone_voxels_in_roi": 6035
     },
     {
       "split": "train",
@@ -2688,7 +2688,7 @@
         131
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 9737
+      "stone_voxels_in_roi": 9270
     },
     {
       "split": "train",
@@ -2744,7 +2744,7 @@
         128
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 251
+      "stone_voxels_in_roi": 299
     },
     {
       "split": "train",
@@ -2758,7 +2758,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5
+      "stone_voxels_in_roi": 8
     },
     {
       "split": "train",
@@ -2772,7 +2772,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 612
+      "stone_voxels_in_roi": 647
     },
     {
       "split": "train",
@@ -2786,7 +2786,7 @@
         103
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 6445
+      "stone_voxels_in_roi": 6818
     },
     {
       "split": "train",
@@ -2814,7 +2814,7 @@
         98
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 15119
+      "stone_voxels_in_roi": 14741
     },
     {
       "split": "train",
@@ -2828,7 +2828,7 @@
         127
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 18326
+      "stone_voxels_in_roi": 18035
     },
     {
       "split": "train",
@@ -2926,7 +2926,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10081
+      "stone_voxels_in_roi": 9956
     },
     {
       "split": "train",
@@ -2940,7 +2940,7 @@
         104
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 6785
+      "stone_voxels_in_roi": 6645
     },
     {
       "split": "train",
@@ -2968,7 +2968,7 @@
         95
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1603
+      "stone_voxels_in_roi": 1700
     },
     {
       "split": "train",
@@ -2982,7 +2982,7 @@
         93
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1036
+      "stone_voxels_in_roi": 1014
     },
     {
       "split": "train",
@@ -2996,7 +2996,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 71
+      "stone_voxels_in_roi": 74
     },
     {
       "split": "train",
@@ -3024,7 +3024,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 207
+      "stone_voxels_in_roi": 212
     },
     {
       "split": "train",
@@ -3080,7 +3080,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 18213
+      "stone_voxels_in_roi": 19838
     },
     {
       "split": "train",
@@ -3136,7 +3136,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 11018
+      "stone_voxels_in_roi": 10341
     },
     {
       "split": "train",
@@ -3150,7 +3150,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 33
+      "stone_voxels_in_roi": 37
     },
     {
       "split": "train",
@@ -3178,7 +3178,7 @@
         92
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1821
+      "stone_voxels_in_roi": 1804
     },
     {
       "split": "train",
@@ -3192,7 +3192,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 579
+      "stone_voxels_in_roi": 559
     },
     {
       "split": "train",
@@ -3234,7 +3234,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5207
+      "stone_voxels_in_roi": 5109
     },
     {
       "split": "train",
@@ -3290,7 +3290,7 @@
         101
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3099
+      "stone_voxels_in_roi": 2959
     },
     {
       "split": "train",
@@ -3304,7 +3304,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 25143
+      "stone_voxels_in_roi": 24210
     },
     {
       "split": "train",
@@ -3318,7 +3318,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1463
+      "stone_voxels_in_roi": 1331
     },
     {
       "split": "train",
@@ -3332,7 +3332,7 @@
         108
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 505
+      "stone_voxels_in_roi": 457
     },
     {
       "split": "train",
@@ -3346,7 +3346,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 312
+      "stone_voxels_in_roi": 337
     },
     {
       "split": "train",
@@ -3388,7 +3388,7 @@
         146
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7859
+      "stone_voxels_in_roi": 7506
     },
     {
       "split": "train",
@@ -3402,7 +3402,7 @@
         95
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 131
+      "stone_voxels_in_roi": 135
     },
     {
       "split": "train",
@@ -3416,7 +3416,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3960
+      "stone_voxels_in_roi": 4020
     },
     {
       "split": "train",
@@ -3444,7 +3444,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8592
+      "stone_voxels_in_roi": 9299
     },
     {
       "split": "train",
@@ -3458,7 +3458,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 18987
+      "stone_voxels_in_roi": 21057
     },
     {
       "split": "train",
@@ -3472,7 +3472,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 300
+      "stone_voxels_in_roi": 322
     },
     {
       "split": "train",
@@ -3486,7 +3486,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5
+      "stone_voxels_in_roi": 7
     },
     {
       "split": "train",
@@ -3500,7 +3500,7 @@
         171
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3423
+      "stone_voxels_in_roi": 3422
     },
     {
       "split": "train",
@@ -3528,7 +3528,7 @@
         127
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 146
+      "stone_voxels_in_roi": 167
     },
     {
       "split": "train",
@@ -3570,7 +3570,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7442
+      "stone_voxels_in_roi": 7333
     },
     {
       "split": "train",
@@ -3584,7 +3584,7 @@
         103
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 283
+      "stone_voxels_in_roi": 277
     },
     {
       "split": "train",
@@ -3598,7 +3598,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1559
+      "stone_voxels_in_roi": 1544
     },
     {
       "split": "train",
@@ -3612,7 +3612,7 @@
         143
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1090
+      "stone_voxels_in_roi": 979
     },
     {
       "split": "train",
@@ -3654,7 +3654,7 @@
         127
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 17794
+      "stone_voxels_in_roi": 18413
     },
     {
       "split": "train",
@@ -3752,7 +3752,7 @@
         112
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 559
+      "stone_voxels_in_roi": 556
     },
     {
       "split": "train",
@@ -3766,7 +3766,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1110
+      "stone_voxels_in_roi": 1146
     },
     {
       "split": "train",
@@ -3780,7 +3780,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3297
+      "stone_voxels_in_roi": 3436
     },
     {
       "split": "train",
@@ -3822,7 +3822,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 12
+      "stone_voxels_in_roi": 15
     },
     {
       "split": "train",
@@ -3836,7 +3836,7 @@
         85
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 12
+      "stone_voxels_in_roi": 28
     },
     {
       "split": "train",
@@ -3864,7 +3864,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 16298
+      "stone_voxels_in_roi": 16168
     },
     {
       "split": "train",
@@ -3892,7 +3892,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4534
+      "stone_voxels_in_roi": 4472
     },
     {
       "split": "train",
@@ -3906,7 +3906,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 500
+      "stone_voxels_in_roi": 486
     },
     {
       "split": "train",
@@ -3976,7 +3976,7 @@
         104
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 735
+      "stone_voxels_in_roi": 816
     },
     {
       "split": "train",
@@ -4004,7 +4004,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1657
+      "stone_voxels_in_roi": 1642
     },
     {
       "split": "train",
@@ -4032,7 +4032,7 @@
         122
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 9504
+      "stone_voxels_in_roi": 9221
     },
     {
       "split": "train",
@@ -4046,7 +4046,7 @@
         131
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7672
+      "stone_voxels_in_roi": 8443
     },
     {
       "split": "train",
@@ -4074,7 +4074,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 499
+      "stone_voxels_in_roi": 719
     },
     {
       "split": "train",
@@ -4102,7 +4102,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 48261
+      "stone_voxels_in_roi": 48902
     },
     {
       "split": "train",
@@ -4116,7 +4116,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 565
+      "stone_voxels_in_roi": 649
     },
     {
       "split": "train",
@@ -4130,7 +4130,7 @@
         112
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 949
+      "stone_voxels_in_roi": 922
     },
     {
       "split": "train",
@@ -4158,7 +4158,7 @@
         127
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10486
+      "stone_voxels_in_roi": 10816
     },
     {
       "split": "train",
@@ -4172,7 +4172,7 @@
         103
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5090
+      "stone_voxels_in_roi": 5339
     },
     {
       "split": "train",
@@ -4186,7 +4186,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 361
+      "stone_voxels_in_roi": 382
     },
     {
       "split": "train",
@@ -4200,7 +4200,7 @@
         170
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2408
+      "stone_voxels_in_roi": 2361
     },
     {
       "split": "train",
@@ -4214,7 +4214,7 @@
         146
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 253
+      "stone_voxels_in_roi": 250
     },
     {
       "split": "train",
@@ -4228,7 +4228,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 119
+      "stone_voxels_in_roi": 110
     },
     {
       "split": "train",
@@ -4242,7 +4242,7 @@
         132
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1294
+      "stone_voxels_in_roi": 1289
     },
     {
       "split": "train",
@@ -4270,7 +4270,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2784
+      "stone_voxels_in_roi": 2723
     },
     {
       "split": "train",
@@ -4284,7 +4284,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 174
+      "stone_voxels_in_roi": 199
     },
     {
       "split": "train",
@@ -4298,7 +4298,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4386
+      "stone_voxels_in_roi": 4515
     },
     {
       "split": "train",
@@ -4312,7 +4312,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 74
+      "stone_voxels_in_roi": 66
     },
     {
       "split": "train",
@@ -4326,7 +4326,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1112
+      "stone_voxels_in_roi": 1058
     },
     {
       "split": "train",
@@ -4340,7 +4340,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5744
+      "stone_voxels_in_roi": 5915
     },
     {
       "split": "train",
@@ -4354,7 +4354,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 18732
+      "stone_voxels_in_roi": 19273
     },
     {
       "split": "train",
@@ -4368,7 +4368,7 @@
         98
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 9622
+      "stone_voxels_in_roi": 9440
     },
     {
       "split": "train",
@@ -4382,7 +4382,7 @@
         97
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3774
+      "stone_voxels_in_roi": 3654
     },
     {
       "split": "train",
@@ -4480,7 +4480,7 @@
         122
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3262
+      "stone_voxels_in_roi": 3605
     },
     {
       "split": "train",
@@ -4508,7 +4508,7 @@
         134
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 119065
+      "stone_voxels_in_roi": 120384
     },
     {
       "split": "train",
@@ -4564,7 +4564,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 620
+      "stone_voxels_in_roi": 648
     },
     {
       "split": "train",
@@ -4592,7 +4592,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 56
+      "stone_voxels_in_roi": 58
     },
     {
       "split": "train",
@@ -4662,7 +4662,7 @@
         119
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4998
+      "stone_voxels_in_roi": 4994
     },
     {
       "split": "train",
@@ -4690,7 +4690,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2380
+      "stone_voxels_in_roi": 2532
     },
     {
       "split": "train",
@@ -4704,7 +4704,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1165
+      "stone_voxels_in_roi": 1238
     },
     {
       "split": "train",
@@ -4718,7 +4718,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 88
+      "stone_voxels_in_roi": 96
     },
     {
       "split": "train",
@@ -4732,7 +4732,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8
+      "stone_voxels_in_roi": 9
     },
     {
       "split": "train",
@@ -4746,7 +4746,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 9
+      "stone_voxels_in_roi": 10
     },
     {
       "split": "train",
@@ -4774,7 +4774,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 501
+      "stone_voxels_in_roi": 517
     },
     {
       "split": "train",
@@ -4788,7 +4788,7 @@
         118
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 359
+      "stone_voxels_in_roi": 407
     },
     {
       "split": "train",
@@ -4830,7 +4830,7 @@
         99
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 339
+      "stone_voxels_in_roi": 333
     },
     {
       "split": "train",
@@ -4872,7 +4872,7 @@
         99
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1757
+      "stone_voxels_in_roi": 1731
     },
     {
       "split": "val",
@@ -4886,7 +4886,7 @@
         88
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 194
+      "stone_voxels_in_roi": 223
     },
     {
       "split": "val",
@@ -4984,7 +4984,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8988
+      "stone_voxels_in_roi": 9343
     },
     {
       "split": "val",
@@ -5026,7 +5026,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8919
+      "stone_voxels_in_roi": 8658
     },
     {
       "split": "val",
@@ -5054,7 +5054,7 @@
         97
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5
+      "stone_voxels_in_roi": 2
     },
     {
       "split": "val",
@@ -5068,7 +5068,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4389
+      "stone_voxels_in_roi": 4479
     },
     {
       "split": "val",
@@ -5082,7 +5082,7 @@
         108
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 119
+      "stone_voxels_in_roi": 143
     },
     {
       "split": "val",
@@ -5096,7 +5096,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5408
+      "stone_voxels_in_roi": 5406
     },
     {
       "split": "val",
@@ -5124,7 +5124,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 266
+      "stone_voxels_in_roi": 296
     },
     {
       "split": "val",
@@ -5138,7 +5138,7 @@
         113
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 344
+      "stone_voxels_in_roi": 299
     },
     {
       "split": "val",
@@ -5180,7 +5180,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 11362
+      "stone_voxels_in_roi": 11157
     },
     {
       "split": "val",
@@ -5194,7 +5194,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7555
+      "stone_voxels_in_roi": 7407
     },
     {
       "split": "val",
@@ -5208,7 +5208,7 @@
         104
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1321
+      "stone_voxels_in_roi": 1331
     },
     {
       "split": "val",
@@ -5222,7 +5222,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3
+      "stone_voxels_in_roi": 1
     },
     {
       "split": "val",
@@ -5236,7 +5236,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5463
+      "stone_voxels_in_roi": 6037
     },
     {
       "split": "val",
@@ -5264,7 +5264,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7120
+      "stone_voxels_in_roi": 7123
     },
     {
       "split": "val",
@@ -5278,7 +5278,7 @@
         115
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 26250
+      "stone_voxels_in_roi": 26049
     },
     {
       "split": "val",
@@ -5306,7 +5306,7 @@
         111
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 11227
+      "stone_voxels_in_roi": 10607
     },
     {
       "split": "val",
@@ -5320,7 +5320,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5555
+      "stone_voxels_in_roi": 6377
     },
     {
       "split": "val",
@@ -5334,7 +5334,7 @@
         143
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 103
+      "stone_voxels_in_roi": 136
     },
     {
       "split": "val",
@@ -5390,7 +5390,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8347
+      "stone_voxels_in_roi": 8268
     },
     {
       "split": "val",
@@ -5404,7 +5404,7 @@
         122
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 147
+      "stone_voxels_in_roi": 188
     },
     {
       "split": "val",
@@ -5432,7 +5432,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 9335
+      "stone_voxels_in_roi": 9097
     },
     {
       "split": "val",
@@ -5502,7 +5502,7 @@
         90
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1672
+      "stone_voxels_in_roi": 1548
     },
     {
       "split": "val",
@@ -5530,7 +5530,7 @@
         99
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 68
+      "stone_voxels_in_roi": 73
     },
     {
       "split": "val",
@@ -5586,7 +5586,7 @@
         107
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 12402
+      "stone_voxels_in_roi": 13104
     },
     {
       "split": "val",
@@ -5614,7 +5614,7 @@
         106
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1877
+      "stone_voxels_in_roi": 1872
     },
     {
       "split": "val",
@@ -5628,7 +5628,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3417
+      "stone_voxels_in_roi": 3411
     },
     {
       "split": "val",
@@ -5656,7 +5656,7 @@
         124
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5245
+      "stone_voxels_in_roi": 4849
     },
     {
       "split": "val",
@@ -5670,7 +5670,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 7276
+      "stone_voxels_in_roi": 7036
     },
     {
       "split": "val",
@@ -5712,7 +5712,7 @@
         116
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 101
+      "stone_voxels_in_roi": 39
     },
     {
       "split": "val",
@@ -5768,7 +5768,7 @@
         125
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 811
+      "stone_voxels_in_roi": 1056
     },
     {
       "split": "val",
@@ -5796,7 +5796,7 @@
         140
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 123704
+      "stone_voxels_in_roi": 122941
     },
     {
       "split": "val",
@@ -5810,7 +5810,7 @@
         164
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 115808
+      "stone_voxels_in_roi": 113938
     },
     {
       "split": "val",
@@ -6006,7 +6006,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5845
+      "stone_voxels_in_roi": 5803
     },
     {
       "split": "test",
@@ -6076,7 +6076,7 @@
         125
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 134
+      "stone_voxels_in_roi": 144
     },
     {
       "split": "test",
@@ -6090,7 +6090,7 @@
         108
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 194
+      "stone_voxels_in_roi": 219
     },
     {
       "split": "test",
@@ -6174,7 +6174,7 @@
         99
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 13132
+      "stone_voxels_in_roi": 12856
     },
     {
       "split": "test",
@@ -6216,7 +6216,7 @@
         120
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2863
+      "stone_voxels_in_roi": 2766
     },
     {
       "split": "test",
@@ -6230,7 +6230,7 @@
         108
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 870
+      "stone_voxels_in_roi": 854
     },
     {
       "split": "test",
@@ -6244,7 +6244,7 @@
         114
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 2065
+      "stone_voxels_in_roi": 2010
     },
     {
       "split": "test",
@@ -6300,7 +6300,7 @@
         137
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1535
+      "stone_voxels_in_roi": 1621
     },
     {
       "split": "test",
@@ -6314,7 +6314,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 48
+      "stone_voxels_in_roi": 34
     },
     {
       "split": "test",
@@ -6328,7 +6328,7 @@
         121
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 284
+      "stone_voxels_in_roi": 341
     },
     {
       "split": "test",
@@ -6370,7 +6370,7 @@
         110
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1589
+      "stone_voxels_in_roi": 1564
     },
     {
       "split": "test",
@@ -6384,7 +6384,7 @@
         146
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5068
+      "stone_voxels_in_roi": 4723
     },
     {
       "split": "test",
@@ -6398,7 +6398,7 @@
         140
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10384
+      "stone_voxels_in_roi": 9690
     },
     {
       "split": "test",
@@ -6412,7 +6412,7 @@
         130
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 476
+      "stone_voxels_in_roi": 447
     },
     {
       "split": "test",
@@ -6454,7 +6454,7 @@
         137
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 21385
+      "stone_voxels_in_roi": 20745
     },
     {
       "split": "test",
@@ -6468,7 +6468,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5580
+      "stone_voxels_in_roi": 5804
     },
     {
       "split": "test",
@@ -6496,7 +6496,7 @@
         117
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 35
+      "stone_voxels_in_roi": 34
     },
     {
       "split": "test",
@@ -6538,7 +6538,7 @@
         105
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 8069
+      "stone_voxels_in_roi": 8035
     },
     {
       "split": "test",
@@ -6580,7 +6580,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 512
+      "stone_voxels_in_roi": 557
     },
     {
       "split": "test",
@@ -6608,7 +6608,7 @@
         166
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 13435
+      "stone_voxels_in_roi": 13278
     },
     {
       "split": "test",
@@ -6636,7 +6636,7 @@
         135
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 30209
+      "stone_voxels_in_roi": 28790
     },
     {
       "split": "test",
@@ -6692,7 +6692,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 124
+      "stone_voxels_in_roi": 127
     },
     {
       "split": "test",
@@ -6706,7 +6706,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 1305
+      "stone_voxels_in_roi": 1333
     },
     {
       "split": "test",
@@ -6734,7 +6734,7 @@
         123
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 5844
+      "stone_voxels_in_roi": 5043
     },
     {
       "split": "test",
@@ -6832,7 +6832,7 @@
         109
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 4039
+      "stone_voxels_in_roi": 4008
     },
     {
       "split": "test",
@@ -6902,7 +6902,7 @@
         106
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 42
+      "stone_voxels_in_roi": 40
     },
     {
       "split": "test",
@@ -6930,7 +6930,7 @@
         133
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 10614
+      "stone_voxels_in_roi": 10718
     },
     {
       "split": "test",
