@@ -1,0 +1,1458 @@
+{
+  "source_patients": "D:\\kidney-stones-master-thesis\\datasets\\iczmp\\patients.json",
+  "source_ras_manifest": "D:\\kidney-stones-master-thesis\\datasets\\iczmp\\preprocessed_ras\\manifest.json",
+  "kidney_masks": "TotalSegmentator task 'total' (totalseg/PacN), labels 2/3 -> 2",
+  "target_spacing_mm": [
+    0.75,
+    0.75,
+    1.25
+  ],
+  "margin_voxels": [
+    27,
+    27,
+    16
+  ],
+  "minimum_component_volume_mm3": 15000.0,
+  "mask_resampling_mode": "sdt",
+  "sdt_distance_space": "index",
+  "array_axes": "X, Y, Z of the resampled RAS volume (as in the Chinese set)",
+  "stone_masks": "none yet - draw with scripts/mask_editor.py",
+  "annotated_stone_z_note": "annotated_stone_z: stone slice ranges from patients.json mapped to ROI-local z; z only - a range is listed for both kidneys when it overlaps both, the side is not known from slices",
+  "roi_count": 34,
+  "skipped_patients": [
+    {
+      "patient_id": "Pac12",
+      "reason": "Kidney ROI not found: extreme scoliosis, TotalSegmentator misses both kidneys (also after +-90 deg rotation); decision postponed"
+    }
+  ],
+  "warnings": {},
+  "annotated_stones_outside_rois": {
+    "Pac2": [
+      {
+        "z": [
+          43,
+          60
+        ],
+        "source": "stones_slices"
+      }
+    ],
+    "Pac4": [
+      {
+        "z": [
+          19,
+          144
+        ],
+        "source": "stones_slices"
+      }
+    ],
+    "Pac6": [
+      {
+        "z": [
+          94,
+          94
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          100,
+          100
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          106,
+          106
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          113,
+          113
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          119,
+          134
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          138,
+          138
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          144,
+          144
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          150,
+          150
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          156,
+          156
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          163,
+          163
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          169,
+          169
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          175,
+          175
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          181,
+          181
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          184,
+          206
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          213,
+          213
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          219,
+          219
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          225,
+          225
+        ],
+        "source": "stones_slices"
+      }
+    ],
+    "Pac7": [
+      {
+        "z": [
+          116,
+          132
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          119,
+          125
+        ],
+        "source": "info_note_stone"
+      }
+    ],
+    "Pac8": [
+      {
+        "z": [
+          88,
+          99
+        ],
+        "source": "stones_slices"
+      }
+    ],
+    "Pac14": [
+      {
+        "z": [
+          225,
+          308
+        ],
+        "source": "stones_slices"
+      },
+      {
+        "z": [
+          352,
+          370
+        ],
+        "source": "stones_slices"
+      }
+    ],
+    "Pac16": [
+      {
+        "z": [
+          107,
+          117
+        ],
+        "source": "info_note_stone"
+      }
+    ],
+    "Pac18": [
+      {
+        "z": [
+          374,
+          392
+        ],
+        "source": "info_note_uncertain"
+      }
+    ]
+  },
+  "rois": [
+    {
+      "split": "test",
+      "patient_id": "Pac2",
+      "side": "L",
+      "image_npy": "test\\Pac2_L_img.npy",
+      "mask_npy": "test\\Pac2_L_mask.npy",
+      "roi_shape": [
+        161,
+        144,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        52,
+        131,
+        182
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac2",
+      "side": "R",
+      "image_npy": "test\\Pac2_R_img.npy",
+      "mask_npy": "test\\Pac2_R_mask.npy",
+      "roi_shape": [
+        156,
+        161,
+        115
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        249,
+        135,
+        173
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac3",
+      "side": "L",
+      "image_npy": "test\\Pac3_L_img.npy",
+      "mask_npy": "test\\Pac3_L_mask.npy",
+      "roi_shape": [
+        145,
+        126,
+        118
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        59,
+        167,
+        208
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            21,
+            35
+          ],
+          "z_source": [
+            359,
+            379
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac3",
+      "side": "R",
+      "image_npy": "test\\Pac3_R_img.npy",
+      "mask_npy": "test\\Pac3_R_mask.npy",
+      "roi_shape": [
+        140,
+        133,
+        120
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        257,
+        160,
+        208
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            21,
+            35
+          ],
+          "z_source": [
+            359,
+            379
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac4",
+      "side": "L",
+      "image_npy": "test\\Pac4_L_img.npy",
+      "mask_npy": "test\\Pac4_L_mask.npy",
+      "roi_shape": [
+        138,
+        128,
+        119
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        85,
+        143,
+        153
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac4",
+      "side": "R",
+      "image_npy": "test\\Pac4_R_img.npy",
+      "mask_npy": "test\\Pac4_R_mask.npy",
+      "roi_shape": [
+        146,
+        118,
+        122
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        253,
+        147,
+        148
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac5",
+      "side": "L",
+      "image_npy": "test\\Pac5_L_img.npy",
+      "mask_npy": "test\\Pac5_L_mask.npy",
+      "roi_shape": [
+        118,
+        104,
+        87
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        45,
+        57,
+        76
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            0,
+            64
+          ],
+          "z_source": [
+            27,
+            139
+          ],
+          "source": "stones_slices"
+        }
+      ],
+      "hard_example": "Contrast-enhanced (urographic phase) child CT; fungal bezoar with calcifications in the right renal pelvis - tests robustness to contrast"
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac5",
+      "side": "R",
+      "image_npy": "test\\Pac5_R_img.npy",
+      "mask_npy": "test\\Pac5_R_mask.npy",
+      "roi_shape": [
+        110,
+        112,
+        90
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        155,
+        59,
+        64
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            0,
+            76
+          ],
+          "z_source": [
+            27,
+            139
+          ],
+          "source": "stones_slices"
+        }
+      ],
+      "hard_example": "Contrast-enhanced (urographic phase) child CT; fungal bezoar with calcifications in the right renal pelvis - tests robustness to contrast"
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac6",
+      "side": "L",
+      "image_npy": "test\\Pac6_L_img.npy",
+      "mask_npy": "test\\Pac6_L_mask.npy",
+      "roi_shape": [
+        129,
+        108,
+        100
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        79,
+        117,
+        234
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac6",
+      "side": "R",
+      "image_npy": "test\\Pac6_R_img.npy",
+      "mask_npy": "test\\Pac6_R_mask.npy",
+      "roi_shape": [
+        110,
+        122,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        263,
+        120,
+        226
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac7",
+      "side": "L",
+      "image_npy": "test\\Pac7_L_img.npy",
+      "mask_npy": "test\\Pac7_L_mask.npy",
+      "roi_shape": [
+        128,
+        122,
+        110
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        79,
+        119,
+        198
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            51,
+            55
+          ],
+          "z_source": [
+            390,
+            394
+          ],
+          "source": "info_note_uncertain"
+        },
+        {
+          "z_roi": [
+            52,
+            61
+          ],
+          "z_source": [
+            392,
+            403
+          ],
+          "source": "stones_slices"
+        },
+        {
+          "z_roi": [
+            53,
+            59
+          ],
+          "z_source": [
+            394,
+            401
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac7",
+      "side": "R",
+      "image_npy": "test\\Pac7_R_img.npy",
+      "mask_npy": "test\\Pac7_R_mask.npy",
+      "roi_shape": [
+        111,
+        122,
+        105
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        230,
+        123,
+        199
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            50,
+            54
+          ],
+          "z_source": [
+            390,
+            394
+          ],
+          "source": "info_note_uncertain"
+        },
+        {
+          "z_roi": [
+            51,
+            60
+          ],
+          "z_source": [
+            392,
+            403
+          ],
+          "source": "stones_slices"
+        },
+        {
+          "z_roi": [
+            52,
+            58
+          ],
+          "z_source": [
+            394,
+            401
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac8",
+      "side": "L",
+      "image_npy": "test\\Pac8_L_img.npy",
+      "mask_npy": "test\\Pac8_L_mask.npy",
+      "roi_shape": [
+        139,
+        126,
+        109
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        18,
+        81,
+        183
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            43,
+            52
+          ],
+          "z_source": [
+            354,
+            366
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac8",
+      "side": "R",
+      "image_npy": "test\\Pac8_R_img.npy",
+      "mask_npy": "test\\Pac8_R_mask.npy",
+      "roi_shape": [
+        130,
+        132,
+        113
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        171,
+        85,
+        175
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            51,
+            60
+          ],
+          "z_source": [
+            354,
+            366
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac10",
+      "side": "L",
+      "image_npy": "test\\Pac10_L_img.npy",
+      "mask_npy": "test\\Pac10_L_mask.npy",
+      "roi_shape": [
+        140,
+        106,
+        79
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        223,
+        161,
+        205
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            41,
+            59
+          ],
+          "z_source": [
+            385,
+            411
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac10",
+      "side": "R",
+      "image_npy": "test\\Pac10_R_img.npy",
+      "mask_npy": "test\\Pac10_R_mask.npy",
+      "roi_shape": [
+        171,
+        174,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "manual",
+      "roi_start_resampled": [
+        301,
+        102,
+        103
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            22,
+            55
+          ],
+          "z_source": [
+            197,
+            246
+          ],
+          "source": "stones_slices"
+        },
+        {
+          "z_roi": [
+            80,
+            96
+          ],
+          "z_source": [
+            287,
+            310
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac11",
+      "side": "L",
+      "image_npy": "test\\Pac11_L_img.npy",
+      "mask_npy": "test\\Pac11_L_mask.npy",
+      "roi_shape": [
+        116,
+        100,
+        95
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        44,
+        93,
+        144
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            58,
+            65
+          ],
+          "z_source": [
+            844,
+            870
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac11",
+      "side": "R",
+      "image_npy": "test\\Pac11_R_img.npy",
+      "mask_npy": "test\\Pac11_R_mask.npy",
+      "roi_shape": [
+        114,
+        107,
+        91
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        171,
+        95,
+        137
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            65,
+            72
+          ],
+          "z_source": [
+            844,
+            870
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac13",
+      "side": "L",
+      "image_npy": "test\\Pac13_L_img.npy",
+      "mask_npy": "test\\Pac13_L_mask.npy",
+      "roi_shape": [
+        132,
+        122,
+        105
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        63,
+        139,
+        186
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            6,
+            20
+          ],
+          "z_source": [
+            302,
+            320
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac13",
+      "side": "R",
+      "image_npy": "test\\Pac13_R_img.npy",
+      "mask_npy": "test\\Pac13_R_mask.npy",
+      "roi_shape": [
+        137,
+        145,
+        102
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        201,
+        143,
+        176
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            16,
+            30
+          ],
+          "z_source": [
+            302,
+            320
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac14",
+      "side": "L",
+      "image_npy": "test\\Pac14_L_img.npy",
+      "mask_npy": "test\\Pac14_L_mask.npy",
+      "roi_shape": [
+        114,
+        108,
+        97
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        49,
+        79,
+        136
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            17,
+            24
+          ],
+          "z_source": [
+            639,
+            662
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac14",
+      "side": "R",
+      "image_npy": "test\\Pac14_R_img.npy",
+      "mask_npy": "test\\Pac14_R_mask.npy",
+      "roi_shape": [
+        112,
+        118,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        167,
+        71,
+        126
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            27,
+            34
+          ],
+          "z_source": [
+            639,
+            662
+          ],
+          "source": "stones_slices"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac15",
+      "side": "L",
+      "image_npy": "test\\Pac15_L_img.npy",
+      "mask_npy": "test\\Pac15_L_mask.npy",
+      "roi_shape": [
+        132,
+        158,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        95,
+        106,
+        19
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            31,
+            40
+          ],
+          "z_source": [
+            80,
+            91
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac15",
+      "side": "R",
+      "image_npy": "test\\Pac15_R_img.npy",
+      "mask_npy": "test\\Pac15_R_mask.npy",
+      "roi_shape": [
+        151,
+        156,
+        123
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        243,
+        111,
+        17
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            33,
+            42
+          ],
+          "z_source": [
+            80,
+            91
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac16",
+      "side": "L",
+      "image_npy": "test\\Pac16_L_img.npy",
+      "mask_npy": "test\\Pac16_L_mask.npy",
+      "roi_shape": [
+        136,
+        116,
+        104
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        79,
+        127,
+        181
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac16",
+      "side": "R",
+      "image_npy": "test\\Pac16_R_img.npy",
+      "mask_npy": "test\\Pac16_R_mask.npy",
+      "roi_shape": [
+        145,
+        134,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        237,
+        129,
+        166
+      ],
+      "annotated_stone_z": []
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac18",
+      "side": "L",
+      "image_npy": "test\\Pac18_L_img.npy",
+      "mask_npy": "test\\Pac18_L_mask.npy",
+      "roi_shape": [
+        127,
+        122,
+        111
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        54,
+        91,
+        209
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            20,
+            23
+          ],
+          "z_source": [
+            958,
+            966
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            66,
+            71
+          ],
+          "z_source": [
+            1147,
+            1165
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac18",
+      "side": "R",
+      "image_npy": "test\\Pac18_R_img.npy",
+      "mask_npy": "test\\Pac18_R_mask.npy",
+      "roi_shape": [
+        139,
+        141,
+        116
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        187,
+        82,
+        209
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            20,
+            23
+          ],
+          "z_source": [
+            958,
+            966
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            66,
+            71
+          ],
+          "z_source": [
+            1147,
+            1165
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac19",
+      "side": "L",
+      "image_npy": "test\\Pac19_L_img.npy",
+      "mask_npy": "test\\Pac19_L_mask.npy",
+      "roi_shape": [
+        140,
+        123,
+        114
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        123,
+        128,
+        234
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            67,
+            74
+          ],
+          "z_source": [
+            472,
+            480
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac19",
+      "side": "R",
+      "image_npy": "test\\Pac19_R_img.npy",
+      "mask_npy": "test\\Pac19_R_mask.npy",
+      "roi_shape": [
+        124,
+        130,
+        117
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        267,
+        137,
+        220
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            81,
+            88
+          ],
+          "z_source": [
+            472,
+            480
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac20",
+      "side": "L",
+      "image_npy": "test\\Pac20_L_img.npy",
+      "mask_npy": "test\\Pac20_L_mask.npy",
+      "roi_shape": [
+        144,
+        113,
+        106
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        113,
+        152,
+        192
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            36,
+            41
+          ],
+          "z_source": [
+            357,
+            363
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            54,
+            58
+          ],
+          "z_source": [
+            385,
+            389
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            68,
+            73
+          ],
+          "z_source": [
+            408,
+            413
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac20",
+      "side": "R",
+      "image_npy": "test\\Pac20_R_img.npy",
+      "mask_npy": "test\\Pac20_R_mask.npy",
+      "roi_shape": [
+        123,
+        143,
+        107
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        273,
+        154,
+        174
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            54,
+            59
+          ],
+          "z_source": [
+            357,
+            363
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            72,
+            76
+          ],
+          "z_source": [
+            385,
+            389
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            86,
+            91
+          ],
+          "z_source": [
+            408,
+            413
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac21",
+      "side": "L",
+      "image_npy": "test\\Pac21_L_img.npy",
+      "mask_npy": "test\\Pac21_L_mask.npy",
+      "roi_shape": [
+        121,
+        112,
+        108
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        42,
+        55,
+        168
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            26,
+            30
+          ],
+          "z_source": [
+            812,
+            824
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            33,
+            38
+          ],
+          "z_source": [
+            841,
+            856
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            51,
+            55
+          ],
+          "z_source": [
+            916,
+            926
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "patient_id": "Pac21",
+      "side": "R",
+      "image_npy": "test\\Pac21_R_img.npy",
+      "mask_npy": "test\\Pac21_R_mask.npy",
+      "roi_shape": [
+        112,
+        116,
+        107
+      ],
+      "has_stone": false,
+      "stone_voxels_in_roi": 0,
+      "roi_type": "kidney",
+      "kidney_source": "totalsegmentator",
+      "roi_start_resampled": [
+        173,
+        65,
+        149
+      ],
+      "annotated_stone_z": [
+        {
+          "z_roi": [
+            45,
+            49
+          ],
+          "z_source": [
+            812,
+            824
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            52,
+            57
+          ],
+          "z_source": [
+            841,
+            856
+          ],
+          "source": "info_note_stone"
+        },
+        {
+          "z_roi": [
+            70,
+            74
+          ],
+          "z_source": [
+            916,
+            926
+          ],
+          "source": "info_note_stone"
+        }
+      ]
+    }
+  ]
+}

@@ -56,9 +56,9 @@ def load_volumes(
     if not np.allclose(image_nifti.affine, mask_nifti.affine):
         raise ValueError("Image and mask affine matrices differ")
 
+    # An empty mask is allowed (e.g. a manual ICZMP ROI without kidney mask):
+    # the viewer then shows the image only.
     labels = [int(value) for value in np.unique(mask) if value != 0]
-    if not labels:
-        raise ValueError("Mask contains no non-zero labels")
     return (
         image,
         mask,
@@ -79,10 +79,13 @@ def initial_window(image: np.ndarray) -> tuple[float, float]:
 
 
 def extract_views(
-    image: np.ndarray, mask: np.ndarray, indices: tuple[int, int, int], label: int
+    image: np.ndarray, mask: np.ndarray, indices: tuple[int, int, int], label: int | None
 ) -> tuple[list[np.ndarray], list[np.ndarray]]:
+    """Slices through ``indices``; ``label=None`` gives empty overlays."""
     x, y, z = indices
     images = [image[x, :, :].T, image[:, y, :].T, image[:, :, z].T]
+    if label is None:
+        return images, [np.zeros(view.shape, dtype=bool) for view in images]
     masks = [mask[x, :, :].T == label, mask[:, y, :].T == label, mask[:, :, z].T == label]
     return images, masks
 
@@ -92,7 +95,7 @@ def show_viewer(
 ) -> None:
     image, mask, labels, spacing, orientation = load_volumes(image_path, mask_path)
     if selected_label is None:
-        selected_label = 1 if 1 in labels else labels[0]
+        selected_label = (1 if 1 in labels else labels[0]) if labels else None
     elif selected_label not in labels:
         raise ValueError(f"Mask label {selected_label} is not present; available labels: {labels}")
 
@@ -174,16 +177,17 @@ def show_viewer(
     refresh()
 
     radio_axis = figure.add_axes([0.86, 0.35, 0.1, 0.18])
+    label_names = [f"{label} - {'stone' if label == 1 else 'kidney' if label == 2 else 'other'}" for label in labels]
     radio = RadioButtons(
         radio_axis,
-        [f"{label} - {'stone' if label == 1 else 'kidney' if label == 2 else 'other'}" for label in labels],
-        active=labels.index(current_label),
+        label_names or ["none (empty mask)"],
+        active=labels.index(current_label) if labels else 0,
     )
     radio_axis.set_title("Mask")
 
     def select_label(label_text: str) -> None:
         nonlocal current_label
-        current_label = int(label_text.split()[0])
+        current_label = int(label_text.split()[0]) if labels else None
         refresh()
 
     radio.on_clicked(select_label)

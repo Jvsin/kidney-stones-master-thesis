@@ -1,0 +1,18 @@
+split,patient_id,roi_count,sides,kidney_right_ml,kidney_left_ml,manual_sides,annotated_ranges,annotated_outside_rois,hard_example,warnings,processing_time_sec
+test,Pac2,2,RL,194.3,188.9,,1,43-60(stones_slices),,,34.4
+test,Pac3,2,RL,120.1,116.7,,1,,,,37.3
+test,Pac4,2,RL,84.6,121.1,,1,19-144(stones_slices),,,32.2
+test,Pac5,2,RL,38.6,47.1,,1,,Contrast-enhanced (urographic phase) child CT; fungal bezoar with calcifications in the right renal pelvis - tests robustness to contrast,,9.1
+test,Pac6,2,RL,86.9,72.2,,17,94-94(stones_slices);100-100(stones_slices);106-106(stones_slices);113-113(stones_slices);119-134(stones_slices);138-138(stones_slices);144-144(stones_slices);150-150(stones_slices);156-156(stones_slices);163-163(stones_slices);169-169(stones_slices);175-175(stones_slices);181-181(stones_slices);184-206(stones_slices);213-213(stones_slices);219-219(stones_slices);225-225(stones_slices),,,38.9
+test,Pac7,2,RL,72.0,72.0,,5,116-132(stones_slices);119-125(info_note_stone),,,29.9
+test,Pac8,2,RL,128.7,97.2,,2,88-99(stones_slices),,,23.0
+test,Pac10,2,RL,,46.7,R,3,,,,27.8
+test,Pac11,2,RL,41.7,39.1,,1,,,,29.6
+test,Pac13,2,RL,110.2,101.2,,1,,,,29.8
+test,Pac14,2,RL,67.6,27.4,,3,225-308(stones_slices);352-370(stones_slices),,,42.8
+test,Pac15,2,RL,183.8,139.6,,1,,,,35.4
+test,Pac16,2,RL,120.3,95.2,,1,107-117(info_note_stone),,,51.9
+test,Pac18,2,RL,140.8,91.0,,3,374-392(info_note_uncertain),,,79.0
+test,Pac19,2,RL,115.5,119.8,,1,,,,77.1
+test,Pac20,2,RL,97.5,104.4,,3,,,,61.7
+test,Pac21,2,RL,65.0,63.3,,3,,,,31.0

@@ -213,6 +213,21 @@ numerów zapisanych w `info.txt`). Pełne opisy, łącznie z opisami duplikatów
 trafiają do lokalnego `datasets/iczmp/descriptions.md`, ignorowanego przez Git.
 Plan dalszych kroków (ROI, maski kamieni) jest w `datasets/iczmp/PLAN.md`.
 
+ROI nerek ICZMP, z tymi samymi parametrami co w zbiorze chinese (funkcje są
+importowane z `preprocess_chinese_roi.py`), tworzy:
+
+```powershell
+python preprocessing\preprocess_iczmp_roi.py
+```
+
+Maski nerek pochodzą z TotalSegmentatora (`datasets/iczmp/totalseg`), a strona
+L/R z jego etykiet. Wynik trafia do `datasets/iczmp/preprocessed_roi/test` w
+formacie `preprocessed_roi_sdt` (maska: nerka = 2, kamieni jeszcze nie ma), więc
+można go otworzyć w `scripts\mask_editor.py --root datasets\iczmp\preprocessed_roi --split all`.
+Każde ROI ma w manifeście `annotated_stone_z`, czyli lokalne zakresy z
+z oznaczonymi kamieniami. Nerki poniżej 15 ml są pomijane z ostrzeżeniem, a
+pacjenci z `DEFERRED_PATIENTS` (obecnie Pac12) nie są przetwarzani.
+
 Pojedynczego pacjenta, bez porównania, można przeglądać w prostszym viewerze:
 
 ```powershell

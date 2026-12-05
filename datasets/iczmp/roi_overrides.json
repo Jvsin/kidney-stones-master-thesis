@@ -1,0 +1,22 @@
+{
+  "Pac10": {
+    "kidney_right": {
+      "kidney_low": [
+        350,
+        138,
+        186
+      ],
+      "kidney_high": [
+        472,
+        263,
+        326
+      ],
+      "shape": [
+        512,
+        512,
+        501
+      ],
+      "index_space": "RAS voxel indices of preprocessed_ras image, inclusive, without margin"
+    }
+  }
+}
