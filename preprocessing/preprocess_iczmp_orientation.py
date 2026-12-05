@@ -33,6 +33,15 @@ BONE_KERNEL_MARKERS = ("kosci", "bone", "fc30")
 
 LPS_TO_RAS = np.diag([-1.0, -1.0, 1.0, 1.0])
 
+# Series chosen by hand instead of select_series(), with the reason.
+SERIES_OVERRIDES = {
+    "Pac14": (
+        "4",
+        "Soft-tissue kernel (FC18): HU noise in the liver 18 vs 79 for the bone kernel "
+        "series 6, same as the Chinese set; 99 missing slices, longest gap 0.6 mm",
+    ),
+}
+
 
 @dataclass
 class SliceInfo:
@@ -270,9 +279,34 @@ def map_stone_slices(stones_dir: Path, image: nib.spatialimages.SpatialImage) ->
     return sorted(result, key=lambda s: (s["z_mm"], s["series_number"]))
 
 
+def series_fingerprint(series: Series) -> str:
+    """md5 of the pixel data of the first, middle and last slice of a series.
+
+    Identifies the same acquisition exported twice (e.g. under two patient
+    folders with different anonymisation), independent of the series chosen.
+    """
+    slices = series.sorted_slices()
+    digest = hashlib.md5()
+    for slice_info in (slices[0], slices[len(slices) // 2], slices[-1]):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            digest.update(pydicom.dcmread(slice_info.path).PixelData)
+    return digest.hexdigest()
+
+
+def choose_series(patient_id: str, candidates: list[Series]) -> tuple[Series, str | None]:
+    if patient_id not in SERIES_OVERRIDES:
+        return select_series(candidates), None
+    number, reason = SERIES_OVERRIDES[patient_id]
+    matches = [s for s in candidates if s.number == number]
+    if len(matches) != 1:
+        raise ValueError(f"Override series {number} not found (or ambiguous) for {patient_id}")
+    return matches[0], reason
+
+
 def process_patient(patient_dir: Path, output_dir: Path) -> dict[str, Any]:
     candidates = collect_series(patient_dir)
-    series = select_series(candidates)
+    series, override_reason = choose_series(patient_dir.name, candidates)
     volume, volume_meta = build_volume(series)
     result_image, transform = reorient_volume(volume)
     depth = volume.shape[2]
@@ -295,6 +329,9 @@ def process_patient(patient_dir: Path, output_dir: Path) -> dict[str, Any]:
         "source_folder": series.folder,
         "series_number": series.number,
         "series_description": series.description,
+        "series_selection": "override" if override_reason else "automatic",
+        **({"series_override_reason": override_reason} if override_reason else {}),
+        "series_fingerprints": {s.number: series_fingerprint(s) for s in candidates},
         "patient_position": series.patient_position,
         "slice_thickness_mm": series.slice_thickness,
         "other_series": [
@@ -322,10 +359,22 @@ def process_patient(patient_dir: Path, output_dir: Path) -> dict[str, Any]:
 
 
 def find_duplicates(patients: list[dict[str, Any]]) -> list[list[str]]:
-    groups: dict[str, list[str]] = defaultdict(list)
+    """Patients sharing at least one DICOM series (same pixel data)."""
+    groups: dict[str, set[str]] = defaultdict(set)
     for patient in patients:
-        groups[patient["volume_md5"]].append(patient["patient_id"])
-    return [ids for ids in groups.values() if len(ids) > 1]
+        for fingerprint in patient["series_fingerprints"].values():
+            groups[fingerprint].add(patient["patient_id"])
+    merged: list[set[str]] = []
+    for ids in groups.values():
+        if len(ids) < 2:
+            continue
+        for group in merged:
+            if group & ids:
+                group |= ids
+                break
+        else:
+            merged.append(set(ids))
+    return sorted((sorted(g, key=lambda p: int(p[3:]) if p[3:].isdigit() else p) for g in merged))
 
 
 def preprocess(source: Path, output: Path) -> dict[str, Any]:
@@ -352,7 +401,7 @@ def preprocess(source: Path, output: Path) -> dict[str, Any]:
     for group in duplicates:
         for patient in patients:
             if patient["patient_id"] in group:
-                patient["identical_volume_as"] = [p for p in group if p != patient["patient_id"]]
+                patient["same_acquisition_as"] = [p for p in group if p != patient["patient_id"]]
 
     result = {
         "source_dataset": str(source.resolve()),
@@ -370,7 +419,7 @@ def preprocess(source: Path, output: Path) -> dict[str, Any]:
             "with_interpolated_slices": [
                 p["patient_id"] for p in patients if p["interpolated_slices"]
             ],
-            "identical_volumes": duplicates,
+            "same_acquisition": duplicates,
         },
         "patients": patients,
     }

@@ -8,7 +8,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.view_totalseg import bands_outside_rois, overlay_rgba, roi_boxes, stone_bands  # noqa: E402
+import tempfile  # noqa: E402
+
+from tools.view_totalseg import (  # noqa: E402
+    bands_outside_rois,
+    delete_override,
+    load_overrides,
+    manual_extents,
+    overlay_rgba,
+    roi_boxes,
+    save_override,
+    selection_to_extent,
+    stone_bands,
+)
 
 
 class ViewTotalsegTests(unittest.TestCase):
@@ -41,6 +53,39 @@ class ViewTotalsegTests(unittest.TestCase):
         self.assertGreater(kidneys[0, 1, 3], 0)
         self.assertGreater(overlay_rgba(labels, "kidneys + bladder")[1, 1, 3], 0)
         self.assertFalse(overlay_rgba(labels, "none").any())
+
+    def test_selection_to_extent_combines_axial_and_coronal(self):
+        shape = (100, 80, 60)
+        # screen x is flipped: x in [10, 20] -> i in [79, 89]
+        axial = (10.0, 20.0, 30.0, 40.0)    # x, y -> i, j
+        coronal = (12.0, 25.0, 5.0, 15.0)   # x, y -> i, z
+        low, high = selection_to_extent(axial, coronal, shape)
+        np.testing.assert_array_equal(low, [74, 30, 5])
+        np.testing.assert_array_equal(high, [89, 40, 15])
+        self.assertIsNone(selection_to_extent(axial, None, shape))
+
+    def test_manual_extent_replaces_totalsegmentator_side(self):
+        mask = np.zeros((100, 100, 100), dtype=np.uint8)
+        mask[40:42, 40:42, 40:42] = 2  # tiny wrong right kidney
+        mask[60:70, 60:70, 60:70] = 3
+        manual = {"kidney_right": (np.array([10, 10, 30]), np.array([30, 30, 50]))}
+        boxes = roi_boxes(mask, (1.0, 1.0, 1.0), manual)
+        np.testing.assert_array_equal(boxes["kidney_right"][0], [0, 0, 10])  # margin 21 in x/y, 20 in z
+        np.testing.assert_array_equal(boxes["kidney_right"][1], [51, 51, 70])
+        np.testing.assert_array_equal(boxes["kidney_left"][0], [39, 39, 40])  # unchanged side
+
+    def test_override_file_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "roi_overrides.json"
+            extent = (np.array([1, 2, 3]), np.array([4, 5, 6]))
+            save_override(path, "Pac12", "kidney_left", extent, (10, 10, 10))
+            loaded = manual_extents(load_overrides(path), "Pac12", (10, 10, 10))
+            np.testing.assert_array_equal(loaded["kidney_left"][1], [4, 5, 6])
+            with self.assertRaisesRegex(ValueError, "shape"):
+                manual_extents(load_overrides(path), "Pac12", (10, 10, 11))
+            self.assertTrue(delete_override(path, "Pac12", "kidney_left"))
+            self.assertEqual(load_overrides(path), {})
+            self.assertFalse(delete_override(path, "Pac12", "kidney_left"))
 
 
 if __name__ == "__main__":

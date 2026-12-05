@@ -19,7 +19,7 @@ def ras_entry(pid, md5, stones=(), interpolated=(), depth=10):
         "shape": [4, 4, depth],
         "spacing_mm": [1.0, 1.0, 1.0],
         "series_description": "Vol",
-        "volume_md5": md5,
+        "series_fingerprints": {"1": md5},
         "interpolated_slices": list(interpolated),
         "z_index_to_instance_number": [None if z in interpolated else depth - z for z in range(depth)],
         "stone_slices": [{"z_index": z} for z in stones],
@@ -64,7 +64,7 @@ class BuildIczmpPatientsTests(unittest.TestCase):
                      "Pac3": [{"slices": (8, 9), "status": "stone", "numbering": "z_from_feet"}]}
             with mock.patch.object(b, "DUPLICATES", {"Pac1": "Pac2"}), \
                     mock.patch.object(b, "SLICE_NOTES", notes), \
-                    mock.patch.object(b, "PENDING_DECISIONS", {}):
+                    mock.patch.object(b, "PENDING_DECISIONS", {}),                     mock.patch.object(b, "HARD_EXAMPLES", {"Pac3": "contrast"}):
                 result, descriptions = b.build(source)
 
         patients = {p["patient_id"]: p for p in result["splits"]["test"]}
@@ -76,6 +76,9 @@ class BuildIczmpPatientsTests(unittest.TestCase):
         self.assertEqual(patients["Pac3"]["slice_notes"][0]["z_range"], [8, 9])
         self.assertEqual(patients["Pac3"]["stone_slices_z_interpolated_added"], 1)
         self.assertTrue(all(p["split"] == "test" for p in patients.values()))
+        self.assertEqual(patients["Pac3"]["hard_example"], "contrast")
+        self.assertNotIn("hard_example", patients["Pac2"])
+        self.assertEqual(result["summary"]["test"]["hard_examples"], ["Pac3"])
         self.assertIn("opis 1", descriptions)
         self.assertIn("opis 2", descriptions)
 
@@ -92,7 +95,7 @@ class BuildIczmpPatientsTests(unittest.TestCase):
             manifest = {"patients": [ras_entry("Pac1", "a"), ras_entry("Pac2", "b")]}
             (source / "preprocessed_ras" / "manifest.json").write_text(json.dumps(manifest))
             with mock.patch.object(b, "DUPLICATES", {"Pac1": "Pac2"}):
-                with self.assertRaisesRegex(ValueError, "not identical"):
+                with self.assertRaisesRegex(ValueError, "share no DICOM series"):
                     b.build(source)
 
 

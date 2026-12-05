@@ -184,7 +184,7 @@ serie poniżej 20 slice'ów są pomijane.
   (działa także dla plików z innej serii tego samego badania),
 - `interpolated_slices` – brakujące pliki uzupełnione interpolacją liniową
   sąsiednich slice'ów (Pac2: 1, Pac12: 362 z 1431),
-- `identical_volume_as` – pacjenci o identycznym wolumenie (Pac1 = Pac3,
+- `same_acquisition_as` – pacjenci, którzy mają wspólną serię DICOM, czyli to samo badanie (Pac1 = Pac3,
   Pac7 = Pac17, Pac9 = Pac14); trzeba ich uwzględnić przed podziałem zbioru.
 
 Do porównania surowych serii DICOM (np. podejrzanych duplikatów) służy:

@@ -18,7 +18,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIRNAME = "original_dicoms"  # raw PacN folders with DICOM and info.txt
 
-# Pixel-identical scans (checked with tools/view_dicom.py): excluded -> kept.
+# Same acquisition exported twice (pixel-identical series, checked with
+# tools/view_dicom.py and series_fingerprints): excluded -> kept.
 DUPLICATES = {
     "Pac1": "Pac3",
     "Pac17": "Pac7",
@@ -58,6 +59,12 @@ SLICE_NOTES: dict[str, list[dict[str, Any]]] = {
         {"slices": (841, 856), "status": "stone", "numbering": "z_from_feet"},
         {"slices": (916, 926), "status": "stone", "numbering": "z_from_feet"},
     ],
+}
+
+# Kept in the test set but reported separately as difficult cases.
+HARD_EXAMPLES = {
+    "Pac5": "Contrast-enhanced (urographic phase) child CT; fungal bezoar with "
+            "calcifications in the right renal pelvis - tests robustness to contrast",
 }
 
 PENDING_DECISIONS = {
@@ -169,6 +176,8 @@ def patient_record(ras: dict[str, Any], merged: list[dict[str, Any]]) -> dict[st
         "has_slice_annotation": bool(all_stone_z or notes),
         "stone_mask": None,
     }
+    if ras["patient_id"] in HARD_EXAMPLES:
+        record["hard_example"] = HARD_EXAMPLES[ras["patient_id"]]
     if ras["patient_id"] in PENDING_DECISIONS:
         record["pending_decision"] = PENDING_DECISIONS[ras["patient_id"]]
     return record
@@ -183,8 +192,9 @@ def build(source: Path) -> tuple[dict[str, Any], str]:
     for excluded, kept in DUPLICATES.items():
         if excluded not in ras or kept not in ras:
             raise ValueError(f"Duplicate pair not in RAS manifest: {excluded} -> {kept}")
-        if ras[excluded]["volume_md5"] != ras[kept]["volume_md5"]:
-            raise ValueError(f"{excluded} and {kept} are not identical volumes")
+        shared = set(ras[excluded]["series_fingerprints"].values()) & set(ras[kept]["series_fingerprints"].values())
+        if not shared:
+            raise ValueError(f"{excluded} and {kept} share no DICOM series (not the same acquisition)")
 
     patients = []
     descriptions = [
@@ -222,6 +232,8 @@ def build(source: Path) -> tuple[dict[str, Any], str]:
             )
         if record["interpolated_slices"]:
             lines.append(f"- interpolowane slice'y: {record['interpolated_slices']}")
+        if "hard_example" in record:
+            lines.append(f"- **hard example:** {record['hard_example']}")
         if "pending_decision" in record:
             lines.append(f"- **do decyzji:** {record['pending_decision']}")
         if not record["has_slice_annotation"]:
@@ -247,6 +259,7 @@ def build(source: Path) -> tuple[dict[str, Any], str]:
                 "with_slice_annotation": sum(p["has_slice_annotation"] for p in patients),
                 "without_slice_annotation": [p["patient_id"] for p in patients if not p["has_slice_annotation"]],
                 "pending_decisions": list(PENDING_DECISIONS),
+                "hard_examples": list(HARD_EXAMPLES),
             }
         },
         "splits": {"test": patients},

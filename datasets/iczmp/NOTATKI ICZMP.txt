@@ -65,7 +65,10 @@ Pac14:
 - obraz bardzo zaszumiony, dodatkowo niezgodny opis
 - kamień w moczowodzie prawym
 - DO PRZEMYŚLENIA: https://gemini.google.com/app/34cdebdf87c5082c?hl=pl
-- Seria z kernelem kostnym, mocno zaszumiona. Nerka lewa ma 18 ml. Kamienie z 225–370 wychodzą poza ROI Pac9 mówi o zwapnieniach w naczyniach, Pac14 o złogu w moczowodzie prawym
+- miękkotkankową serię S#4 zamiast zaszumionej serii kostnej
+- kamień w prawej nerce
+- kamienie w moczowodach
+POPRAWNY
 
 Pac15:
 - ROI nerek poprawny

@@ -18,14 +18,22 @@ Status: `[x]` zrobione, `[ ]` do zrobienia.
 - [x] **Pac12** zostaje; 362 z 1431 slice'ów to interpolacja. Decyzja przy
   tworzeniu masek (wykluczyć / blokować interpolowane slice'y / zgrać ponownie).
 - [x] Bez podziału train/val/test – cały zbiór to `test`.
+- [x] **Pac5** zostaje jako *hard example* (kontrast, faza urograficzna,
+  masa grzybicza ze zwapnieniami) – pole `hard_example` w `patients.json`,
+  wyniki raportować osobno.
+- [x] **Pac14** – seria wymuszona na miękkotkankową S#4 (FC18) zamiast kostnej
+  S#6: szum HU 18 zamiast 79 (jak w chinese), 99 brakujących slice'ów
+  interpolowanych, najdłuższa luka 0,6 mm. `SERIES_OVERRIDES` w
+  `preprocess_iczmp_orientation.py`. Duplikaty wykrywane teraz po wspólnej
+  serii DICOM (`series_fingerprints`), nie po identycznym wolumenie.
 
 Wynik:
 
 - `datasets/iczmp/patients.json` – lista pacjentów (18), wykluczenia,
   scalone slice'y z kamieniami jako indeksy Z w RAS (bez tekstu opisów).
 - `datasets/iczmp/descriptions.md` – pełne opisy `info.txt` z dołączonymi
-  opisami duplikatów i przeliczonymi zakresami slice'ów. **Plik lokalny,
-  ignorowany przez Git** (opisy badań).
+  opisami duplikatów i przeliczonymi zakresami slice'ów. Zawiera opisy
+  badań – uważać przy commitowaniu (reguła w `.gitignore` jest wyłączona).
 
 ```powershell
 python preprocessing\build_iczmp_patients.py
@@ -113,18 +121,30 @@ ramki = ROI z kroku 3 (nerka + ~2 cm), pasy = slice'y z kamieniami
 Na dole lista zakresów z kamieniem **poza** ROI nerek. Klik = kursor,
 kółko = slice w danym widoku, J/K = następny/poprzedni kamień.
 
-- [x] Automatycznie (`totalseg/summary.json`): 15/18 bez ostrzeżeń.
+**Ręczne ROI** (gdy TotalSegmentator nie trafił nerki): w panelu „manual ROI”
+wybrać stronę (`kidney_right` / `kidney_left`), przeciągnąć prostokąt wokół
+nerki na przekroju **czołowym** i na **poprzecznym**, kliknąć **save ROI**.
+Zakres nerki (bez marginesu) trafia do `datasets/iczmp/roi_overrides.json`
+i zastępuje maskę TotalSegmentatora dla tej strony; ramka rysowana ciągłą
+linią. W trybie ręcznym klik w te dwa widoki rysuje prostokąt (kursor
+przesuwa się kółkiem albo klikiem w przekroju strzałkowym). „delete ROI”
+usuwa ręczną ramkę danej strony.
+
+- [x] Automatycznie (`totalseg/summary.json`): 16/18 bez ostrzeżeń
+  (po zmianie serii Pac14: nerki 68,2 / 27,4 ml, bez ostrzeżeń).
 - [x] Poprawka kroku 0: numery slice'ów w `info.txt` Pac15, Pac16,
   Pac18–Pac21 to indeks od stóp, nie `InstanceNumber` (potwierdzone maskami
   nerek/pęcherza; Pac17 zostaje `InstanceNumber`). `patients.json` przeliczony.
-- [ ] Do obejrzenia i decyzji:
-  - **Pac12** – TotalSegmentator nie znalazł nerek (silnie zdeformowana
-    anatomia + 25% interpolowanych slice'ów). ROI ręcznie albo wykluczenie.
-  - **Pac10** – deformacja kręgosłupa, nerka P 9 ml, kamienie (z 197–246)
-    poza ROI, choć wg opisu są w nerkach → maska nerek prawdopodobnie błędna.
-  - **Pac14** – kernel kostny (szum), nerka L 18 ml; kamienie z 225–370 poza
-    ROI (Pac9: „to zwapnienia w naczyniach”, Pac14: „złóg w moczowodzie P”).
-  - Pac5 – czy maska nerki P obejmuje całą masę grzybiczą.
+- [x] Przegląd wizualny (notatki: `NOTATKI ICZMP.txt`): ROI poprawne u
+  wszystkich poza Pac10 (nerka P) i Pac12 (obie).
+- [x] Pac14 – poprawiony zmianą serii (wyżej, krok 0). Kamień w moczowodzie
+  P (z 225–370) poza ROI nerek → krok 4.
+- [ ] **Pac10, nerka P** – ręczne ROI w viewerze.
+- [ ] **Pac12, obie nerki** – ręczne ROI w viewerze. TotalSegmentator nie
+  znajduje nerek także po obrocie wolumenu o ±90° (skrajna skolioza,
+  kręgosłup przy prawym boku tułowia).
+- Pac3, nerka L – złóg, który nie jest kamieniem → trudny przypadek
+  negatywny (pusta maska, notatka przy ROI).
 - Kamienie poza ROI nerek zgodne z opisami (moczowód / pęcherz → krok 4):
   Pac2, Pac4, Pac6, Pac7, Pac8, Pac16, Pac18 (niepewny, przy pęcherzu).
 
@@ -133,13 +153,24 @@ kółko = slice w danym widoku, J/K = następny/poprzedni kamień.
 - `preprocess_iczmp_roi.py` z parametrami `preprocess_chinese_roi.py`:
   spacing `(0.75, 0.75, 1.25)` mm, margines `(27, 27, 16)` wokseli
   (~2 cm), osobny ROI na nerkę, `*_img.npy` + `*_mask.npy` (nerka = `2`).
-- Strona L/R z etykiety TotalSegmentatora.
+- Strona L/R z etykiety TotalSegmentatora; ręczne zakresy z
+  `roi_overrides.json` mają pierwszeństwo (Pac10 P, Pac12).
+- Nerka w masce ROI: z TotalSegmentatora; dla ręcznych ROI maski nerki nie
+  ma (edytor pokaże samą ramkę) – do ustalenia przy kroku 3.
 - Format manifestu jak `preprocessed_roi_sdt` → `mask_editor.py` działa z
   `--root datasets\iczmp\preprocessed_roi --split all`.
 - Raport: które slice'y z kamieniami (z `patients.json`) mieszczą się w ROI;
   pozostałe = kandydaci na kamienie w moczowodzie/pęcherzu.
 
 ## Krok 4. ROI moczowodów (półautomatycznie) – `[ ]`
+
+> **Do przemyślenia (decyzja odłożona):** zamiast automatycznego wyszukiwania
+> kandydatów (poniżej) – ROI moczowodu stawiane ręcznie kliknięciem w
+> kamień w `view_totalseg.py` (ramka typowego rozmiaru, zapis do
+> `roi_overrides.json` z `roi_type: "ureter"`). Pacjentów jest 6–7 (Pac2,
+> Pac4, Pac6, Pac7, Pac8, Pac16, ew. Pac14), więc ręcznie to kilka minut,
+> bez fałszywych kandydatów (flebolity, zwapnienia naczyń). Mechanizm
+> ręcznych ramek dla nerek już jest – można go rozszerzyć.
 
 Dotyczy wg opisów: Pac2, Pac4, Pac6, Pac7, Pac8, Pac13, Pac15, Pac16.
 

@@ -27,6 +27,9 @@
       "without_slice_annotation": [],
       "pending_decisions": [
         "Pac12"
+      ],
+      "hard_examples": [
+        "Pac5"
       ]
     }
   },
@@ -182,7 +185,8 @@
         "slice_notes": [],
         "interpolated_slices": 0,
         "has_slice_annotation": true,
-        "stone_mask": null
+        "stone_mask": null,
+        "hard_example": "Contrast-enhanced (urographic phase) child CT; fungal bezoar with calcifications in the right renal pelvis - tests robustness to contrast"
       },
       {
         "patient_id": "Pac6",
@@ -1001,7 +1005,7 @@
           0.46799999475479126,
           0.30000001192092896
         ],
-        "series_description": "Vol. Kosci FC30",
+        "series_description": "Vol. Dzieci FC18",
         "merged_duplicates": [
           "Pac9"
         ],
@@ -1016,18 +1020,6 @@
           ],
           [
             639,
-            645
-          ],
-          [
-            647,
-            655
-          ],
-          [
-            657,
-            657
-          ],
-          [
-            659,
             662
           ]
         ],
@@ -1059,9 +1051,9 @@
             ]
           ]
         },
-        "stone_slices_z_interpolated_added": 0,
+        "stone_slices_z_interpolated_added": 3,
         "slice_notes": [],
-        "interpolated_slices": 0,
+        "interpolated_slices": 99,
         "has_slice_annotation": true,
         "stone_mask": null
       },

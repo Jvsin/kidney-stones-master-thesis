@@ -117,16 +117,14 @@
       "warnings": []
     },
     "Pac14": {
-      "seconds": 66.5,
+      "seconds": 85.2,
       "mask": "Pac14\\Pac14_totalseg.nii.gz",
       "volumes_ml": {
-        "kidney_right": 60.4,
-        "kidney_left": 18.0,
-        "urinary_bladder": 32.9
+        "kidney_right": 68.2,
+        "kidney_left": 27.4,
+        "urinary_bladder": 34.2
       },
-      "warnings": [
-        "kidney_left volume 18.0 ml outside 20.0-400.0 ml"
-      ]
+      "warnings": []
     },
     "Pac15": {
       "seconds": 69.8,

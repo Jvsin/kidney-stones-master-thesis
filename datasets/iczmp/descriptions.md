@@ -105,6 +105,7 @@ wg zdjęc - 1 kamień
 
 - seria: , kształt [512, 512, 175]
 - slice'y z kamieniem (`stones_slices`, z): 27–139
+- **hard example:** Contrast-enhanced (urographic phase) child CT; fungal bezoar with calcifications in the right renal pelvis - tests robustness to contrast
 
 ### Opis z Pac5/info.txt
 
@@ -382,8 +383,10 @@ kamień -> 1 w moczowodzie prawym
 
 Scalono z: **Pac9** (identyczne obrazy).
 
-- seria: Vol. Kosci FC30, kształt [512, 512, 1071]
-- slice'y z kamieniem (`stones_slices`, z): 225–308, 352–370, 639–645, 647–655, 657, 659–662
+- seria: Vol. Dzieci FC18, kształt [512, 512, 1071]
+- slice'y z kamieniem (`stones_slices`, z): 225–308, 352–370, 639–662
+  - w tym 3 interpolowanych slice'ów wypełniających luki między oznaczonymi
+- interpolowane slice'y: 99
 
 ### Opis z Pac14/info.txt
 

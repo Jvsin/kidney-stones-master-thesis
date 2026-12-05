@@ -13,6 +13,13 @@ Click a view to move the cursor there. The mouse wheel moves the slice of the
 view under the cursor, arrow keys move the axial slice, J/K jump to the
 next/previous stone slice range. Images use radiological convention: patient
 right on the left of the screen, anterior up in the axial view.
+
+Manual ROI (when TotalSegmentator missed a kidney): choose the side in
+"manual ROI", drag a rectangle around the kidney on the coronal view and
+another on the axial view, then press "save ROI". The kidney extent is stored
+in ``datasets/iczmp/roi_overrides.json`` (voxel indices of the RAS volume,
+without margin) and replaces the TotalSegmentator kidney for that side; step 3
+adds the same ~2 cm margin. Manual boxes are drawn with solid lines.
 """
 
 import argparse
@@ -25,7 +32,7 @@ import matplotlib.pyplot as plt
 import nibabel as nib
 import numpy as np
 from matplotlib.patches import Rectangle
-from matplotlib.widgets import RadioButtons
+from matplotlib.widgets import Button, RadioButtons, RectangleSelector
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE = ROOT / "datasets" / "iczmp"
@@ -42,6 +49,8 @@ WINDOWS = {
 OVERLAYS = ("kidneys", "kidneys + bladder", "all labels", "none")
 COLORS = {2: (1.0, 0.2, 0.8), 3: (0.1, 0.9, 0.9), BLADDER_LABEL: (1.0, 0.85, 0.1)}
 BAND_COLORS = {"stones_slices": "red", "stone": "orange", "uncertain": "grey"}
+OVERRIDES_FILENAME = "roi_overrides.json"
+MANUAL_MODES = ("off", "kidney_right", "kidney_left")
 
 
 def stone_bands(record: dict[str, Any]) -> list[tuple[int, int, str]]:
@@ -53,10 +62,9 @@ def stone_bands(record: dict[str, Any]) -> list[tuple[int, int, str]]:
     return sorted(bands)
 
 
-def roi_boxes(mask: np.ndarray, spacing: tuple[float, float, float]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Kidney bounding boxes with the step-3 margin, as inclusive voxel ranges."""
-    margin = np.ceil(np.asarray(ROI_MARGIN_MM) / np.asarray(spacing)).astype(int)
-    boxes = {}
+def kidney_extents(mask: np.ndarray) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Inclusive voxel bounding box of each kidney label (no margin)."""
+    extents = {}
     for name, label in KIDNEY_LABELS.items():
         present = mask == label
         if not present.any():
@@ -67,10 +75,95 @@ def roi_boxes(mask: np.ndarray, spacing: tuple[float, float, float]) -> dict[str
             hits = np.flatnonzero(present.any(axis=other))
             low.append(hits[0])
             high.append(hits[-1])
-        start = np.maximum(np.array(low) - margin, 0)
-        stop = np.minimum(np.array(high) + margin, np.array(mask.shape) - 1)
+        extents[name] = (np.array(low), np.array(high))
+    return extents
+
+
+def roi_boxes(
+    mask: np.ndarray,
+    spacing: tuple[float, float, float],
+    manual: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
+) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Kidney boxes with the step-3 margin, as inclusive voxel ranges.
+
+    ``manual`` kidney extents replace the TotalSegmentator ones per side.
+    """
+    margin = np.ceil(np.asarray(ROI_MARGIN_MM) / np.asarray(spacing)).astype(int)
+    extents = kidney_extents(mask)
+    extents.update(manual or {})
+    boxes = {}
+    for name in KIDNEY_LABELS:
+        if name not in extents:
+            continue
+        low, high = (np.asarray(v, dtype=int) for v in extents[name])
+        start = np.maximum(low - margin, 0)
+        stop = np.minimum(high + margin, np.array(mask.shape) - 1)
         boxes[name] = (start, stop)
     return boxes
+
+
+def selection_to_extent(
+    axial: tuple[float, float, float, float] | None,
+    coronal: tuple[float, float, float, float] | None,
+    shape: tuple[int, int, int],
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Kidney extent from rectangles drawn on the axial and coronal views.
+
+    Rectangles are matplotlib extents (xmin, xmax, ymin, ymax) in screen data
+    coordinates; screen x is the flipped i axis (patient right on the left).
+    The axial view gives i and j, the coronal view gives i and z; i is the
+    union of both. Returns None until both rectangles exist.
+    """
+    if axial is None or coronal is None:
+        return None
+    nx = shape[0]
+
+    def i_range(xmin, xmax):
+        return nx - 1 - xmax, nx - 1 - xmin
+
+    ai = i_range(axial[0], axial[1])
+    ci = i_range(coronal[0], coronal[1])
+    low = np.array([min(ai[0], ci[0]), axial[2], coronal[2]])
+    high = np.array([max(ai[1], ci[1]), axial[3], coronal[3]])
+    low = np.clip(np.floor(low), 0, np.array(shape) - 1).astype(int)
+    high = np.clip(np.ceil(high), 0, np.array(shape) - 1).astype(int)
+    return low, high
+
+
+def load_overrides(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def manual_extents(overrides: dict[str, Any], patient_id: str, shape) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    result = {}
+    for side, entry in overrides.get(patient_id, {}).items():
+        if list(entry["shape"]) != list(shape):
+            raise ValueError(f"{patient_id}/{side}: manual ROI was drawn on a volume of shape {entry['shape']}")
+        result[side] = (np.array(entry["kidney_low"]), np.array(entry["kidney_high"]))
+    return result
+
+
+def save_override(path: Path, patient_id: str, side: str, extent, shape) -> None:
+    overrides = load_overrides(path)
+    low, high = extent
+    overrides.setdefault(patient_id, {})[side] = {
+        "kidney_low": [int(v) for v in low],
+        "kidney_high": [int(v) for v in high],
+        "shape": [int(v) for v in shape],
+        "index_space": "RAS voxel indices of preprocessed_ras image, inclusive, without margin",
+    }
+    path.write_text(json.dumps(dict(sorted(overrides.items())), indent=2) + "\n", encoding="utf-8")
+
+
+def delete_override(path: Path, patient_id: str, side: str) -> bool:
+    overrides = load_overrides(path)
+    if side not in overrides.get(patient_id, {}):
+        return False
+    del overrides[patient_id][side]
+    if not overrides[patient_id]:
+        del overrides[patient_id]
+    path.write_text(json.dumps(overrides, indent=2) + "\n", encoding="utf-8")
+    return True
 
 
 def bands_outside_rois(bands, boxes) -> list[tuple[int, int, str]]:
@@ -108,6 +201,13 @@ class TotalsegViewer:
         self.summary = summary.get("patients", {})
         self.window = WINDOWS["soft 40/400"]
         self.overlay = OVERLAYS[0]
+        self.overrides_path = source / OVERRIDES_FILENAME
+        self.manual_side = "off"
+        self.draft: dict[str, Any] = {"axial": None, "coronal": None}
+        self.selectors: list[RectangleSelector] = []
+        # J/K/L are used here; matplotlib binds k/l to log scale by default.
+        for keymap in ("keymap.xscale", "keymap.yscale"):
+            plt.rcParams[keymap] = [k for k in plt.rcParams[keymap] if k.lower() not in ("k", "l")]
 
         self.fig = plt.figure(figsize=(15, 8.5))
         self.fig.canvas.manager.set_window_title("ICZMP TotalSegmentator viewer")
@@ -129,12 +229,20 @@ class TotalsegViewer:
         self.overlay_buttons = RadioButtons(self.fig.add_axes([0.92, 0.78, 0.075, 0.17]), OVERLAYS)
         self.fig.text(0.92, 0.735, "window", fontsize=9)
         self.window_buttons = RadioButtons(self.fig.add_axes([0.92, 0.6, 0.075, 0.13]), list(WINDOWS))
-        for buttons in (self.patient_buttons, self.overlay_buttons, self.window_buttons):
+        self.fig.text(0.92, 0.555, "manual ROI", fontsize=9)
+        self.manual_buttons = RadioButtons(self.fig.add_axes([0.92, 0.42, 0.075, 0.13]), MANUAL_MODES)
+        self.save_button = Button(self.fig.add_axes([0.92, 0.36, 0.075, 0.045]), "save ROI")
+        self.delete_button = Button(self.fig.add_axes([0.92, 0.305, 0.075, 0.045]), "delete ROI")
+        self.manual_status = self.fig.text(0.85, 0.27, "", fontsize=8, va="top", wrap=True)
+        for buttons in (self.patient_buttons, self.overlay_buttons, self.window_buttons, self.manual_buttons):
             for label in buttons.labels:
                 label.set_fontsize(8)
         self.patient_buttons.on_clicked(self.open)
         self.overlay_buttons.on_clicked(self.set_overlay)
         self.window_buttons.on_clicked(self.set_window)
+        self.manual_buttons.on_clicked(self.set_manual_side)
+        self.save_button.on_clicked(self.save_manual)
+        self.delete_button.on_clicked(self.delete_manual)
         self.fig.canvas.mpl_connect("button_press_event", self.on_click)
         self.fig.canvas.mpl_connect("scroll_event", self.on_scroll)
         self.fig.canvas.mpl_connect("key_press_event", self.on_key)
@@ -159,7 +267,9 @@ class TotalsegViewer:
             self.mask = np.asarray(mask.dataobj, dtype=np.uint8)
         else:
             self.mask = np.zeros(self.image.shape, dtype=np.uint8)
-        self.boxes = roi_boxes(self.mask, self.spacing)
+        self.manual = manual_extents(load_overrides(self.overrides_path), patient_id, self.image.shape)
+        self.boxes = roi_boxes(self.mask, self.spacing, self.manual)
+        self.draft = {"axial": None, "coronal": None}
         self.bands = stone_bands(record)
         kidney = np.isin(self.mask, list(KIDNEY_LABELS.values()))
         if kidney.any():
@@ -204,16 +314,18 @@ class TotalsegViewer:
         self.box_patches = []
         for name, (start, stop) in self.boxes.items():
             color = COLORS[KIDNEY_LABELS[name]]
+            style = "-" if name in self.manual else "--"
             x0, x1 = nx - 1 - stop[0], nx - 1 - start[0]  # flipped i axis
             self.box_patches.append((self.ax_axial, Rectangle((x0, start[1]), x1 - x0, stop[1] - start[1],
-                                                              fill=False, ec=color, ls="--", lw=1), name, 2))
+                                                              fill=False, ec=color, ls=style, lw=1.2), name, 2))
             self.box_patches.append((self.ax_coronal, Rectangle((x0, start[2]), x1 - x0, stop[2] - start[2],
-                                                                fill=False, ec=color, ls="--", lw=1), name, 1))
+                                                                fill=False, ec=color, ls=style, lw=1.2), name, 1))
             self.box_patches.append((self.ax_sagittal, Rectangle((start[1], start[2]), stop[1] - start[1],
                                                                  stop[2] - start[2], fill=False, ec=color,
-                                                                 ls="--", lw=1), name, 0))
+                                                                 ls=style, lw=1.2), name, 0))
         for ax, patch, _, _ in self.box_patches:
             ax.add_patch(patch)
+        self.build_selectors()
         self.update_info()
 
     def refresh(self) -> None:
@@ -255,7 +367,8 @@ class TotalsegViewer:
             "warnings: " + ("; ".join(summary.get("warnings", [])) or "none"),
         ]
         for name, (start, stop) in self.boxes.items():
-            lines.append(f"ROI {name}: z {start[2]}-{stop[2]}  (dashed box, margin ~2 cm)")
+            kind = "MANUAL, solid box" if name in self.manual else "TotalSegmentator, dashed box"
+            lines.append(f"ROI {name}: z {start[2]}-{stop[2]}  ({kind}, margin ~2 cm)")
         if not self.boxes:
             lines.append("ROI: no kidney in mask")
         band_text = ", ".join(f"{a}-{b}" + ("?" if kind == "uncertain" else "") for a, b, kind in self.bands)
@@ -266,6 +379,79 @@ class TotalsegViewer:
         if record.get("pending_decision"):
             lines.append(f"pending: {record['pending_decision']}")
         self.info.set_text("\n".join(lines))
+
+    # --- manual ROI ---------------------------------------------------------------
+    def build_selectors(self) -> None:
+        """Rectangle selectors on the axial and coronal views (recreated after ax.clear)."""
+        for selector in self.selectors:
+            selector.set_active(False)
+        self.selectors = []
+        for ax, view in ((self.ax_axial, "axial"), (self.ax_coronal, "coronal")):
+            selector = RectangleSelector(
+                ax, lambda press, release, view=view: self.on_select(view),
+                useblit=False, button=[1], minspanx=3, minspany=3, spancoords="data", interactive=True,
+                props={"edgecolor": "yellow", "facecolor": "none", "linewidth": 1.5},
+            )
+            selector.set_active(self.manual_side != "off")
+            selector.view = view
+            self.selectors.append(selector)
+        self.update_manual_status()
+
+    def on_select(self, view: str) -> None:
+        selector = next(s for s in self.selectors if s.view == view)
+        self.draft[view] = tuple(float(v) for v in selector.extents)
+        self.update_manual_status()
+
+    def update_manual_status(self) -> None:
+        if self.manual_side == "off":
+            self.manual_status.set_text("manual ROI off")
+        else:
+            extent = selection_to_extent(self.draft["axial"], self.draft["coronal"], self.image.shape)
+            todo = [v for v in ("coronal", "axial") if self.draft[v] is None]
+            if extent is None:
+                text = f"{self.manual_side}: draw a box on\n" + " and ".join(todo) + " view"
+            else:
+                low, high = extent
+                text = (f"{self.manual_side}: ready\n"
+                        f"i {low[0]}-{high[0]} j {low[1]}-{high[1]}\nz {low[2]}-{high[2]}\npress 'save ROI'")
+            self.manual_status.set_text(text)
+        self.fig.canvas.draw_idle()
+
+    def set_manual_side(self, side: str) -> None:
+        self.manual_side = side
+        self.draft = {"axial": None, "coronal": None}
+        for selector in self.selectors:
+            selector.clear()
+            selector.set_active(side != "off")
+        self.update_manual_status()
+
+    def save_manual(self, _event=None) -> None:
+        if self.manual_side == "off":
+            self.manual_status.set_text("choose a side first")
+            self.fig.canvas.draw_idle()
+            return
+        extent = selection_to_extent(self.draft["axial"], self.draft["coronal"], self.image.shape)
+        if extent is None:
+            self.update_manual_status()
+            return
+        save_override(self.overrides_path, self.patient_id, self.manual_side, extent, self.image.shape)
+        self.reload_rois(f"saved {self.manual_side}")
+
+    def delete_manual(self, _event=None) -> None:
+        if self.manual_side == "off":
+            return
+        removed = delete_override(self.overrides_path, self.patient_id, self.manual_side)
+        self.reload_rois(f"deleted {self.manual_side}" if removed else f"no manual {self.manual_side}")
+
+    def reload_rois(self, message: str) -> None:
+        self.manual = manual_extents(load_overrides(self.overrides_path), self.patient_id, self.image.shape)
+        self.boxes = roi_boxes(self.mask, self.spacing, self.manual)
+        side = self.manual_side
+        self.draw_static()
+        self.manual_side = side
+        self.set_manual_side(side)
+        self.manual_status.set_text(message)
+        self.refresh()
 
     # --- events -----------------------------------------------------------------
     def set_overlay(self, mode: str) -> None:
@@ -283,6 +469,8 @@ class TotalsegViewer:
     def on_click(self, event) -> None:
         if event.inaxes not in self.views or event.xdata is None or event.button != 1:
             return
+        if self.manual_side != "off" and event.inaxes in (self.ax_axial, self.ax_coronal):
+            return  # left-drag draws the ROI rectangle; use the sagittal view or "off" to move
         nx, ny, nz = self.image.shape
         x, y = int(round(event.xdata)), int(round(event.ydata))
         if event.inaxes is self.ax_axial:

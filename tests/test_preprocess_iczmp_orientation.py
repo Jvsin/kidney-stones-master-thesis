@@ -13,8 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from unittest import mock  # noqa: E402
+
+from preprocessing import preprocess_iczmp_orientation as module  # noqa: E402
 from preprocessing.preprocess_iczmp_orientation import (  # noqa: E402
     build_volume,
+    choose_series,
     collect_series,
     preprocess,
     select_series,
@@ -139,11 +143,26 @@ class PreprocessIczmpOrientationTests(unittest.TestCase):
         self.assertEqual(patient["z_index_to_instance_number"][0], 30)
         self.assertEqual(patient["z_index_to_instance_number"][-1], 1)
         self.assertEqual([s["z_index"] for s in patient["stone_slices"]], [3, 4])
-        self.assertEqual(result["summary"]["identical_volumes"], [["Pac1", "Pac2"]])
+        self.assertEqual(result["summary"]["same_acquisition"], [["Pac1", "Pac2"]])
+        self.assertEqual(patient["series_selection"], "automatic")
 
         # Values along axis 2 must increase with world z (foot to head).
         data = np.asanyarray(image.dataobj)
         self.assertTrue(np.all(np.diff(data[1, 1, :].astype(int)) > 0))
+
+    def test_series_override_picks_requested_series(self):
+        patient = make_patient(self.root, "Pac1", [10.0 + i for i in range(25)])
+        extra_uid = generate_uid()
+        for i in range(25):
+            write_slice(patient / "DICOM" / f"B{i}", extra_uid, 10.0 + i, 25 - i, 0,
+                        series_number=6, description="Vol. Kosci FC30")
+        candidates = collect_series(patient)
+        automatic, reason = choose_series("Pac1", candidates)
+        self.assertIsNone(reason)
+        self.assertEqual(automatic.number, "5")  # soft kernel preferred over bone
+        with mock.patch.dict(module.SERIES_OVERRIDES, {"Pac1": ("6", "test")}, clear=True):
+            forced, reason = choose_series("Pac1", candidates)
+        self.assertEqual((forced.number, reason), ("6", "test"))
 
 
 if __name__ == "__main__":
