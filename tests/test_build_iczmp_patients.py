@@ -56,10 +56,10 @@ class BuildIczmpPatientsTests(unittest.TestCase):
                 ]
             }
             (source / "preprocessed_ras" / "manifest.json").write_text(json.dumps(manifest))
-            (source / "Pac1").mkdir()
-            (source / "Pac1" / "info.txt").write_text("opis 1", encoding="utf-8")
-            (source / "Pac2").mkdir()
-            (source / "Pac2" / "info.txt").write_text("opis 2", encoding="utf-8")
+            (source / "original_dicoms" / "Pac1").mkdir(parents=True)
+            (source / "original_dicoms" / "Pac1" / "info.txt").write_text("opis 1", encoding="utf-8")
+            (source / "original_dicoms" / "Pac2").mkdir()
+            (source / "original_dicoms" / "Pac2" / "info.txt").write_text("opis 2", encoding="utf-8")
             notes = {"Pac1": [{"slices": (6, 7), "status": "stone", "numbering": "instance"}],
                      "Pac3": [{"slices": (8, 9), "status": "stone", "numbering": "z_from_feet"}]}
             with mock.patch.object(b, "DUPLICATES", {"Pac1": "Pac2"}), \
@@ -79,10 +79,16 @@ class BuildIczmpPatientsTests(unittest.TestCase):
         self.assertIn("opis 1", descriptions)
         self.assertIn("opis 2", descriptions)
 
+    def test_build_requires_raw_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Raw patient folders not found"):
+                b.build(Path(tmp))
+
     def test_build_rejects_non_identical_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)
             (source / "preprocessed_ras").mkdir()
+            (source / "original_dicoms").mkdir()
             manifest = {"patients": [ras_entry("Pac1", "a"), ras_entry("Pac2", "b")]}
             (source / "preprocessed_ras" / "manifest.json").write_text(json.dumps(manifest))
             with mock.patch.object(b, "DUPLICATES", {"Pac1": "Pac2"}):

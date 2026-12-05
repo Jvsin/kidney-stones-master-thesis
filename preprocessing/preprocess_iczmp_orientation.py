@@ -382,7 +382,7 @@ def preprocess(source: Path, output: Path) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT / "datasets" / "iczmp")
+    parser.add_argument("--source", type=Path, default=ROOT / "datasets" / "iczmp" / "original_dicoms")
     parser.add_argument(
         "--output", type=Path, default=ROOT / "datasets" / "iczmp" / "preprocessed_ras"
     )

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+RAW_DIRNAME = "original_dicoms"  # raw PacN folders with DICOM and info.txt
 
 # Pixel-identical scans (checked with tools/view_dicom.py): excluded -> kept.
 DUPLICATES = {
@@ -174,6 +175,8 @@ def patient_record(ras: dict[str, Any], merged: list[dict[str, Any]]) -> dict[st
 
 
 def build(source: Path) -> tuple[dict[str, Any], str]:
+    if not (source / RAW_DIRNAME).is_dir():
+        raise ValueError(f"Raw patient folders not found: {source / RAW_DIRNAME}")
     manifest = json.loads((source / "preprocessed_ras" / "manifest.json").read_text(encoding="utf-8"))
     ras = {p["patient_id"]: p for p in manifest["patients"]}
 
@@ -224,7 +227,7 @@ def build(source: Path) -> tuple[dict[str, Any], str]:
         if not record["has_slice_annotation"]:
             lines.append("- brak oznaczonych slice'ów – kamienie trzeba znaleźć na podstawie opisu")
         for source_id in [patient_id, *record["merged_duplicates"]]:
-            text = read_info(source / source_id)
+            text = read_info(source / RAW_DIRNAME / source_id)
             lines.append(f"\n### Opis z {source_id}/info.txt\n")
             lines.append("```text\n" + (text or "(brak pliku)") + "\n```")
         descriptions.append("\n".join(lines) + "\n")

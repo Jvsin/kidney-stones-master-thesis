@@ -155,7 +155,7 @@ jako pary po reorientacji. Wykluczenia są zapisane w `manifest.json`.
 
 ### Zbiór ICZMP
 
-Zbiór ICZMP zawiera surowe serie DICOM (`datasets/iczmp/PacN/DICOM*`) bez masek.
+Zbiór ICZMP zawiera surowe serie DICOM (`datasets/iczmp/original_dicoms/PacN/DICOM*`) bez masek.
 Skrypt wybiera dla każdego pacjenta jedną serię osiową, składa ją w wolumen w HU
 (`int16`) i zapisuje w kanonicznym `RAS+`:
 
@@ -190,7 +190,7 @@ serie poniżej 20 slice'ów są pomijane.
 Do porównania surowych serii DICOM (np. podejrzanych duplikatów) służy:
 
 ```powershell
-python tools\view_dicom.py datasets\iczmp\Pac1 datasets\iczmp\Pac3
+python tools\view_dicom.py datasets\iczmp\original_dicoms\Pac1 datasets\iczmp\original_dicoms\Pac3
 ```
 
 Viewer wypisuje w terminalu porównanie nagłówków (różnice oznaczone `!`) i
@@ -223,7 +223,7 @@ Pacjenta, serię i okno HU wybiera się w oknie z list po prawej stronie.
 Slice'y obecne w `stones_slices` mają czerwony tytuł. Bez argumentu viewer
 otwiera pierwszego pacjenta, a `--series` wybiera serię na starcie.
 
-Surowe foldery `PacN` są ignorowane przez Git w całości, ponieważ część plików
+Surowe foldery `original_dicoms/PacN` są ignorowane przez Git w całości, ponieważ część plików
 DICOM nie ma rozszerzenia, a `info.txt` zawierają opisy badań.
 
 ## Resampling i ROI nerek

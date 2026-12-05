@@ -8,6 +8,7 @@ Pac3:
 - ROI nerek poprany
 - jeden kamień w prawej nerce
 - w lewej jakiś złóg, lecz to nie kamień
+- hard example
 - POPRAWNY
 
 Pac4: 
@@ -18,6 +19,7 @@ Pac5:
 - ROI nerek nie do końca chyba poprawny
 - pacjent z kontrastem
 - wg opisu niby są kamienie, lecz nie wiem czy go brać do testów
+- hard example
 
 Pac6:
 - ROI nerek poprawny

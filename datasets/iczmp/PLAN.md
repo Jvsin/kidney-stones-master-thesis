@@ -181,7 +181,7 @@ skróty `J`, `W`, Smart Seed, Ctrl+Z. Pomocniczo `descriptions.md` i
 
 ```powershell
 python tools\view_dicom_single.py Pac5                      # jeden pacjent, DICOM
-python tools\view_dicom.py datasets\iczmp\Pac1 datasets\iczmp\Pac3   # porównanie
+python tools\view_dicom.py datasets\iczmp\original_dicoms\Pac1 datasets\iczmp\original_dicoms\Pac3   # porównanie
 python tools\view_nifti_only_z.py datasets\iczmp\preprocessed_ras\Pac5\Pac5_image.nii.gz --no-mask
 ```
 

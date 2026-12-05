@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 from preprocessing.preprocess_iczmp_orientation import collect_series  # noqa: E402
 from tools.view_dicom import WINDOWS, SeriesStack, load_stack  # noqa: E402
 
-DEFAULT_ROOT = ROOT / "datasets" / "iczmp"
+DEFAULT_ROOT = ROOT / "datasets" / "iczmp" / "original_dicoms"
 
 
 def list_patients(root: Path) -> list[Path]:
