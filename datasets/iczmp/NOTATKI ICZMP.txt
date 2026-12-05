@@ -1,0 +1,98 @@
+NOTATKI ICZMP:
+
+Pac2: 
+- ROI nerek poprawny
+- kamienie w moczowodach
+
+Pac3:
+- ROI nerek poprany
+- jeden kamień w prawej nerce
+- w lewej jakiś złóg, lecz to nie kamień
+- POPRAWNY
+
+Pac4: 
+- ROI nerek poprawny
+- kamienie znajdują się w moczowodach
+
+Pac5: 
+- ROI nerek nie do końca chyba poprawny
+- pacjent z kontrastem
+- wg opisu niby są kamienie, lecz nie wiem czy go brać do testów
+
+Pac6:
+- ROI nerek poprawny
+- kamienie znów w moczowodzie
+
+Pac7: 
+- ROI nerek poprawny
+- kamień w prawej nerce
+- dwa kamienie w moczowodzie
+POPRAWNY
+
+Pac8: 
+- ROI nerek poprawny
+- kamień w lewej nerce
+- dwa kamienie w moczowodach
+POPRAWNY
+
+Pac10: 
+- KRZYWY PACJENT
+- ROI lewej nerki poprawny
+- ROI prawej nerki -> POPRAWIĆ
+- dwa kamienie w lewej nerce
+- kamień w prawej nerce
+POPRAWNY
+
+Pac11:
+- ROI nerek poprawny
+- kamień w lewej nerce
+POPRAWNY
+
+Pac12:
+- KRZYWY PACJENT
+- ROI nerek błędne - do poprawy
+- są kamienie w obu nerkach więc warto poprawić 
+
+Pac13: 
+- ROI nerek poprawne
+- kamień w moczowodzie prawym, łapiący się do ROI nerek
+POPRAWNY
+
+Pac14: 
+- ROI nerek poprawny
+- obraz bardzo zaszumiony, dodatkowo niezgodny opis
+- kamień w moczowodzie prawym
+- DO PRZEMYŚLENIA: https://gemini.google.com/app/34cdebdf87c5082c?hl=pl
+- Seria z kernelem kostnym, mocno zaszumiona. Nerka lewa ma 18 ml. Kamienie z 225–370 wychodzą poza ROI Pac9 mówi o zwapnieniach w naczyniach, Pac14 o złogu w moczowodzie prawym
+
+Pac15:
+- ROI nerek poprawny
+- kamień moczowodzie prawym, łapiący się do ROI nerek
+- POPRAWNY
+
+Pac16:
+- ROI nerek poprawny
+- kamień w moczowodzie poza nerkami
+
+Pac18:
+- ROI nerek poprawny
+- kamień w lewej nerce
+- kamienie w moczowodach, łapiące się do ROI nerek
+POPRAWNY
+
+Pac19: 
+- ROI nerek poprawny
+- kamień w lewej nerce
+POPRAWNY
+
+Pac20:
+- ROI nerek poprawny
+- dwa kamienie w lewej nerce
+- kamień w prawej nerce
+POPRAWNY
+
+Pac21: 
+- ROI nerek poprawny
+- dwa kamienie w prawej nerce
+- kamień w lewej nerce
+POPRAWNY

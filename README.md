@@ -153,6 +153,79 @@ Preprocessing dodatkowo wyklucza `wd0097_ps` i `wd0232_ps`, ponieważ obrazy i
 maski tych pacjentów mają różną geometrię i nie można ich bezpiecznie zapisać
 jako pary po reorientacji. Wykluczenia są zapisane w `manifest.json`.
 
+### Zbiór ICZMP
+
+Zbiór ICZMP zawiera surowe serie DICOM (`datasets/iczmp/PacN/DICOM*`) bez masek.
+Skrypt wybiera dla każdego pacjenta jedną serię osiową, składa ją w wolumen w HU
+(`int16`) i zapisuje w kanonicznym `RAS+`:
+
+```powershell
+python preprocessing\preprocess_iczmp_orientation.py
+```
+
+Wyniki trafiają do `datasets/iczmp/preprocessed_ras/PacN/PacN_image.nii.gz`.
+Slice'y są sortowane po pozycji wzdłuż normalnej (`ImagePositionPatient`), nie po
+`InstanceNumber`, więc indeks osi Z rośnie od stóp do głowy niezależnie od
+`PatientPosition` (FFS/HFS). W eksporcie ICZMP `InstanceNumber` maleje wraz z z,
+czyli numeracja z viewera DICOM idzie od głowy do stóp. Numery slice'ów zapisane
+w `info.txt` nie są jednolite: notatki Pac17 używają `InstanceNumber`, a pozostałe
+indeksu liczonego od stóp (czyli z). Sprawdzono to na maskach nerek i pęcherza
+z TotalSegmentatora; przeliczenie robi `build_iczmp_patients.py`.
+
+Reguły wyboru serii: najmniejszy odstęp między slice'ami, następnie najmniej
+brakujących plików, następnie kernel miękkotkankowy zamiast kostnego. Scouty i
+serie poniżej 20 slice'ów są pomijane.
+
+`manifest.json` zawiera dla każdego pacjenta m.in.:
+
+- `z_index_to_instance_number` – `InstanceNumber` każdego slice'a wyjściowego,
+  do tłumaczenia numeracji z viewera DICOM,
+- `stone_slices` – pliki z `stones_slices` przypisane do indeksu Z po pozycji
+  (działa także dla plików z innej serii tego samego badania),
+- `interpolated_slices` – brakujące pliki uzupełnione interpolacją liniową
+  sąsiednich slice'ów (Pac2: 1, Pac12: 362 z 1431),
+- `identical_volume_as` – pacjenci o identycznym wolumenie (Pac1 = Pac3,
+  Pac7 = Pac17, Pac9 = Pac14); trzeba ich uwzględnić przed podziałem zbioru.
+
+Do porównania surowych serii DICOM (np. podejrzanych duplikatów) służy:
+
+```powershell
+python tools\view_dicom.py datasets\iczmp\Pac1 datasets\iczmp\Pac3
+```
+
+Viewer wypisuje w terminalu porównanie nagłówków (różnice oznaczone `!`) i
+liczbę slice'ów o identycznych pikselach, a w oknie pokazuje A, B i `|A - B|`.
+B jest domyślnie dopasowywane do A po pozycji z; w trybie `index` można je
+przesunąć suwakiem. Slice 0 to stopy, w tytule widać oryginalny `InstanceNumber`
+(numeracja viewera DICOM). Serię wybiera się przez `--series-a`/`--series-b`,
+a listę serii pokazuje `--list`. Slice'y zmienia kółko myszy lub strzałki.
+
+Listę pacjentów ICZMP (tylko zbiór testowy, bez podziału) tworzy:
+
+```powershell
+python preprocessing\build_iczmp_patients.py
+```
+
+Duplikaty Pac1, Pac17 i Pac9 są wykluczone i scalone z Pac3, Pac7 i Pac14.
+`datasets/iczmp/patients.json` zawiera 18 pacjentów w `split = test` oraz
+slice'y z kamieniami jako zakresy indeksów Z w RAS (ze `stones_slices` i z
+numerów zapisanych w `info.txt`). Pełne opisy, łącznie z opisami duplikatów,
+trafiają do lokalnego `datasets/iczmp/descriptions.md`, ignorowanego przez Git.
+Plan dalszych kroków (ROI, maski kamieni) jest w `datasets/iczmp/PLAN.md`.
+
+Pojedynczego pacjenta, bez porównania, można przeglądać w prostszym viewerze:
+
+```powershell
+python tools\view_dicom_single.py Pac5
+```
+
+Pacjenta, serię i okno HU wybiera się w oknie z list po prawej stronie.
+Slice'y obecne w `stones_slices` mają czerwony tytuł. Bez argumentu viewer
+otwiera pierwszego pacjenta, a `--series` wybiera serię na starcie.
+
+Surowe foldery `PacN` są ignorowane przez Git w całości, ponieważ część plików
+DICOM nie ma rozszerzenia, a `info.txt` zawierają opisy badań.
+
 ## Resampling i ROI nerek
 
 Na podstawie `preprocessed_ras/manifest.json` skrypt resampluje CT do spacingu

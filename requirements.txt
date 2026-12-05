@@ -2,3 +2,4 @@ nibabel>=5.3,<6
 scipy>=1.14,<2
 matplotlib>=3.9,<4
 tqdm>=4.66,<5
+pydicom>=3,<4

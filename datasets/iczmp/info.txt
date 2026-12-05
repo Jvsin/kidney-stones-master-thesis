@@ -1,0 +1,4 @@
+Przed odpaleniem warto odblokować pliki 
+// W WindowPowerShell jako administrator wklejamy komendę
+// Twoj ścieżka do folderu Dataset
+Get-ChildItem -Path "C:\Users\Filip\Documents\studia-local\KidneyStones3D_SIUM2026\Dataset" -Recurse | Unblock-File

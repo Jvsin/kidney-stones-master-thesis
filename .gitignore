@@ -7,6 +7,11 @@
 !/datasets/processed/.gitkeep
 # /datasets/chinese/verification_report.txt
 # /datasets/chinese/patient_splits.json
+# Surowe dane ICZMP: DICOM bez rozszerzeń, DICOMDIR i opisy badań
+/datasets/iczmp/original_dicoms/Pac*/
+# /datasets/iczmp/info.txt
+# /datasets/iczmp/descriptions.md
+
 # DICOM
 *.[dD][cC][mM]
 *.[dD][iI][cC][oO][mM]
@@ -24,3 +29,5 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-totalseg/
+.cache/

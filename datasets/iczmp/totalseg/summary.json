@@ -1,0 +1,197 @@
+{
+  "task": "total",
+  "patients": {
+    "Pac2": {
+      "seconds": 98.7,
+      "mask": "Pac2\\Pac2_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 194.5,
+        "kidney_left": 188.9,
+        "urinary_bladder": 306.4
+      },
+      "warnings": []
+    },
+    "Pac3": {
+      "seconds": 89.2,
+      "mask": "Pac3\\Pac3_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 120.0,
+        "kidney_left": 116.7,
+        "urinary_bladder": 116.9
+      },
+      "warnings": []
+    },
+    "Pac4": {
+      "seconds": 84.5,
+      "mask": "Pac4\\Pac4_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 84.8,
+        "kidney_left": 121.4,
+        "urinary_bladder": 42.7
+      },
+      "warnings": []
+    },
+    "Pac5": {
+      "seconds": 72.3,
+      "mask": "Pac5\\Pac5_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 38.5,
+        "kidney_left": 47.4,
+        "urinary_bladder": 103.6
+      },
+      "warnings": []
+    },
+    "Pac6": {
+      "seconds": 89.3,
+      "mask": "Pac6\\Pac6_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 87.1,
+        "kidney_left": 72.3,
+        "urinary_bladder": 190.8
+      },
+      "warnings": []
+    },
+    "Pac7": {
+      "seconds": 73.3,
+      "mask": "Pac7\\Pac7_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 72.1,
+        "kidney_left": 72.2,
+        "urinary_bladder": 183.1
+      },
+      "warnings": []
+    },
+    "Pac8": {
+      "seconds": 65.1,
+      "mask": "Pac8\\Pac8_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 128.6,
+        "kidney_left": 97.8,
+        "urinary_bladder": 159.4
+      },
+      "warnings": []
+    },
+    "Pac10": {
+      "seconds": 84.2,
+      "mask": "Pac10\\Pac10_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 9.1,
+        "kidney_left": 46.6,
+        "urinary_bladder": 22.1
+      },
+      "warnings": [
+        "kidney_right volume 9.1 ml outside 20.0-400.0 ml"
+      ]
+    },
+    "Pac11": {
+      "seconds": 68.1,
+      "mask": "Pac11\\Pac11_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 41.9,
+        "kidney_left": 39.3,
+        "urinary_bladder": 37.4
+      },
+      "warnings": []
+    },
+    "Pac12": {
+      "seconds": 82.4,
+      "mask": "Pac12\\Pac12_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 0.0,
+        "kidney_left": 1.1,
+        "urinary_bladder": 178.2
+      },
+      "warnings": [
+        "kidney_right missing",
+        "kidney_left volume 1.1 ml outside 20.0-400.0 ml"
+      ]
+    },
+    "Pac13": {
+      "seconds": 73.9,
+      "mask": "Pac13\\Pac13_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 110.1,
+        "kidney_left": 101.5,
+        "urinary_bladder": 66.0
+      },
+      "warnings": []
+    },
+    "Pac14": {
+      "seconds": 66.5,
+      "mask": "Pac14\\Pac14_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 60.4,
+        "kidney_left": 18.0,
+        "urinary_bladder": 32.9
+      },
+      "warnings": [
+        "kidney_left volume 18.0 ml outside 20.0-400.0 ml"
+      ]
+    },
+    "Pac15": {
+      "seconds": 69.8,
+      "mask": "Pac15\\Pac15_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 183.7,
+        "kidney_left": 139.3,
+        "urinary_bladder": 0.0
+      },
+      "warnings": []
+    },
+    "Pac16": {
+      "seconds": 79.8,
+      "mask": "Pac16\\Pac16_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 120.0,
+        "kidney_left": 95.1,
+        "urinary_bladder": 795.1
+      },
+      "warnings": []
+    },
+    "Pac18": {
+      "seconds": 82.5,
+      "mask": "Pac18\\Pac18_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 140.9,
+        "kidney_left": 91.3,
+        "urinary_bladder": 54.2
+      },
+      "warnings": []
+    },
+    "Pac19": {
+      "seconds": 103.6,
+      "mask": "Pac19\\Pac19_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 115.1,
+        "kidney_left": 119.8,
+        "urinary_bladder": 125.5
+      },
+      "warnings": []
+    },
+    "Pac20": {
+      "seconds": 91.7,
+      "mask": "Pac20\\Pac20_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 97.2,
+        "kidney_left": 103.8,
+        "urinary_bladder": 130.3
+      },
+      "warnings": []
+    },
+    "Pac21": {
+      "seconds": 73.3,
+      "mask": "Pac21\\Pac21_totalseg.nii.gz",
+      "volumes_ml": {
+        "kidney_right": 65.3,
+        "kidney_left": 63.3,
+        "urinary_bladder": 39.0
+      },
+      "warnings": []
+    }
+  },
+  "labels": {
+    "kidney_right": 2,
+    "kidney_left": 3,
+    "urinary_bladder": 21
+  }
+}
