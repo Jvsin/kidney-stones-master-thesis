@@ -1,0 +1,39 @@
+timestamp,split,patient_id,side,action,voxels_before,voxels_after,mean_hu_before,mean_hu_after,pct_hu_gt_130_before,pct_hu_gt_130_after,note
+2026-12-05T18:27:22,test,Pac10,L,edited,0,166,,251.0241,,98.7952,
+2026-12-05T18:29:14,test,Pac10,R,edited,0,622,,611.9373,,99.6785,
+2026-12-05T18:29:53,test,Pac11,L,edited,0,67,,447.9403,,100.0000,
+2026-12-05T18:30:27,test,Pac11,R,approved,0,0,,,,,
+2026-12-05T18:30:36,test,Pac13,L,approved,0,0,,,,,
+2026-12-05T18:31:12,test,Pac13,R,edited,0,109,,449.1651,,99.0826,
+2026-12-05T18:31:46,test,Pac14,L,approved,0,0,,,,,
+2026-12-05T18:32:07,test,Pac14,R,edited,0,11,,244.5455,,100.0000,
+2026-12-05T18:32:45,test,Pac15,L,approved,0,0,,,,,
+2026-12-05T18:33:12,test,Pac15,R,edited,0,75,,345.8267,,100.0000,
+2026-12-05T18:33:42,test,Pac16,L,approved,0,0,,,,,
+2026-12-05T18:33:43,test,Pac16,R,approved,0,0,,,,,
+2026-12-05T18:34:36,test,Pac18,L,edited,0,12,,206.2500,,100.0000,
+2026-12-05T18:36:02,test,Pac18,R,flagged,0,0,,,,,nie widze tutaj tych kamieni przy prawej nerce
+2026-12-05T18:36:44,test,Pac19,L,edited,0,18,,235.4444,,100.0000,
+2026-12-05T18:36:59,test,Pac19,R,approved,0,0,,,,,
+2026-12-05T18:37:14,test,Pac2,L,approved,0,0,,,,,
+2026-12-05T18:37:18,test,Pac2,R,approved,0,0,,,,,
+2026-12-05T18:38:47,test,Pac20,L,flagged,0,0,,,,,bardzo słaba widoczność
+2026-12-05T18:39:01,test,Pac20,L,edited,0,6,,150.6667,,100.0000,
+2026-12-05T18:41:13,test,Pac20,R,flagged,0,0,,,,,bardzo słabo widoczne kamienie
+2026-12-05T18:41:53,test,Pac21,L,edited,0,13,,265.6923,,100.0000,
+2026-12-05T18:42:56,test,Pac21,R,flagged,0,0,,,,,drugiego kamienia nie widać
+2026-12-05T18:42:59,test,Pac21,R,edited,0,12,,250.5000,,100.0000,
+2026-12-05T18:43:35,test,Pac3,L,flagged,0,0,,,,,hard example
+2026-12-05T18:44:00,test,Pac3,R,edited,0,8,,222.2500,,100.0000,
+2026-12-05T18:44:12,test,Pac4,L,approved,0,0,,,,,
+2026-12-05T18:44:16,test,Pac4,R,approved,0,0,,,,,
+2026-12-05T18:44:32,test,Pac5,L,approved,0,0,,,,,
+2026-12-05T18:44:47,test,Pac5,L,flagged,0,0,,,,,kontast (hard example)
+2026-12-05T18:51:49,test,Pac5,R,flagged,0,0,,,,,do sprawdzenia czy to nie kontrast
+2026-12-05T18:51:53,test,Pac5,R,edited,0,919,,351.6659,,99.6736,
+2026-12-05T18:52:05,test,Pac6,L,approved,0,0,,,,,
+2026-12-05T18:52:12,test,Pac6,R,approved,0,0,,,,,
+2026-12-05T18:52:21,test,Pac7,L,approved,0,0,,,,,
+2026-12-05T18:52:49,test,Pac7,R,edited,0,4,,166.5000,,100.0000,
+2026-12-05T18:53:13,test,Pac8,L,edited,0,4,,174.2500,,100.0000,
+2026-12-05T18:53:25,test,Pac8,R,approved,0,0,,,,,

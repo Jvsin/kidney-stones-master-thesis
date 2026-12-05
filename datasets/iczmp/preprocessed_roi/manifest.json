@@ -316,8 +316,8 @@
         133,
         120
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 8,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -429,8 +429,8 @@
         112,
         90
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 919,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -564,8 +564,8 @@
         122,
         105
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 4,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -620,8 +620,8 @@
         126,
         109
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 4,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -688,8 +688,8 @@
         106,
         79
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 166,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -722,8 +722,8 @@
         174,
         123
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 622,
       "roi_type": "kidney",
       "kidney_source": "manual",
       "roi_start_resampled": [
@@ -767,8 +767,8 @@
         100,
         95
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 67,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -869,8 +869,8 @@
         145,
         102
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 109,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -937,8 +937,8 @@
         118,
         106
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 11,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1005,8 +1005,8 @@
         156,
         123
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 75,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1083,8 +1083,8 @@
         122,
         111
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 12,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1173,8 +1173,8 @@
         123,
         114
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 18,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1241,8 +1241,8 @@
         113,
         106
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 6,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1353,8 +1353,8 @@
         112,
         108
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 13,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [
@@ -1409,8 +1409,8 @@
         116,
         107
       ],
-      "has_stone": false,
-      "stone_voxels_in_roi": 0,
+      "has_stone": true,
+      "stone_voxels_in_roi": 12,
       "roi_type": "kidney",
       "kidney_source": "totalsegmentator",
       "roi_start_resampled": [

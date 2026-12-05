@@ -213,7 +213,28 @@ Dotyczy wg opisów: Pac2, Pac4, Pac6, Pac7, Pac8, Pac13, Pac15, Pac16.
 - Szkic jako etykieta `1`; edytor robi backup przed pierwszą zmianą.
 - Tu decyzja o Pac12.
 
-## Krok 6. Ręczne poprawki w edytorze – `[ ]`
+## Krok 6. Ręczne poprawki w edytorze – `[~]`
+
+- [x] 2026-12-05: przejrzane wszystkie 34 ROI – 15 `approved`, 15 `edited`,
+  4 `flagged`, 0 `pending`. Zapis sprawdzony: etykiety 0/1/2, kształty i
+  manifest (`has_stone`, `stone_voxels_in_roi`) zgodne, kopie zapasowe dla
+  wszystkich 15 edytowanych, nerka nigdzie nie wymazana.
+- 15 ROI z kamieniem, 19 bez (w tym Pac3 L – trudny przypadek negatywny).
+- [ ] Do potwierdzenia:
+  - **Pac5 R** – 3 obiekty po 170–250 mm³ (razem 646 mm³), średnio 280–420 HU,
+    otoczenie 130–210 HU (kontrast). Dwa zwapnienia po 5 mm z opisu to
+    ~30–65 mm³ każde → maska prawdopodobnie obejmuje kontrast w kielichach.
+  - **Pac10 L** – 3 obiekty: dwa oczekiwane (Z 48–55 i Z 44–45) + mały
+    trzeci (5 wokseli, Z 53, X 105, Y 50, maks. 222 HU) – osobny kamień czy
+    przypadkowe pociągnięcie pędzla?
+  - **Pac10 R** – 2 obiekty: kamień Z 84–92 + obiekt Z 72–75, X 81, Y 90
+    (maks. 1085 HU). Wg notatek 1 kamień w prawej nerce – drugi kamień?
+  - Pac20 R (pusta, kamień słabo widoczny), Pac21 R (1 z 2), Pac18 R (pusta)
+    – zgodnie z twoimi notatkami; zostają `flagged`/z notatką.
+- Maski (`*.npy`) są ignorowane przez Git – zrobić kopię zapasową
+  `datasets/iczmp/preprocessed_roi/` poza repo.
+
+**Instrukcja per ROI (co i gdzie zaznaczyć): `MASKI_INSTRUKCJA.md`.**
 
 ```powershell
 .venv\Scripts\python scripts\mask_editor.py --root datasets\iczmp\preprocessed_roi --split all --sort suspicious

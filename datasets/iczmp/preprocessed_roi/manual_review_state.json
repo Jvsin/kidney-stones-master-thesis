@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "rois": {
+    "test/Pac10_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:27:22"
+    },
+    "test/Pac10_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:29:14"
+    },
+    "test/Pac11_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:29:53"
+    },
+    "test/Pac11_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:30:27"
+    },
+    "test/Pac13_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:30:36"
+    },
+    "test/Pac13_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:31:12"
+    },
+    "test/Pac14_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:31:46"
+    },
+    "test/Pac14_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:32:07"
+    },
+    "test/Pac15_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:32:45"
+    },
+    "test/Pac15_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:33:12"
+    },
+    "test/Pac16_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:33:42"
+    },
+    "test/Pac16_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:33:43"
+    },
+    "test/Pac18_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:34:36"
+    },
+    "test/Pac18_R": {
+      "status": "flagged",
+      "note": "nie widze tutaj tych kamieni przy prawej nerce",
+      "updated_at": "2026-12-05T18:36:02"
+    },
+    "test/Pac19_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:36:44"
+    },
+    "test/Pac19_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:36:59"
+    },
+    "test/Pac2_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:37:14"
+    },
+    "test/Pac2_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:37:18"
+    },
+    "test/Pac20_L": {
+      "status": "edited",
+      "note": "bardzo słaba widoczność",
+      "updated_at": "2026-12-05T18:39:01"
+    },
+    "test/Pac20_R": {
+      "status": "flagged",
+      "note": "bardzo słabo widoczne kamienie",
+      "updated_at": "2026-12-05T18:41:13"
+    },
+    "test/Pac21_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:41:53"
+    },
+    "test/Pac21_R": {
+      "status": "edited",
+      "note": "drugiego kamienia nie widać",
+      "updated_at": "2026-12-05T18:42:59"
+    },
+    "test/Pac3_L": {
+      "status": "flagged",
+      "note": "hard example",
+      "updated_at": "2026-12-05T18:43:35"
+    },
+    "test/Pac3_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:44:00"
+    },
+    "test/Pac4_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:44:12"
+    },
+    "test/Pac4_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:44:16"
+    },
+    "test/Pac5_L": {
+      "status": "flagged",
+      "updated_at": "2026-12-05T18:44:47",
+      "note": "kontast (hard example)"
+    },
+    "test/Pac5_R": {
+      "status": "edited",
+      "note": "do sprawdzenia czy to nie kontrast",
+      "updated_at": "2026-12-05T18:51:53"
+    },
+    "test/Pac6_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:52:05"
+    },
+    "test/Pac6_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:52:12"
+    },
+    "test/Pac7_L": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:52:21"
+    },
+    "test/Pac7_R": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:52:49"
+    },
+    "test/Pac8_L": {
+      "status": "edited",
+      "updated_at": "2026-12-05T18:53:13"
+    },
+    "test/Pac8_R": {
+      "status": "approved",
+      "updated_at": "2026-12-05T18:53:25"
+    }
+  },
+  "metrics_cache": {
+    "test/Pac10_L": {
+      "mtime_ns": 1796491642028814900,
+      "size": 1172488,
+      "voxels": 166,
+      "pct_hu_gt_130": 98.79518072289157,
+      "mean_hu": 251.02409638554218
+    },
+    "test/Pac10_R": {
+      "mtime_ns": 1796491754698394600,
+      "size": 3659870,
+      "voxels": 622,
+      "pct_hu_gt_130": 99.67845659163987,
+      "mean_hu": 611.9372990353697
+    },
+    "test/Pac11_L": {
+      "mtime_ns": 1796491793784419700,
+      "size": 1102128,
+      "voxels": 67,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 447.94029850746267
+    },
+    "test/Pac13_R": {
+      "mtime_ns": 1796491872155684800,
+      "size": 2026358,
+      "voxels": 109,
+      "pct_hu_gt_130": 99.08256880733946,
+      "mean_hu": 449.1651376146789
+    },
+    "test/Pac14_R": {
+      "mtime_ns": 1796491927029708100,
+      "size": 1401024,
+      "voxels": 11,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 244.54545454545453
+    },
+    "test/Pac15_R": {
+      "mtime_ns": 1796491992748314100,
+      "size": 2897516,
+      "voxels": 75,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 345.82666666666665
+    },
+    "test/Pac18_L": {
+      "mtime_ns": 1796492076664310900,
+      "size": 1719962,
+      "voxels": 12,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 206.25
+    },
+    "test/Pac19_L": {
+      "mtime_ns": 1796492204144336400,
+      "size": 1963208,
+      "voxels": 18,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 235.44444444444446
+    },
+    "test/Pac20_L": {
+      "mtime_ns": 1796492341794966000,
+      "size": 1724960,
+      "voxels": 6,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 150.66666666666666
+    },
+    "test/Pac21_L": {
+      "mtime_ns": 1796492513634357500,
+      "size": 1463744,
+      "voxels": 13,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 265.6923076923077
+    },
+    "test/Pac21_R": {
+      "mtime_ns": 1796492579708083800,
+      "size": 1390272,
+      "voxels": 12,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 250.5
+    },
+    "test/Pac3_R": {
+      "mtime_ns": 1796492640029081400,
+      "size": 2234528,
+      "voxels": 8,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 222.25
+    },
+    "test/Pac5_R": {
+      "mtime_ns": 1796493113435376900,
+      "size": 1108928,
+      "voxels": 919,
+      "pct_hu_gt_130": 99.67355821545158,
+      "mean_hu": 351.6659412404788
+    },
+    "test/Pac7_R": {
+      "mtime_ns": 1796493168996661000,
+      "size": 1422038,
+      "voxels": 4,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 166.5
+    },
+    "test/Pac8_L": {
+      "mtime_ns": 1796493193122143600,
+      "size": 1909154,
+      "voxels": 4,
+      "pct_hu_gt_130": 100.0,
+      "mean_hu": 174.25
+    }
+  }
+}

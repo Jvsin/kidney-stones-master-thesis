@@ -42,7 +42,7 @@ Pac10:
 - ROI lewej nerki poprawny
 - ROI prawej nerki -> POPRAWIĆ
 - dwa kamienie w lewej nerce
-- kamień w prawej nerce
+- dwa kamienie w prawej nerce
 POPRAWNY
 
 Pac11:
