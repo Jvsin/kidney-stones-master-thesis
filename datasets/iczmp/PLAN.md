@@ -8,6 +8,8 @@ wytrenowanych modeli (wszyscy pacjenci w `split = test`).
 
 Status: `[x]` zrobione, `[ ]` do zrobienia.
 
+Podsumowanie tego, co już zrobiono, i otwarte sprawy: `PODSUMOWANIE.md`.
+
 ---
 
 ## Krok 0. Decyzje i lista pacjentów – `[x]`
