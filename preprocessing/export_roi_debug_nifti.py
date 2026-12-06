@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from preprocessing.dataset_paths import resolve_manifest_path  # noqa: E402
 from preprocessing.preprocess_chinese_roi import (  # noqa: E402
     crop_affine,
     resample_pair,
@@ -80,7 +81,9 @@ def export_debug(
 ) -> tuple[list[str], Path]:
     roi_manifest = json.loads(roi_manifest_path.read_text(encoding="utf-8"))
     selected = select_patients(roi_manifest, count, seed)
-    source_manifest_path = Path(roi_manifest["source_manifest"])
+    source_manifest_path = resolve_manifest_path(
+        roi_manifest_path.parent, roi_manifest["source_manifest"]
+    )
     source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
     source_root = source_manifest_path.parent
     output_root = roi_manifest_path.parent / "debug_nifti"

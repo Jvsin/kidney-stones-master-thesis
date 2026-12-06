@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -17,11 +18,17 @@ from tqdm import tqdm
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from preprocessing.dataset_paths import portable_path  # noqa: E402
+
 DEFAULT_MANIFEST = ROOT / "datasets" / "chinese" / "preprocessed_ras" / "manifest.json"
 DEFAULT_OUTPUT = ROOT / "datasets" / "chinese" / "preprocessed_roi"
 TARGET_SPACING = (0.75, 0.75, 1.25)
 MARGIN_VOXELS = (27, 27, 16)
 MIN_COMPONENT_VOLUME_MM3 = 15_000.0
+SMALL_STONE_MAX_MM3 = 28.0  # same threshold as tools/split_chinese.py
 DEBUG_PATIENT_IDS = {
     "wd0000_ps",
     "wd0002_ps",
@@ -260,7 +267,7 @@ def process_patient(task: dict[str, Any]) -> dict[str, Any]:
         image_nifti,
         mask_nifti,
         task["mask_mode"],
-        task.get("sdt_sampling", True),
+        task.get("sdt_sampling", False),
     )
     original_hu = stone_hu_statistics(image, original_mask)
     resampled_hu = stone_hu_statistics(resampled_image, resampled_mask)
@@ -285,8 +292,8 @@ def process_patient(task: dict[str, Any]) -> dict[str, Any]:
             "split": split,
             "patient_id": patient_id,
             "side": side,
-            "image_npy": str(image_output.relative_to(output_root)),
-            "mask_npy": str(mask_output.relative_to(output_root)),
+            "image_npy": image_output.relative_to(output_root).as_posix(),
+            "mask_npy": mask_output.relative_to(output_root).as_posix(),
             "roi_shape": list(record["image"].shape),
             "has_stone": bool(stone_voxels_in_roi),
             "stone_voxels_in_roi": stone_voxels_in_roi,
@@ -351,6 +358,7 @@ def process_patient(task: dict[str, Any]) -> dict[str, Any]:
         "stone_voxels_resampled": stone_voxels_resampled,
         "stone_voxels_in_roi": roi_stone_total,
         "kidney_voxels_orig": kidney_voxels_orig,
+        "largest_stone_mm3_orig": float(patient.get("largest_stone_mm3", float("nan"))),
         "stone_volume_mm3_orig": stone_volume_orig,
         "stone_volume_mm3_resampled": stone_volume_resampled,
         "stone_volume_ratio": stone_volume_ratio,
@@ -386,7 +394,7 @@ def write_outputs(
         entry for result in results for entry in result["roi_entries"]
     ]
     manifest = {
-        "source_manifest": str(source_manifest),
+        "source_manifest": portable_path(source_manifest, output),
         "target_spacing_mm": list(TARGET_SPACING),
         "margin_voxels": list(MARGIN_VOXELS),
         "minimum_component_volume_mm3": MIN_COMPONENT_VOLUME_MM3,
@@ -413,6 +421,7 @@ def write_outputs(
         "roi_count",
         "warnings",
         "kidney_voxels_orig",
+        "largest_stone_mm3_orig",
         "stone_volume_mm3_orig",
         "stone_volume_mm3_resampled",
         "stone_volume_ratio",
@@ -520,11 +529,13 @@ def print_summary(results: list[dict[str, Any]], elapsed_sec: float) -> None:
         if result["stone_volume_mm3_orig"] > 0
         and np.isfinite(result["stone_volume_ratio"])
     ]
+    # Same definition as the patient split: volume of the largest single
+    # stone (6-connected component), not the sum of all stones.
     small = [
-        result for result in stone_results if result["stone_volume_mm3_orig"] <= 28
+        result for result in stone_results if result["largest_stone_mm3_orig"] <= SMALL_STONE_MAX_MM3
     ]
     other = [
-        result for result in stone_results if result["stone_volume_mm3_orig"] > 28
+        result for result in stone_results if result["largest_stone_mm3_orig"] > SMALL_STONE_MAX_MM3
     ]
 
     def metric(rows: list[dict[str, Any]], key: str) -> tuple[float, float]:

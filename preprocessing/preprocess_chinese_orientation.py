@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -10,6 +11,11 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from preprocessing.dataset_paths import portable_path, resolve_manifest_path  # noqa: E402
+
 DEFAULT_PREPROCESS_EXCLUSIONS = {
     "wd0097_ps": "Image/mask geometry mismatch",
     "wd0232_ps": "Image/mask geometry mismatch",
@@ -56,8 +62,8 @@ def process_pair(image_path: Path, mask_path: Path, patient_dir: Path) -> dict[s
     nib.save(result_mask, mask_output)
     return {
         "patient_id": image_path.name.removesuffix("_image.nii.gz"),
-        "image": str(image_output.relative_to(patient_dir.parents[1])),
-        "mask": str(mask_output.relative_to(patient_dir.parents[1])),
+        "image": image_output.relative_to(patient_dir.parents[1]).as_posix(),
+        "mask": mask_output.relative_to(patient_dir.parents[1]).as_posix(),
         "original_orientation": list(nib.aff2axcodes(image.affine)),
         "output_orientation": list(nib.aff2axcodes(result_image.affine)),
         "shape": list(result_image.shape),
@@ -76,7 +82,7 @@ def preprocess(
         raise ValueError(f"Output directory already exists: {output}")
 
     manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
-    dataset = Path(manifest["dataset"])
+    dataset = resolve_manifest_path(source_manifest.parent, manifest["dataset"])
     preprocessing_exclusions = []
     for patient_id, reason in DEFAULT_PREPROCESS_EXCLUSIONS.items():
         matches = [
@@ -123,8 +129,8 @@ def preprocess(
             processed_splits[split].append(processed)
 
     result = {
-        "source_manifest": str(source_manifest),
-        "source_dataset": str(dataset.resolve()),
+        "source_manifest": portable_path(source_manifest, output),
+        "source_dataset": portable_path(dataset, output),
         "world_coordinate_convention": "RAS+",
         "output_orientation": "RAS",
         "axis_2_index_direction": "foot-to-head (Inferior to Superior)",

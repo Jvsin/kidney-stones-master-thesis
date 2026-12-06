@@ -1,6 +1,6 @@
 {
-  "source_manifest": "D:\\kidney-stones-master-thesis\\datasets\\chinese\\patient_splits.json",
-  "source_dataset": "D:\\kidney-stones-master-thesis\\datasets\\chinese",
+  "source_manifest": "../patient_splits.json",
+  "source_dataset": "..",
   "world_coordinate_convention": "RAS+",
   "output_orientation": "RAS",
   "axis_2_index_direction": "foot-to-head (Inferior to Superior)",
@@ -41,8 +41,8 @@
     "train": [
       {
         "patient_id": "wd0000_ps",
-        "image": "train\\wd0000_ps\\wd0000_ps_image.nii.gz",
-        "mask": "train\\wd0000_ps\\wd0000_ps_mask.nii.gz",
+        "image": "train/wd0000_ps/wd0000_ps_image.nii.gz",
+        "mask": "train/wd0000_ps/wd0000_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -70,8 +70,8 @@
       },
       {
         "patient_id": "wd0001_ps",
-        "image": "train\\wd0001_ps\\wd0001_ps_image.nii.gz",
-        "mask": "train\\wd0001_ps\\wd0001_ps_mask.nii.gz",
+        "image": "train/wd0001_ps/wd0001_ps_image.nii.gz",
+        "mask": "train/wd0001_ps/wd0001_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -99,8 +99,8 @@
       },
       {
         "patient_id": "wd0002_ps",
-        "image": "train\\wd0002_ps\\wd0002_ps_image.nii.gz",
-        "mask": "train\\wd0002_ps\\wd0002_ps_mask.nii.gz",
+        "image": "train/wd0002_ps/wd0002_ps_image.nii.gz",
+        "mask": "train/wd0002_ps/wd0002_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -128,8 +128,8 @@
       },
       {
         "patient_id": "wd0005_ps",
-        "image": "train\\wd0005_ps\\wd0005_ps_image.nii.gz",
-        "mask": "train\\wd0005_ps\\wd0005_ps_mask.nii.gz",
+        "image": "train/wd0005_ps/wd0005_ps_image.nii.gz",
+        "mask": "train/wd0005_ps/wd0005_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -157,8 +157,8 @@
       },
       {
         "patient_id": "wd0006_ps",
-        "image": "train\\wd0006_ps\\wd0006_ps_image.nii.gz",
-        "mask": "train\\wd0006_ps\\wd0006_ps_mask.nii.gz",
+        "image": "train/wd0006_ps/wd0006_ps_image.nii.gz",
+        "mask": "train/wd0006_ps/wd0006_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -186,8 +186,8 @@
       },
       {
         "patient_id": "wd0009_ps",
-        "image": "train\\wd0009_ps\\wd0009_ps_image.nii.gz",
-        "mask": "train\\wd0009_ps\\wd0009_ps_mask.nii.gz",
+        "image": "train/wd0009_ps/wd0009_ps_image.nii.gz",
+        "mask": "train/wd0009_ps/wd0009_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -215,8 +215,8 @@
       },
       {
         "patient_id": "wd0010_ps",
-        "image": "train\\wd0010_ps\\wd0010_ps_image.nii.gz",
-        "mask": "train\\wd0010_ps\\wd0010_ps_mask.nii.gz",
+        "image": "train/wd0010_ps/wd0010_ps_image.nii.gz",
+        "mask": "train/wd0010_ps/wd0010_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -244,8 +244,8 @@
       },
       {
         "patient_id": "wd0011_ps",
-        "image": "train\\wd0011_ps\\wd0011_ps_image.nii.gz",
-        "mask": "train\\wd0011_ps\\wd0011_ps_mask.nii.gz",
+        "image": "train/wd0011_ps/wd0011_ps_image.nii.gz",
+        "mask": "train/wd0011_ps/wd0011_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -273,8 +273,8 @@
       },
       {
         "patient_id": "wd0012_ps",
-        "image": "train\\wd0012_ps\\wd0012_ps_image.nii.gz",
-        "mask": "train\\wd0012_ps\\wd0012_ps_mask.nii.gz",
+        "image": "train/wd0012_ps/wd0012_ps_image.nii.gz",
+        "mask": "train/wd0012_ps/wd0012_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -302,8 +302,8 @@
       },
       {
         "patient_id": "wd0013_ps",
-        "image": "train\\wd0013_ps\\wd0013_ps_image.nii.gz",
-        "mask": "train\\wd0013_ps\\wd0013_ps_mask.nii.gz",
+        "image": "train/wd0013_ps/wd0013_ps_image.nii.gz",
+        "mask": "train/wd0013_ps/wd0013_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -331,8 +331,8 @@
       },
       {
         "patient_id": "wd0015_ps",
-        "image": "train\\wd0015_ps\\wd0015_ps_image.nii.gz",
-        "mask": "train\\wd0015_ps\\wd0015_ps_mask.nii.gz",
+        "image": "train/wd0015_ps/wd0015_ps_image.nii.gz",
+        "mask": "train/wd0015_ps/wd0015_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -360,8 +360,8 @@
       },
       {
         "patient_id": "wd0018_ps",
-        "image": "train\\wd0018_ps\\wd0018_ps_image.nii.gz",
-        "mask": "train\\wd0018_ps\\wd0018_ps_mask.nii.gz",
+        "image": "train/wd0018_ps/wd0018_ps_image.nii.gz",
+        "mask": "train/wd0018_ps/wd0018_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -389,8 +389,8 @@
       },
       {
         "patient_id": "wd0019_ps",
-        "image": "train\\wd0019_ps\\wd0019_ps_image.nii.gz",
-        "mask": "train\\wd0019_ps\\wd0019_ps_mask.nii.gz",
+        "image": "train/wd0019_ps/wd0019_ps_image.nii.gz",
+        "mask": "train/wd0019_ps/wd0019_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -418,8 +418,8 @@
       },
       {
         "patient_id": "wd0021_ps",
-        "image": "train\\wd0021_ps\\wd0021_ps_image.nii.gz",
-        "mask": "train\\wd0021_ps\\wd0021_ps_mask.nii.gz",
+        "image": "train/wd0021_ps/wd0021_ps_image.nii.gz",
+        "mask": "train/wd0021_ps/wd0021_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -447,8 +447,8 @@
       },
       {
         "patient_id": "wd0022_ps",
-        "image": "train\\wd0022_ps\\wd0022_ps_image.nii.gz",
-        "mask": "train\\wd0022_ps\\wd0022_ps_mask.nii.gz",
+        "image": "train/wd0022_ps/wd0022_ps_image.nii.gz",
+        "mask": "train/wd0022_ps/wd0022_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -476,8 +476,8 @@
       },
       {
         "patient_id": "wd0023_ps",
-        "image": "train\\wd0023_ps\\wd0023_ps_image.nii.gz",
-        "mask": "train\\wd0023_ps\\wd0023_ps_mask.nii.gz",
+        "image": "train/wd0023_ps/wd0023_ps_image.nii.gz",
+        "mask": "train/wd0023_ps/wd0023_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -505,8 +505,8 @@
       },
       {
         "patient_id": "wd0024_ps",
-        "image": "train\\wd0024_ps\\wd0024_ps_image.nii.gz",
-        "mask": "train\\wd0024_ps\\wd0024_ps_mask.nii.gz",
+        "image": "train/wd0024_ps/wd0024_ps_image.nii.gz",
+        "mask": "train/wd0024_ps/wd0024_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -534,8 +534,8 @@
       },
       {
         "patient_id": "wd0025_ps",
-        "image": "train\\wd0025_ps\\wd0025_ps_image.nii.gz",
-        "mask": "train\\wd0025_ps\\wd0025_ps_mask.nii.gz",
+        "image": "train/wd0025_ps/wd0025_ps_image.nii.gz",
+        "mask": "train/wd0025_ps/wd0025_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -563,8 +563,8 @@
       },
       {
         "patient_id": "wd0026_ps",
-        "image": "train\\wd0026_ps\\wd0026_ps_image.nii.gz",
-        "mask": "train\\wd0026_ps\\wd0026_ps_mask.nii.gz",
+        "image": "train/wd0026_ps/wd0026_ps_image.nii.gz",
+        "mask": "train/wd0026_ps/wd0026_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -592,8 +592,8 @@
       },
       {
         "patient_id": "wd0027_ps",
-        "image": "train\\wd0027_ps\\wd0027_ps_image.nii.gz",
-        "mask": "train\\wd0027_ps\\wd0027_ps_mask.nii.gz",
+        "image": "train/wd0027_ps/wd0027_ps_image.nii.gz",
+        "mask": "train/wd0027_ps/wd0027_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -621,8 +621,8 @@
       },
       {
         "patient_id": "wd0028_ps",
-        "image": "train\\wd0028_ps\\wd0028_ps_image.nii.gz",
-        "mask": "train\\wd0028_ps\\wd0028_ps_mask.nii.gz",
+        "image": "train/wd0028_ps/wd0028_ps_image.nii.gz",
+        "mask": "train/wd0028_ps/wd0028_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -650,8 +650,8 @@
       },
       {
         "patient_id": "wd0029_ps",
-        "image": "train\\wd0029_ps\\wd0029_ps_image.nii.gz",
-        "mask": "train\\wd0029_ps\\wd0029_ps_mask.nii.gz",
+        "image": "train/wd0029_ps/wd0029_ps_image.nii.gz",
+        "mask": "train/wd0029_ps/wd0029_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -679,8 +679,8 @@
       },
       {
         "patient_id": "wd0030_ps",
-        "image": "train\\wd0030_ps\\wd0030_ps_image.nii.gz",
-        "mask": "train\\wd0030_ps\\wd0030_ps_mask.nii.gz",
+        "image": "train/wd0030_ps/wd0030_ps_image.nii.gz",
+        "mask": "train/wd0030_ps/wd0030_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -708,8 +708,8 @@
       },
       {
         "patient_id": "wd0031_ps",
-        "image": "train\\wd0031_ps\\wd0031_ps_image.nii.gz",
-        "mask": "train\\wd0031_ps\\wd0031_ps_mask.nii.gz",
+        "image": "train/wd0031_ps/wd0031_ps_image.nii.gz",
+        "mask": "train/wd0031_ps/wd0031_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -737,8 +737,8 @@
       },
       {
         "patient_id": "wd0032_ps",
-        "image": "train\\wd0032_ps\\wd0032_ps_image.nii.gz",
-        "mask": "train\\wd0032_ps\\wd0032_ps_mask.nii.gz",
+        "image": "train/wd0032_ps/wd0032_ps_image.nii.gz",
+        "mask": "train/wd0032_ps/wd0032_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -766,8 +766,8 @@
       },
       {
         "patient_id": "wd0033_ps",
-        "image": "train\\wd0033_ps\\wd0033_ps_image.nii.gz",
-        "mask": "train\\wd0033_ps\\wd0033_ps_mask.nii.gz",
+        "image": "train/wd0033_ps/wd0033_ps_image.nii.gz",
+        "mask": "train/wd0033_ps/wd0033_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -795,8 +795,8 @@
       },
       {
         "patient_id": "wd0034_ps",
-        "image": "train\\wd0034_ps\\wd0034_ps_image.nii.gz",
-        "mask": "train\\wd0034_ps\\wd0034_ps_mask.nii.gz",
+        "image": "train/wd0034_ps/wd0034_ps_image.nii.gz",
+        "mask": "train/wd0034_ps/wd0034_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -824,8 +824,8 @@
       },
       {
         "patient_id": "wd0036_ps",
-        "image": "train\\wd0036_ps\\wd0036_ps_image.nii.gz",
-        "mask": "train\\wd0036_ps\\wd0036_ps_mask.nii.gz",
+        "image": "train/wd0036_ps/wd0036_ps_image.nii.gz",
+        "mask": "train/wd0036_ps/wd0036_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -853,8 +853,8 @@
       },
       {
         "patient_id": "wd0038_ps",
-        "image": "train\\wd0038_ps\\wd0038_ps_image.nii.gz",
-        "mask": "train\\wd0038_ps\\wd0038_ps_mask.nii.gz",
+        "image": "train/wd0038_ps/wd0038_ps_image.nii.gz",
+        "mask": "train/wd0038_ps/wd0038_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -882,8 +882,8 @@
       },
       {
         "patient_id": "wd0039_ps",
-        "image": "train\\wd0039_ps\\wd0039_ps_image.nii.gz",
-        "mask": "train\\wd0039_ps\\wd0039_ps_mask.nii.gz",
+        "image": "train/wd0039_ps/wd0039_ps_image.nii.gz",
+        "mask": "train/wd0039_ps/wd0039_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -911,8 +911,8 @@
       },
       {
         "patient_id": "wd0042_ps",
-        "image": "train\\wd0042_ps\\wd0042_ps_image.nii.gz",
-        "mask": "train\\wd0042_ps\\wd0042_ps_mask.nii.gz",
+        "image": "train/wd0042_ps/wd0042_ps_image.nii.gz",
+        "mask": "train/wd0042_ps/wd0042_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -940,8 +940,8 @@
       },
       {
         "patient_id": "wd0044_ps",
-        "image": "train\\wd0044_ps\\wd0044_ps_image.nii.gz",
-        "mask": "train\\wd0044_ps\\wd0044_ps_mask.nii.gz",
+        "image": "train/wd0044_ps/wd0044_ps_image.nii.gz",
+        "mask": "train/wd0044_ps/wd0044_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -969,8 +969,8 @@
       },
       {
         "patient_id": "wd0045_ps",
-        "image": "train\\wd0045_ps\\wd0045_ps_image.nii.gz",
-        "mask": "train\\wd0045_ps\\wd0045_ps_mask.nii.gz",
+        "image": "train/wd0045_ps/wd0045_ps_image.nii.gz",
+        "mask": "train/wd0045_ps/wd0045_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -998,8 +998,8 @@
       },
       {
         "patient_id": "wd0047_ps",
-        "image": "train\\wd0047_ps\\wd0047_ps_image.nii.gz",
-        "mask": "train\\wd0047_ps\\wd0047_ps_mask.nii.gz",
+        "image": "train/wd0047_ps/wd0047_ps_image.nii.gz",
+        "mask": "train/wd0047_ps/wd0047_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1027,8 +1027,8 @@
       },
       {
         "patient_id": "wd0049_ps",
-        "image": "train\\wd0049_ps\\wd0049_ps_image.nii.gz",
-        "mask": "train\\wd0049_ps\\wd0049_ps_mask.nii.gz",
+        "image": "train/wd0049_ps/wd0049_ps_image.nii.gz",
+        "mask": "train/wd0049_ps/wd0049_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1056,8 +1056,8 @@
       },
       {
         "patient_id": "wd0050_ps",
-        "image": "train\\wd0050_ps\\wd0050_ps_image.nii.gz",
-        "mask": "train\\wd0050_ps\\wd0050_ps_mask.nii.gz",
+        "image": "train/wd0050_ps/wd0050_ps_image.nii.gz",
+        "mask": "train/wd0050_ps/wd0050_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1085,8 +1085,8 @@
       },
       {
         "patient_id": "wd0051_ps",
-        "image": "train\\wd0051_ps\\wd0051_ps_image.nii.gz",
-        "mask": "train\\wd0051_ps\\wd0051_ps_mask.nii.gz",
+        "image": "train/wd0051_ps/wd0051_ps_image.nii.gz",
+        "mask": "train/wd0051_ps/wd0051_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1114,8 +1114,8 @@
       },
       {
         "patient_id": "wd0052_ps",
-        "image": "train\\wd0052_ps\\wd0052_ps_image.nii.gz",
-        "mask": "train\\wd0052_ps\\wd0052_ps_mask.nii.gz",
+        "image": "train/wd0052_ps/wd0052_ps_image.nii.gz",
+        "mask": "train/wd0052_ps/wd0052_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1143,8 +1143,8 @@
       },
       {
         "patient_id": "wd0054_ps",
-        "image": "train\\wd0054_ps\\wd0054_ps_image.nii.gz",
-        "mask": "train\\wd0054_ps\\wd0054_ps_mask.nii.gz",
+        "image": "train/wd0054_ps/wd0054_ps_image.nii.gz",
+        "mask": "train/wd0054_ps/wd0054_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1172,8 +1172,8 @@
       },
       {
         "patient_id": "wd0056_ps",
-        "image": "train\\wd0056_ps\\wd0056_ps_image.nii.gz",
-        "mask": "train\\wd0056_ps\\wd0056_ps_mask.nii.gz",
+        "image": "train/wd0056_ps/wd0056_ps_image.nii.gz",
+        "mask": "train/wd0056_ps/wd0056_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1201,8 +1201,8 @@
       },
       {
         "patient_id": "wd0057_ps",
-        "image": "train\\wd0057_ps\\wd0057_ps_image.nii.gz",
-        "mask": "train\\wd0057_ps\\wd0057_ps_mask.nii.gz",
+        "image": "train/wd0057_ps/wd0057_ps_image.nii.gz",
+        "mask": "train/wd0057_ps/wd0057_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1230,8 +1230,8 @@
       },
       {
         "patient_id": "wd0058_ps",
-        "image": "train\\wd0058_ps\\wd0058_ps_image.nii.gz",
-        "mask": "train\\wd0058_ps\\wd0058_ps_mask.nii.gz",
+        "image": "train/wd0058_ps/wd0058_ps_image.nii.gz",
+        "mask": "train/wd0058_ps/wd0058_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1259,8 +1259,8 @@
       },
       {
         "patient_id": "wd0059_ps",
-        "image": "train\\wd0059_ps\\wd0059_ps_image.nii.gz",
-        "mask": "train\\wd0059_ps\\wd0059_ps_mask.nii.gz",
+        "image": "train/wd0059_ps/wd0059_ps_image.nii.gz",
+        "mask": "train/wd0059_ps/wd0059_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1288,8 +1288,8 @@
       },
       {
         "patient_id": "wd0060_ps",
-        "image": "train\\wd0060_ps\\wd0060_ps_image.nii.gz",
-        "mask": "train\\wd0060_ps\\wd0060_ps_mask.nii.gz",
+        "image": "train/wd0060_ps/wd0060_ps_image.nii.gz",
+        "mask": "train/wd0060_ps/wd0060_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1317,8 +1317,8 @@
       },
       {
         "patient_id": "wd0062_ps",
-        "image": "train\\wd0062_ps\\wd0062_ps_image.nii.gz",
-        "mask": "train\\wd0062_ps\\wd0062_ps_mask.nii.gz",
+        "image": "train/wd0062_ps/wd0062_ps_image.nii.gz",
+        "mask": "train/wd0062_ps/wd0062_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1346,8 +1346,8 @@
       },
       {
         "patient_id": "wd0063_ps",
-        "image": "train\\wd0063_ps\\wd0063_ps_image.nii.gz",
-        "mask": "train\\wd0063_ps\\wd0063_ps_mask.nii.gz",
+        "image": "train/wd0063_ps/wd0063_ps_image.nii.gz",
+        "mask": "train/wd0063_ps/wd0063_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1375,8 +1375,8 @@
       },
       {
         "patient_id": "wd0064_ps",
-        "image": "train\\wd0064_ps\\wd0064_ps_image.nii.gz",
-        "mask": "train\\wd0064_ps\\wd0064_ps_mask.nii.gz",
+        "image": "train/wd0064_ps/wd0064_ps_image.nii.gz",
+        "mask": "train/wd0064_ps/wd0064_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1404,8 +1404,8 @@
       },
       {
         "patient_id": "wd0065_ps",
-        "image": "train\\wd0065_ps\\wd0065_ps_image.nii.gz",
-        "mask": "train\\wd0065_ps\\wd0065_ps_mask.nii.gz",
+        "image": "train/wd0065_ps/wd0065_ps_image.nii.gz",
+        "mask": "train/wd0065_ps/wd0065_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1433,8 +1433,8 @@
       },
       {
         "patient_id": "wd0068_ps",
-        "image": "train\\wd0068_ps\\wd0068_ps_image.nii.gz",
-        "mask": "train\\wd0068_ps\\wd0068_ps_mask.nii.gz",
+        "image": "train/wd0068_ps/wd0068_ps_image.nii.gz",
+        "mask": "train/wd0068_ps/wd0068_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1462,8 +1462,8 @@
       },
       {
         "patient_id": "wd0069_ps",
-        "image": "train\\wd0069_ps\\wd0069_ps_image.nii.gz",
-        "mask": "train\\wd0069_ps\\wd0069_ps_mask.nii.gz",
+        "image": "train/wd0069_ps/wd0069_ps_image.nii.gz",
+        "mask": "train/wd0069_ps/wd0069_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1491,8 +1491,8 @@
       },
       {
         "patient_id": "wd0075_ps",
-        "image": "train\\wd0075_ps\\wd0075_ps_image.nii.gz",
-        "mask": "train\\wd0075_ps\\wd0075_ps_mask.nii.gz",
+        "image": "train/wd0075_ps/wd0075_ps_image.nii.gz",
+        "mask": "train/wd0075_ps/wd0075_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1520,8 +1520,8 @@
       },
       {
         "patient_id": "wd0076_ps",
-        "image": "train\\wd0076_ps\\wd0076_ps_image.nii.gz",
-        "mask": "train\\wd0076_ps\\wd0076_ps_mask.nii.gz",
+        "image": "train/wd0076_ps/wd0076_ps_image.nii.gz",
+        "mask": "train/wd0076_ps/wd0076_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1549,8 +1549,8 @@
       },
       {
         "patient_id": "wd0077_ps",
-        "image": "train\\wd0077_ps\\wd0077_ps_image.nii.gz",
-        "mask": "train\\wd0077_ps\\wd0077_ps_mask.nii.gz",
+        "image": "train/wd0077_ps/wd0077_ps_image.nii.gz",
+        "mask": "train/wd0077_ps/wd0077_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1578,8 +1578,8 @@
       },
       {
         "patient_id": "wd0078_ps",
-        "image": "train\\wd0078_ps\\wd0078_ps_image.nii.gz",
-        "mask": "train\\wd0078_ps\\wd0078_ps_mask.nii.gz",
+        "image": "train/wd0078_ps/wd0078_ps_image.nii.gz",
+        "mask": "train/wd0078_ps/wd0078_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1607,8 +1607,8 @@
       },
       {
         "patient_id": "wd0081_ps",
-        "image": "train\\wd0081_ps\\wd0081_ps_image.nii.gz",
-        "mask": "train\\wd0081_ps\\wd0081_ps_mask.nii.gz",
+        "image": "train/wd0081_ps/wd0081_ps_image.nii.gz",
+        "mask": "train/wd0081_ps/wd0081_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1636,8 +1636,8 @@
       },
       {
         "patient_id": "wd0082_ps",
-        "image": "train\\wd0082_ps\\wd0082_ps_image.nii.gz",
-        "mask": "train\\wd0082_ps\\wd0082_ps_mask.nii.gz",
+        "image": "train/wd0082_ps/wd0082_ps_image.nii.gz",
+        "mask": "train/wd0082_ps/wd0082_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1665,8 +1665,8 @@
       },
       {
         "patient_id": "wd0083_ps",
-        "image": "train\\wd0083_ps\\wd0083_ps_image.nii.gz",
-        "mask": "train\\wd0083_ps\\wd0083_ps_mask.nii.gz",
+        "image": "train/wd0083_ps/wd0083_ps_image.nii.gz",
+        "mask": "train/wd0083_ps/wd0083_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1694,8 +1694,8 @@
       },
       {
         "patient_id": "wd0084_ps",
-        "image": "train\\wd0084_ps\\wd0084_ps_image.nii.gz",
-        "mask": "train\\wd0084_ps\\wd0084_ps_mask.nii.gz",
+        "image": "train/wd0084_ps/wd0084_ps_image.nii.gz",
+        "mask": "train/wd0084_ps/wd0084_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1723,8 +1723,8 @@
       },
       {
         "patient_id": "wd0085_ps",
-        "image": "train\\wd0085_ps\\wd0085_ps_image.nii.gz",
-        "mask": "train\\wd0085_ps\\wd0085_ps_mask.nii.gz",
+        "image": "train/wd0085_ps/wd0085_ps_image.nii.gz",
+        "mask": "train/wd0085_ps/wd0085_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1752,8 +1752,8 @@
       },
       {
         "patient_id": "wd0086_ps",
-        "image": "train\\wd0086_ps\\wd0086_ps_image.nii.gz",
-        "mask": "train\\wd0086_ps\\wd0086_ps_mask.nii.gz",
+        "image": "train/wd0086_ps/wd0086_ps_image.nii.gz",
+        "mask": "train/wd0086_ps/wd0086_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1781,8 +1781,8 @@
       },
       {
         "patient_id": "wd0087_ps",
-        "image": "train\\wd0087_ps\\wd0087_ps_image.nii.gz",
-        "mask": "train\\wd0087_ps\\wd0087_ps_mask.nii.gz",
+        "image": "train/wd0087_ps/wd0087_ps_image.nii.gz",
+        "mask": "train/wd0087_ps/wd0087_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1810,8 +1810,8 @@
       },
       {
         "patient_id": "wd0088_ps",
-        "image": "train\\wd0088_ps\\wd0088_ps_image.nii.gz",
-        "mask": "train\\wd0088_ps\\wd0088_ps_mask.nii.gz",
+        "image": "train/wd0088_ps/wd0088_ps_image.nii.gz",
+        "mask": "train/wd0088_ps/wd0088_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1839,8 +1839,8 @@
       },
       {
         "patient_id": "wd0089_ps",
-        "image": "train\\wd0089_ps\\wd0089_ps_image.nii.gz",
-        "mask": "train\\wd0089_ps\\wd0089_ps_mask.nii.gz",
+        "image": "train/wd0089_ps/wd0089_ps_image.nii.gz",
+        "mask": "train/wd0089_ps/wd0089_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1868,8 +1868,8 @@
       },
       {
         "patient_id": "wd0090_ps",
-        "image": "train\\wd0090_ps\\wd0090_ps_image.nii.gz",
-        "mask": "train\\wd0090_ps\\wd0090_ps_mask.nii.gz",
+        "image": "train/wd0090_ps/wd0090_ps_image.nii.gz",
+        "mask": "train/wd0090_ps/wd0090_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1897,8 +1897,8 @@
       },
       {
         "patient_id": "wd0092_ps",
-        "image": "train\\wd0092_ps\\wd0092_ps_image.nii.gz",
-        "mask": "train\\wd0092_ps\\wd0092_ps_mask.nii.gz",
+        "image": "train/wd0092_ps/wd0092_ps_image.nii.gz",
+        "mask": "train/wd0092_ps/wd0092_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1926,8 +1926,8 @@
       },
       {
         "patient_id": "wd0093_ps",
-        "image": "train\\wd0093_ps\\wd0093_ps_image.nii.gz",
-        "mask": "train\\wd0093_ps\\wd0093_ps_mask.nii.gz",
+        "image": "train/wd0093_ps/wd0093_ps_image.nii.gz",
+        "mask": "train/wd0093_ps/wd0093_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1955,8 +1955,8 @@
       },
       {
         "patient_id": "wd0094_ps",
-        "image": "train\\wd0094_ps\\wd0094_ps_image.nii.gz",
-        "mask": "train\\wd0094_ps\\wd0094_ps_mask.nii.gz",
+        "image": "train/wd0094_ps/wd0094_ps_image.nii.gz",
+        "mask": "train/wd0094_ps/wd0094_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -1984,8 +1984,8 @@
       },
       {
         "patient_id": "wd0095_ps",
-        "image": "train\\wd0095_ps\\wd0095_ps_image.nii.gz",
-        "mask": "train\\wd0095_ps\\wd0095_ps_mask.nii.gz",
+        "image": "train/wd0095_ps/wd0095_ps_image.nii.gz",
+        "mask": "train/wd0095_ps/wd0095_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2013,8 +2013,8 @@
       },
       {
         "patient_id": "wd0096_ps",
-        "image": "train\\wd0096_ps\\wd0096_ps_image.nii.gz",
-        "mask": "train\\wd0096_ps\\wd0096_ps_mask.nii.gz",
+        "image": "train/wd0096_ps/wd0096_ps_image.nii.gz",
+        "mask": "train/wd0096_ps/wd0096_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2042,8 +2042,8 @@
       },
       {
         "patient_id": "wd0099_ps",
-        "image": "train\\wd0099_ps\\wd0099_ps_image.nii.gz",
-        "mask": "train\\wd0099_ps\\wd0099_ps_mask.nii.gz",
+        "image": "train/wd0099_ps/wd0099_ps_image.nii.gz",
+        "mask": "train/wd0099_ps/wd0099_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2071,8 +2071,8 @@
       },
       {
         "patient_id": "wd0100_ps",
-        "image": "train\\wd0100_ps\\wd0100_ps_image.nii.gz",
-        "mask": "train\\wd0100_ps\\wd0100_ps_mask.nii.gz",
+        "image": "train/wd0100_ps/wd0100_ps_image.nii.gz",
+        "mask": "train/wd0100_ps/wd0100_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2100,8 +2100,8 @@
       },
       {
         "patient_id": "wd0101_ps",
-        "image": "train\\wd0101_ps\\wd0101_ps_image.nii.gz",
-        "mask": "train\\wd0101_ps\\wd0101_ps_mask.nii.gz",
+        "image": "train/wd0101_ps/wd0101_ps_image.nii.gz",
+        "mask": "train/wd0101_ps/wd0101_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2129,8 +2129,8 @@
       },
       {
         "patient_id": "wd0102_ps",
-        "image": "train\\wd0102_ps\\wd0102_ps_image.nii.gz",
-        "mask": "train\\wd0102_ps\\wd0102_ps_mask.nii.gz",
+        "image": "train/wd0102_ps/wd0102_ps_image.nii.gz",
+        "mask": "train/wd0102_ps/wd0102_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2158,8 +2158,8 @@
       },
       {
         "patient_id": "wd0103_ps",
-        "image": "train\\wd0103_ps\\wd0103_ps_image.nii.gz",
-        "mask": "train\\wd0103_ps\\wd0103_ps_mask.nii.gz",
+        "image": "train/wd0103_ps/wd0103_ps_image.nii.gz",
+        "mask": "train/wd0103_ps/wd0103_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2187,8 +2187,8 @@
       },
       {
         "patient_id": "wd0104_ps",
-        "image": "train\\wd0104_ps\\wd0104_ps_image.nii.gz",
-        "mask": "train\\wd0104_ps\\wd0104_ps_mask.nii.gz",
+        "image": "train/wd0104_ps/wd0104_ps_image.nii.gz",
+        "mask": "train/wd0104_ps/wd0104_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2216,8 +2216,8 @@
       },
       {
         "patient_id": "wd0105_ps",
-        "image": "train\\wd0105_ps\\wd0105_ps_image.nii.gz",
-        "mask": "train\\wd0105_ps\\wd0105_ps_mask.nii.gz",
+        "image": "train/wd0105_ps/wd0105_ps_image.nii.gz",
+        "mask": "train/wd0105_ps/wd0105_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2245,8 +2245,8 @@
       },
       {
         "patient_id": "wd0108_ps",
-        "image": "train\\wd0108_ps\\wd0108_ps_image.nii.gz",
-        "mask": "train\\wd0108_ps\\wd0108_ps_mask.nii.gz",
+        "image": "train/wd0108_ps/wd0108_ps_image.nii.gz",
+        "mask": "train/wd0108_ps/wd0108_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2274,8 +2274,8 @@
       },
       {
         "patient_id": "wd0110_ps",
-        "image": "train\\wd0110_ps\\wd0110_ps_image.nii.gz",
-        "mask": "train\\wd0110_ps\\wd0110_ps_mask.nii.gz",
+        "image": "train/wd0110_ps/wd0110_ps_image.nii.gz",
+        "mask": "train/wd0110_ps/wd0110_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2303,8 +2303,8 @@
       },
       {
         "patient_id": "wd0111_ps",
-        "image": "train\\wd0111_ps\\wd0111_ps_image.nii.gz",
-        "mask": "train\\wd0111_ps\\wd0111_ps_mask.nii.gz",
+        "image": "train/wd0111_ps/wd0111_ps_image.nii.gz",
+        "mask": "train/wd0111_ps/wd0111_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2332,8 +2332,8 @@
       },
       {
         "patient_id": "wd0113_ps",
-        "image": "train\\wd0113_ps\\wd0113_ps_image.nii.gz",
-        "mask": "train\\wd0113_ps\\wd0113_ps_mask.nii.gz",
+        "image": "train/wd0113_ps/wd0113_ps_image.nii.gz",
+        "mask": "train/wd0113_ps/wd0113_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2361,8 +2361,8 @@
       },
       {
         "patient_id": "wd0114_ps",
-        "image": "train\\wd0114_ps\\wd0114_ps_image.nii.gz",
-        "mask": "train\\wd0114_ps\\wd0114_ps_mask.nii.gz",
+        "image": "train/wd0114_ps/wd0114_ps_image.nii.gz",
+        "mask": "train/wd0114_ps/wd0114_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2390,8 +2390,8 @@
       },
       {
         "patient_id": "wd0115_ps",
-        "image": "train\\wd0115_ps\\wd0115_ps_image.nii.gz",
-        "mask": "train\\wd0115_ps\\wd0115_ps_mask.nii.gz",
+        "image": "train/wd0115_ps/wd0115_ps_image.nii.gz",
+        "mask": "train/wd0115_ps/wd0115_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2419,8 +2419,8 @@
       },
       {
         "patient_id": "wd0117_ps",
-        "image": "train\\wd0117_ps\\wd0117_ps_image.nii.gz",
-        "mask": "train\\wd0117_ps\\wd0117_ps_mask.nii.gz",
+        "image": "train/wd0117_ps/wd0117_ps_image.nii.gz",
+        "mask": "train/wd0117_ps/wd0117_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2448,8 +2448,8 @@
       },
       {
         "patient_id": "wd0118_ps",
-        "image": "train\\wd0118_ps\\wd0118_ps_image.nii.gz",
-        "mask": "train\\wd0118_ps\\wd0118_ps_mask.nii.gz",
+        "image": "train/wd0118_ps/wd0118_ps_image.nii.gz",
+        "mask": "train/wd0118_ps/wd0118_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2477,8 +2477,8 @@
       },
       {
         "patient_id": "wd0120_ps",
-        "image": "train\\wd0120_ps\\wd0120_ps_image.nii.gz",
-        "mask": "train\\wd0120_ps\\wd0120_ps_mask.nii.gz",
+        "image": "train/wd0120_ps/wd0120_ps_image.nii.gz",
+        "mask": "train/wd0120_ps/wd0120_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2506,8 +2506,8 @@
       },
       {
         "patient_id": "wd0123_ps",
-        "image": "train\\wd0123_ps\\wd0123_ps_image.nii.gz",
-        "mask": "train\\wd0123_ps\\wd0123_ps_mask.nii.gz",
+        "image": "train/wd0123_ps/wd0123_ps_image.nii.gz",
+        "mask": "train/wd0123_ps/wd0123_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2535,8 +2535,8 @@
       },
       {
         "patient_id": "wd0125_ps",
-        "image": "train\\wd0125_ps\\wd0125_ps_image.nii.gz",
-        "mask": "train\\wd0125_ps\\wd0125_ps_mask.nii.gz",
+        "image": "train/wd0125_ps/wd0125_ps_image.nii.gz",
+        "mask": "train/wd0125_ps/wd0125_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2564,8 +2564,8 @@
       },
       {
         "patient_id": "wd0126_ps",
-        "image": "train\\wd0126_ps\\wd0126_ps_image.nii.gz",
-        "mask": "train\\wd0126_ps\\wd0126_ps_mask.nii.gz",
+        "image": "train/wd0126_ps/wd0126_ps_image.nii.gz",
+        "mask": "train/wd0126_ps/wd0126_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2593,8 +2593,8 @@
       },
       {
         "patient_id": "wd0127_ps",
-        "image": "train\\wd0127_ps\\wd0127_ps_image.nii.gz",
-        "mask": "train\\wd0127_ps\\wd0127_ps_mask.nii.gz",
+        "image": "train/wd0127_ps/wd0127_ps_image.nii.gz",
+        "mask": "train/wd0127_ps/wd0127_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2622,8 +2622,8 @@
       },
       {
         "patient_id": "wd0128_ps",
-        "image": "train\\wd0128_ps\\wd0128_ps_image.nii.gz",
-        "mask": "train\\wd0128_ps\\wd0128_ps_mask.nii.gz",
+        "image": "train/wd0128_ps/wd0128_ps_image.nii.gz",
+        "mask": "train/wd0128_ps/wd0128_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2651,8 +2651,8 @@
       },
       {
         "patient_id": "wd0129_ps",
-        "image": "train\\wd0129_ps\\wd0129_ps_image.nii.gz",
-        "mask": "train\\wd0129_ps\\wd0129_ps_mask.nii.gz",
+        "image": "train/wd0129_ps/wd0129_ps_image.nii.gz",
+        "mask": "train/wd0129_ps/wd0129_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2680,8 +2680,8 @@
       },
       {
         "patient_id": "wd0131_ps",
-        "image": "train\\wd0131_ps\\wd0131_ps_image.nii.gz",
-        "mask": "train\\wd0131_ps\\wd0131_ps_mask.nii.gz",
+        "image": "train/wd0131_ps/wd0131_ps_image.nii.gz",
+        "mask": "train/wd0131_ps/wd0131_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2709,8 +2709,8 @@
       },
       {
         "patient_id": "wd0133_ps",
-        "image": "train\\wd0133_ps\\wd0133_ps_image.nii.gz",
-        "mask": "train\\wd0133_ps\\wd0133_ps_mask.nii.gz",
+        "image": "train/wd0133_ps/wd0133_ps_image.nii.gz",
+        "mask": "train/wd0133_ps/wd0133_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2738,8 +2738,8 @@
       },
       {
         "patient_id": "wd0134_ps",
-        "image": "train\\wd0134_ps\\wd0134_ps_image.nii.gz",
-        "mask": "train\\wd0134_ps\\wd0134_ps_mask.nii.gz",
+        "image": "train/wd0134_ps/wd0134_ps_image.nii.gz",
+        "mask": "train/wd0134_ps/wd0134_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2767,8 +2767,8 @@
       },
       {
         "patient_id": "wd0135_ps",
-        "image": "train\\wd0135_ps\\wd0135_ps_image.nii.gz",
-        "mask": "train\\wd0135_ps\\wd0135_ps_mask.nii.gz",
+        "image": "train/wd0135_ps/wd0135_ps_image.nii.gz",
+        "mask": "train/wd0135_ps/wd0135_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2796,8 +2796,8 @@
       },
       {
         "patient_id": "wd0136_ps",
-        "image": "train\\wd0136_ps\\wd0136_ps_image.nii.gz",
-        "mask": "train\\wd0136_ps\\wd0136_ps_mask.nii.gz",
+        "image": "train/wd0136_ps/wd0136_ps_image.nii.gz",
+        "mask": "train/wd0136_ps/wd0136_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2825,8 +2825,8 @@
       },
       {
         "patient_id": "wd0137_ps",
-        "image": "train\\wd0137_ps\\wd0137_ps_image.nii.gz",
-        "mask": "train\\wd0137_ps\\wd0137_ps_mask.nii.gz",
+        "image": "train/wd0137_ps/wd0137_ps_image.nii.gz",
+        "mask": "train/wd0137_ps/wd0137_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2854,8 +2854,8 @@
       },
       {
         "patient_id": "wd0138_ps",
-        "image": "train\\wd0138_ps\\wd0138_ps_image.nii.gz",
-        "mask": "train\\wd0138_ps\\wd0138_ps_mask.nii.gz",
+        "image": "train/wd0138_ps/wd0138_ps_image.nii.gz",
+        "mask": "train/wd0138_ps/wd0138_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2883,8 +2883,8 @@
       },
       {
         "patient_id": "wd0140_ps",
-        "image": "train\\wd0140_ps\\wd0140_ps_image.nii.gz",
-        "mask": "train\\wd0140_ps\\wd0140_ps_mask.nii.gz",
+        "image": "train/wd0140_ps/wd0140_ps_image.nii.gz",
+        "mask": "train/wd0140_ps/wd0140_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2912,8 +2912,8 @@
       },
       {
         "patient_id": "wd0142_ps",
-        "image": "train\\wd0142_ps\\wd0142_ps_image.nii.gz",
-        "mask": "train\\wd0142_ps\\wd0142_ps_mask.nii.gz",
+        "image": "train/wd0142_ps/wd0142_ps_image.nii.gz",
+        "mask": "train/wd0142_ps/wd0142_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2941,8 +2941,8 @@
       },
       {
         "patient_id": "wd0143_ps",
-        "image": "train\\wd0143_ps\\wd0143_ps_image.nii.gz",
-        "mask": "train\\wd0143_ps\\wd0143_ps_mask.nii.gz",
+        "image": "train/wd0143_ps/wd0143_ps_image.nii.gz",
+        "mask": "train/wd0143_ps/wd0143_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2970,8 +2970,8 @@
       },
       {
         "patient_id": "wd0144_ps",
-        "image": "train\\wd0144_ps\\wd0144_ps_image.nii.gz",
-        "mask": "train\\wd0144_ps\\wd0144_ps_mask.nii.gz",
+        "image": "train/wd0144_ps/wd0144_ps_image.nii.gz",
+        "mask": "train/wd0144_ps/wd0144_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -2999,8 +2999,8 @@
       },
       {
         "patient_id": "wd0145_ps",
-        "image": "train\\wd0145_ps\\wd0145_ps_image.nii.gz",
-        "mask": "train\\wd0145_ps\\wd0145_ps_mask.nii.gz",
+        "image": "train/wd0145_ps/wd0145_ps_image.nii.gz",
+        "mask": "train/wd0145_ps/wd0145_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3028,8 +3028,8 @@
       },
       {
         "patient_id": "wd0146_ps",
-        "image": "train\\wd0146_ps\\wd0146_ps_image.nii.gz",
-        "mask": "train\\wd0146_ps\\wd0146_ps_mask.nii.gz",
+        "image": "train/wd0146_ps/wd0146_ps_image.nii.gz",
+        "mask": "train/wd0146_ps/wd0146_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3057,8 +3057,8 @@
       },
       {
         "patient_id": "wd0147_ps",
-        "image": "train\\wd0147_ps\\wd0147_ps_image.nii.gz",
-        "mask": "train\\wd0147_ps\\wd0147_ps_mask.nii.gz",
+        "image": "train/wd0147_ps/wd0147_ps_image.nii.gz",
+        "mask": "train/wd0147_ps/wd0147_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3086,8 +3086,8 @@
       },
       {
         "patient_id": "wd0148_ps",
-        "image": "train\\wd0148_ps\\wd0148_ps_image.nii.gz",
-        "mask": "train\\wd0148_ps\\wd0148_ps_mask.nii.gz",
+        "image": "train/wd0148_ps/wd0148_ps_image.nii.gz",
+        "mask": "train/wd0148_ps/wd0148_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3115,8 +3115,8 @@
       },
       {
         "patient_id": "wd0149_ps",
-        "image": "train\\wd0149_ps\\wd0149_ps_image.nii.gz",
-        "mask": "train\\wd0149_ps\\wd0149_ps_mask.nii.gz",
+        "image": "train/wd0149_ps/wd0149_ps_image.nii.gz",
+        "mask": "train/wd0149_ps/wd0149_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3144,8 +3144,8 @@
       },
       {
         "patient_id": "wd0150_ps",
-        "image": "train\\wd0150_ps\\wd0150_ps_image.nii.gz",
-        "mask": "train\\wd0150_ps\\wd0150_ps_mask.nii.gz",
+        "image": "train/wd0150_ps/wd0150_ps_image.nii.gz",
+        "mask": "train/wd0150_ps/wd0150_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3173,8 +3173,8 @@
       },
       {
         "patient_id": "wd0152_ps",
-        "image": "train\\wd0152_ps\\wd0152_ps_image.nii.gz",
-        "mask": "train\\wd0152_ps\\wd0152_ps_mask.nii.gz",
+        "image": "train/wd0152_ps/wd0152_ps_image.nii.gz",
+        "mask": "train/wd0152_ps/wd0152_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3202,8 +3202,8 @@
       },
       {
         "patient_id": "wd0154_ps",
-        "image": "train\\wd0154_ps\\wd0154_ps_image.nii.gz",
-        "mask": "train\\wd0154_ps\\wd0154_ps_mask.nii.gz",
+        "image": "train/wd0154_ps/wd0154_ps_image.nii.gz",
+        "mask": "train/wd0154_ps/wd0154_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3231,8 +3231,8 @@
       },
       {
         "patient_id": "wd0155_ps",
-        "image": "train\\wd0155_ps\\wd0155_ps_image.nii.gz",
-        "mask": "train\\wd0155_ps\\wd0155_ps_mask.nii.gz",
+        "image": "train/wd0155_ps/wd0155_ps_image.nii.gz",
+        "mask": "train/wd0155_ps/wd0155_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3260,8 +3260,8 @@
       },
       {
         "patient_id": "wd0156_ps",
-        "image": "train\\wd0156_ps\\wd0156_ps_image.nii.gz",
-        "mask": "train\\wd0156_ps\\wd0156_ps_mask.nii.gz",
+        "image": "train/wd0156_ps/wd0156_ps_image.nii.gz",
+        "mask": "train/wd0156_ps/wd0156_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3289,8 +3289,8 @@
       },
       {
         "patient_id": "wd0158_ps",
-        "image": "train\\wd0158_ps\\wd0158_ps_image.nii.gz",
-        "mask": "train\\wd0158_ps\\wd0158_ps_mask.nii.gz",
+        "image": "train/wd0158_ps/wd0158_ps_image.nii.gz",
+        "mask": "train/wd0158_ps/wd0158_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3318,8 +3318,8 @@
       },
       {
         "patient_id": "wd0159_ps",
-        "image": "train\\wd0159_ps\\wd0159_ps_image.nii.gz",
-        "mask": "train\\wd0159_ps\\wd0159_ps_mask.nii.gz",
+        "image": "train/wd0159_ps/wd0159_ps_image.nii.gz",
+        "mask": "train/wd0159_ps/wd0159_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3347,8 +3347,8 @@
       },
       {
         "patient_id": "wd0160_ps",
-        "image": "train\\wd0160_ps\\wd0160_ps_image.nii.gz",
-        "mask": "train\\wd0160_ps\\wd0160_ps_mask.nii.gz",
+        "image": "train/wd0160_ps/wd0160_ps_image.nii.gz",
+        "mask": "train/wd0160_ps/wd0160_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3376,8 +3376,8 @@
       },
       {
         "patient_id": "wd0162_ps",
-        "image": "train\\wd0162_ps\\wd0162_ps_image.nii.gz",
-        "mask": "train\\wd0162_ps\\wd0162_ps_mask.nii.gz",
+        "image": "train/wd0162_ps/wd0162_ps_image.nii.gz",
+        "mask": "train/wd0162_ps/wd0162_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3405,8 +3405,8 @@
       },
       {
         "patient_id": "wd0163_ps",
-        "image": "train\\wd0163_ps\\wd0163_ps_image.nii.gz",
-        "mask": "train\\wd0163_ps\\wd0163_ps_mask.nii.gz",
+        "image": "train/wd0163_ps/wd0163_ps_image.nii.gz",
+        "mask": "train/wd0163_ps/wd0163_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3434,8 +3434,8 @@
       },
       {
         "patient_id": "wd0164_ps",
-        "image": "train\\wd0164_ps\\wd0164_ps_image.nii.gz",
-        "mask": "train\\wd0164_ps\\wd0164_ps_mask.nii.gz",
+        "image": "train/wd0164_ps/wd0164_ps_image.nii.gz",
+        "mask": "train/wd0164_ps/wd0164_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3463,8 +3463,8 @@
       },
       {
         "patient_id": "wd0168_ps",
-        "image": "train\\wd0168_ps\\wd0168_ps_image.nii.gz",
-        "mask": "train\\wd0168_ps\\wd0168_ps_mask.nii.gz",
+        "image": "train/wd0168_ps/wd0168_ps_image.nii.gz",
+        "mask": "train/wd0168_ps/wd0168_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3492,8 +3492,8 @@
       },
       {
         "patient_id": "wd0169_ps",
-        "image": "train\\wd0169_ps\\wd0169_ps_image.nii.gz",
-        "mask": "train\\wd0169_ps\\wd0169_ps_mask.nii.gz",
+        "image": "train/wd0169_ps/wd0169_ps_image.nii.gz",
+        "mask": "train/wd0169_ps/wd0169_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3521,8 +3521,8 @@
       },
       {
         "patient_id": "wd0172_ps",
-        "image": "train\\wd0172_ps\\wd0172_ps_image.nii.gz",
-        "mask": "train\\wd0172_ps\\wd0172_ps_mask.nii.gz",
+        "image": "train/wd0172_ps/wd0172_ps_image.nii.gz",
+        "mask": "train/wd0172_ps/wd0172_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3550,8 +3550,8 @@
       },
       {
         "patient_id": "wd0173_ps",
-        "image": "train\\wd0173_ps\\wd0173_ps_image.nii.gz",
-        "mask": "train\\wd0173_ps\\wd0173_ps_mask.nii.gz",
+        "image": "train/wd0173_ps/wd0173_ps_image.nii.gz",
+        "mask": "train/wd0173_ps/wd0173_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3579,8 +3579,8 @@
       },
       {
         "patient_id": "wd0174_ps",
-        "image": "train\\wd0174_ps\\wd0174_ps_image.nii.gz",
-        "mask": "train\\wd0174_ps\\wd0174_ps_mask.nii.gz",
+        "image": "train/wd0174_ps/wd0174_ps_image.nii.gz",
+        "mask": "train/wd0174_ps/wd0174_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3608,8 +3608,8 @@
       },
       {
         "patient_id": "wd0177_ps",
-        "image": "train\\wd0177_ps\\wd0177_ps_image.nii.gz",
-        "mask": "train\\wd0177_ps\\wd0177_ps_mask.nii.gz",
+        "image": "train/wd0177_ps/wd0177_ps_image.nii.gz",
+        "mask": "train/wd0177_ps/wd0177_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3637,8 +3637,8 @@
       },
       {
         "patient_id": "wd0178_ps",
-        "image": "train\\wd0178_ps\\wd0178_ps_image.nii.gz",
-        "mask": "train\\wd0178_ps\\wd0178_ps_mask.nii.gz",
+        "image": "train/wd0178_ps/wd0178_ps_image.nii.gz",
+        "mask": "train/wd0178_ps/wd0178_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3666,8 +3666,8 @@
       },
       {
         "patient_id": "wd0179_ps",
-        "image": "train\\wd0179_ps\\wd0179_ps_image.nii.gz",
-        "mask": "train\\wd0179_ps\\wd0179_ps_mask.nii.gz",
+        "image": "train/wd0179_ps/wd0179_ps_image.nii.gz",
+        "mask": "train/wd0179_ps/wd0179_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3695,8 +3695,8 @@
       },
       {
         "patient_id": "wd0180_ps",
-        "image": "train\\wd0180_ps\\wd0180_ps_image.nii.gz",
-        "mask": "train\\wd0180_ps\\wd0180_ps_mask.nii.gz",
+        "image": "train/wd0180_ps/wd0180_ps_image.nii.gz",
+        "mask": "train/wd0180_ps/wd0180_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3724,8 +3724,8 @@
       },
       {
         "patient_id": "wd0181_ps",
-        "image": "train\\wd0181_ps\\wd0181_ps_image.nii.gz",
-        "mask": "train\\wd0181_ps\\wd0181_ps_mask.nii.gz",
+        "image": "train/wd0181_ps/wd0181_ps_image.nii.gz",
+        "mask": "train/wd0181_ps/wd0181_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3753,8 +3753,8 @@
       },
       {
         "patient_id": "wd0182_ps",
-        "image": "train\\wd0182_ps\\wd0182_ps_image.nii.gz",
-        "mask": "train\\wd0182_ps\\wd0182_ps_mask.nii.gz",
+        "image": "train/wd0182_ps/wd0182_ps_image.nii.gz",
+        "mask": "train/wd0182_ps/wd0182_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3782,8 +3782,8 @@
       },
       {
         "patient_id": "wd0183_ps",
-        "image": "train\\wd0183_ps\\wd0183_ps_image.nii.gz",
-        "mask": "train\\wd0183_ps\\wd0183_ps_mask.nii.gz",
+        "image": "train/wd0183_ps/wd0183_ps_image.nii.gz",
+        "mask": "train/wd0183_ps/wd0183_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3811,8 +3811,8 @@
       },
       {
         "patient_id": "wd0187_ps",
-        "image": "train\\wd0187_ps\\wd0187_ps_image.nii.gz",
-        "mask": "train\\wd0187_ps\\wd0187_ps_mask.nii.gz",
+        "image": "train/wd0187_ps/wd0187_ps_image.nii.gz",
+        "mask": "train/wd0187_ps/wd0187_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3840,8 +3840,8 @@
       },
       {
         "patient_id": "wd0188_ps",
-        "image": "train\\wd0188_ps\\wd0188_ps_image.nii.gz",
-        "mask": "train\\wd0188_ps\\wd0188_ps_mask.nii.gz",
+        "image": "train/wd0188_ps/wd0188_ps_image.nii.gz",
+        "mask": "train/wd0188_ps/wd0188_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3869,8 +3869,8 @@
       },
       {
         "patient_id": "wd0189_ps",
-        "image": "train\\wd0189_ps\\wd0189_ps_image.nii.gz",
-        "mask": "train\\wd0189_ps\\wd0189_ps_mask.nii.gz",
+        "image": "train/wd0189_ps/wd0189_ps_image.nii.gz",
+        "mask": "train/wd0189_ps/wd0189_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3898,8 +3898,8 @@
       },
       {
         "patient_id": "wd0191_ps",
-        "image": "train\\wd0191_ps\\wd0191_ps_image.nii.gz",
-        "mask": "train\\wd0191_ps\\wd0191_ps_mask.nii.gz",
+        "image": "train/wd0191_ps/wd0191_ps_image.nii.gz",
+        "mask": "train/wd0191_ps/wd0191_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3927,8 +3927,8 @@
       },
       {
         "patient_id": "wd0192_ps",
-        "image": "train\\wd0192_ps\\wd0192_ps_image.nii.gz",
-        "mask": "train\\wd0192_ps\\wd0192_ps_mask.nii.gz",
+        "image": "train/wd0192_ps/wd0192_ps_image.nii.gz",
+        "mask": "train/wd0192_ps/wd0192_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3956,8 +3956,8 @@
       },
       {
         "patient_id": "wd0195_ps",
-        "image": "train\\wd0195_ps\\wd0195_ps_image.nii.gz",
-        "mask": "train\\wd0195_ps\\wd0195_ps_mask.nii.gz",
+        "image": "train/wd0195_ps/wd0195_ps_image.nii.gz",
+        "mask": "train/wd0195_ps/wd0195_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -3985,8 +3985,8 @@
       },
       {
         "patient_id": "wd0196_ps",
-        "image": "train\\wd0196_ps\\wd0196_ps_image.nii.gz",
-        "mask": "train\\wd0196_ps\\wd0196_ps_mask.nii.gz",
+        "image": "train/wd0196_ps/wd0196_ps_image.nii.gz",
+        "mask": "train/wd0196_ps/wd0196_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4014,8 +4014,8 @@
       },
       {
         "patient_id": "wd0197_ps",
-        "image": "train\\wd0197_ps\\wd0197_ps_image.nii.gz",
-        "mask": "train\\wd0197_ps\\wd0197_ps_mask.nii.gz",
+        "image": "train/wd0197_ps/wd0197_ps_image.nii.gz",
+        "mask": "train/wd0197_ps/wd0197_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4043,8 +4043,8 @@
       },
       {
         "patient_id": "wd0200_ps",
-        "image": "train\\wd0200_ps\\wd0200_ps_image.nii.gz",
-        "mask": "train\\wd0200_ps\\wd0200_ps_mask.nii.gz",
+        "image": "train/wd0200_ps/wd0200_ps_image.nii.gz",
+        "mask": "train/wd0200_ps/wd0200_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4072,8 +4072,8 @@
       },
       {
         "patient_id": "wd0201_ps",
-        "image": "train\\wd0201_ps\\wd0201_ps_image.nii.gz",
-        "mask": "train\\wd0201_ps\\wd0201_ps_mask.nii.gz",
+        "image": "train/wd0201_ps/wd0201_ps_image.nii.gz",
+        "mask": "train/wd0201_ps/wd0201_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4101,8 +4101,8 @@
       },
       {
         "patient_id": "wd0202_ps",
-        "image": "train\\wd0202_ps\\wd0202_ps_image.nii.gz",
-        "mask": "train\\wd0202_ps\\wd0202_ps_mask.nii.gz",
+        "image": "train/wd0202_ps/wd0202_ps_image.nii.gz",
+        "mask": "train/wd0202_ps/wd0202_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4130,8 +4130,8 @@
       },
       {
         "patient_id": "wd0203_ps",
-        "image": "train\\wd0203_ps\\wd0203_ps_image.nii.gz",
-        "mask": "train\\wd0203_ps\\wd0203_ps_mask.nii.gz",
+        "image": "train/wd0203_ps/wd0203_ps_image.nii.gz",
+        "mask": "train/wd0203_ps/wd0203_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4159,8 +4159,8 @@
       },
       {
         "patient_id": "wd0204_ps",
-        "image": "train\\wd0204_ps\\wd0204_ps_image.nii.gz",
-        "mask": "train\\wd0204_ps\\wd0204_ps_mask.nii.gz",
+        "image": "train/wd0204_ps/wd0204_ps_image.nii.gz",
+        "mask": "train/wd0204_ps/wd0204_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4188,8 +4188,8 @@
       },
       {
         "patient_id": "wd0205_ps",
-        "image": "train\\wd0205_ps\\wd0205_ps_image.nii.gz",
-        "mask": "train\\wd0205_ps\\wd0205_ps_mask.nii.gz",
+        "image": "train/wd0205_ps/wd0205_ps_image.nii.gz",
+        "mask": "train/wd0205_ps/wd0205_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4217,8 +4217,8 @@
       },
       {
         "patient_id": "wd0206_ps",
-        "image": "train\\wd0206_ps\\wd0206_ps_image.nii.gz",
-        "mask": "train\\wd0206_ps\\wd0206_ps_mask.nii.gz",
+        "image": "train/wd0206_ps/wd0206_ps_image.nii.gz",
+        "mask": "train/wd0206_ps/wd0206_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4246,8 +4246,8 @@
       },
       {
         "patient_id": "wd0207_ps",
-        "image": "train\\wd0207_ps\\wd0207_ps_image.nii.gz",
-        "mask": "train\\wd0207_ps\\wd0207_ps_mask.nii.gz",
+        "image": "train/wd0207_ps/wd0207_ps_image.nii.gz",
+        "mask": "train/wd0207_ps/wd0207_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4275,8 +4275,8 @@
       },
       {
         "patient_id": "wd0208_ps",
-        "image": "train\\wd0208_ps\\wd0208_ps_image.nii.gz",
-        "mask": "train\\wd0208_ps\\wd0208_ps_mask.nii.gz",
+        "image": "train/wd0208_ps/wd0208_ps_image.nii.gz",
+        "mask": "train/wd0208_ps/wd0208_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4304,8 +4304,8 @@
       },
       {
         "patient_id": "wd0209_ps",
-        "image": "train\\wd0209_ps\\wd0209_ps_image.nii.gz",
-        "mask": "train\\wd0209_ps\\wd0209_ps_mask.nii.gz",
+        "image": "train/wd0209_ps/wd0209_ps_image.nii.gz",
+        "mask": "train/wd0209_ps/wd0209_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4333,8 +4333,8 @@
       },
       {
         "patient_id": "wd0210_ps",
-        "image": "train\\wd0210_ps\\wd0210_ps_image.nii.gz",
-        "mask": "train\\wd0210_ps\\wd0210_ps_mask.nii.gz",
+        "image": "train/wd0210_ps/wd0210_ps_image.nii.gz",
+        "mask": "train/wd0210_ps/wd0210_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4362,8 +4362,8 @@
       },
       {
         "patient_id": "wd0211_ps",
-        "image": "train\\wd0211_ps\\wd0211_ps_image.nii.gz",
-        "mask": "train\\wd0211_ps\\wd0211_ps_mask.nii.gz",
+        "image": "train/wd0211_ps/wd0211_ps_image.nii.gz",
+        "mask": "train/wd0211_ps/wd0211_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4391,8 +4391,8 @@
       },
       {
         "patient_id": "wd0212_ps",
-        "image": "train\\wd0212_ps\\wd0212_ps_image.nii.gz",
-        "mask": "train\\wd0212_ps\\wd0212_ps_mask.nii.gz",
+        "image": "train/wd0212_ps/wd0212_ps_image.nii.gz",
+        "mask": "train/wd0212_ps/wd0212_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4420,8 +4420,8 @@
       },
       {
         "patient_id": "wd0215_ps",
-        "image": "train\\wd0215_ps\\wd0215_ps_image.nii.gz",
-        "mask": "train\\wd0215_ps\\wd0215_ps_mask.nii.gz",
+        "image": "train/wd0215_ps/wd0215_ps_image.nii.gz",
+        "mask": "train/wd0215_ps/wd0215_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4449,8 +4449,8 @@
       },
       {
         "patient_id": "wd0216_ps",
-        "image": "train\\wd0216_ps\\wd0216_ps_image.nii.gz",
-        "mask": "train\\wd0216_ps\\wd0216_ps_mask.nii.gz",
+        "image": "train/wd0216_ps/wd0216_ps_image.nii.gz",
+        "mask": "train/wd0216_ps/wd0216_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4478,8 +4478,8 @@
       },
       {
         "patient_id": "wd0219_ps",
-        "image": "train\\wd0219_ps\\wd0219_ps_image.nii.gz",
-        "mask": "train\\wd0219_ps\\wd0219_ps_mask.nii.gz",
+        "image": "train/wd0219_ps/wd0219_ps_image.nii.gz",
+        "mask": "train/wd0219_ps/wd0219_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4507,8 +4507,8 @@
       },
       {
         "patient_id": "wd0220_ps",
-        "image": "train\\wd0220_ps\\wd0220_ps_image.nii.gz",
-        "mask": "train\\wd0220_ps\\wd0220_ps_mask.nii.gz",
+        "image": "train/wd0220_ps/wd0220_ps_image.nii.gz",
+        "mask": "train/wd0220_ps/wd0220_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4536,8 +4536,8 @@
       },
       {
         "patient_id": "wd0221_ps",
-        "image": "train\\wd0221_ps\\wd0221_ps_image.nii.gz",
-        "mask": "train\\wd0221_ps\\wd0221_ps_mask.nii.gz",
+        "image": "train/wd0221_ps/wd0221_ps_image.nii.gz",
+        "mask": "train/wd0221_ps/wd0221_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4565,8 +4565,8 @@
       },
       {
         "patient_id": "wd0222_ps",
-        "image": "train\\wd0222_ps\\wd0222_ps_image.nii.gz",
-        "mask": "train\\wd0222_ps\\wd0222_ps_mask.nii.gz",
+        "image": "train/wd0222_ps/wd0222_ps_image.nii.gz",
+        "mask": "train/wd0222_ps/wd0222_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4594,8 +4594,8 @@
       },
       {
         "patient_id": "wd0223_ps",
-        "image": "train\\wd0223_ps\\wd0223_ps_image.nii.gz",
-        "mask": "train\\wd0223_ps\\wd0223_ps_mask.nii.gz",
+        "image": "train/wd0223_ps/wd0223_ps_image.nii.gz",
+        "mask": "train/wd0223_ps/wd0223_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4623,8 +4623,8 @@
       },
       {
         "patient_id": "wd0224_ps",
-        "image": "train\\wd0224_ps\\wd0224_ps_image.nii.gz",
-        "mask": "train\\wd0224_ps\\wd0224_ps_mask.nii.gz",
+        "image": "train/wd0224_ps/wd0224_ps_image.nii.gz",
+        "mask": "train/wd0224_ps/wd0224_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4652,8 +4652,8 @@
       },
       {
         "patient_id": "wd0225_ps",
-        "image": "train\\wd0225_ps\\wd0225_ps_image.nii.gz",
-        "mask": "train\\wd0225_ps\\wd0225_ps_mask.nii.gz",
+        "image": "train/wd0225_ps/wd0225_ps_image.nii.gz",
+        "mask": "train/wd0225_ps/wd0225_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4681,8 +4681,8 @@
       },
       {
         "patient_id": "wd0227_ps",
-        "image": "train\\wd0227_ps\\wd0227_ps_image.nii.gz",
-        "mask": "train\\wd0227_ps\\wd0227_ps_mask.nii.gz",
+        "image": "train/wd0227_ps/wd0227_ps_image.nii.gz",
+        "mask": "train/wd0227_ps/wd0227_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4710,8 +4710,8 @@
       },
       {
         "patient_id": "wd0229_ps",
-        "image": "train\\wd0229_ps\\wd0229_ps_image.nii.gz",
-        "mask": "train\\wd0229_ps\\wd0229_ps_mask.nii.gz",
+        "image": "train/wd0229_ps/wd0229_ps_image.nii.gz",
+        "mask": "train/wd0229_ps/wd0229_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4739,8 +4739,8 @@
       },
       {
         "patient_id": "wd0230_ps",
-        "image": "train\\wd0230_ps\\wd0230_ps_image.nii.gz",
-        "mask": "train\\wd0230_ps\\wd0230_ps_mask.nii.gz",
+        "image": "train/wd0230_ps/wd0230_ps_image.nii.gz",
+        "mask": "train/wd0230_ps/wd0230_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4768,8 +4768,8 @@
       },
       {
         "patient_id": "wd0231_ps",
-        "image": "train\\wd0231_ps\\wd0231_ps_image.nii.gz",
-        "mask": "train\\wd0231_ps\\wd0231_ps_mask.nii.gz",
+        "image": "train/wd0231_ps/wd0231_ps_image.nii.gz",
+        "mask": "train/wd0231_ps/wd0231_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4797,8 +4797,8 @@
       },
       {
         "patient_id": "wd0233_ps",
-        "image": "train\\wd0233_ps\\wd0233_ps_image.nii.gz",
-        "mask": "train\\wd0233_ps\\wd0233_ps_mask.nii.gz",
+        "image": "train/wd0233_ps/wd0233_ps_image.nii.gz",
+        "mask": "train/wd0233_ps/wd0233_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4826,8 +4826,8 @@
       },
       {
         "patient_id": "wd0235_ps",
-        "image": "train\\wd0235_ps\\wd0235_ps_image.nii.gz",
-        "mask": "train\\wd0235_ps\\wd0235_ps_mask.nii.gz",
+        "image": "train/wd0235_ps/wd0235_ps_image.nii.gz",
+        "mask": "train/wd0235_ps/wd0235_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4855,8 +4855,8 @@
       },
       {
         "patient_id": "wd0236_ps",
-        "image": "train\\wd0236_ps\\wd0236_ps_image.nii.gz",
-        "mask": "train\\wd0236_ps\\wd0236_ps_mask.nii.gz",
+        "image": "train/wd0236_ps/wd0236_ps_image.nii.gz",
+        "mask": "train/wd0236_ps/wd0236_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4884,8 +4884,8 @@
       },
       {
         "patient_id": "wd0239_ps",
-        "image": "train\\wd0239_ps\\wd0239_ps_image.nii.gz",
-        "mask": "train\\wd0239_ps\\wd0239_ps_mask.nii.gz",
+        "image": "train/wd0239_ps/wd0239_ps_image.nii.gz",
+        "mask": "train/wd0239_ps/wd0239_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4913,8 +4913,8 @@
       },
       {
         "patient_id": "wd0240_ps",
-        "image": "train\\wd0240_ps\\wd0240_ps_image.nii.gz",
-        "mask": "train\\wd0240_ps\\wd0240_ps_mask.nii.gz",
+        "image": "train/wd0240_ps/wd0240_ps_image.nii.gz",
+        "mask": "train/wd0240_ps/wd0240_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4942,8 +4942,8 @@
       },
       {
         "patient_id": "wd0242_ps",
-        "image": "train\\wd0242_ps\\wd0242_ps_image.nii.gz",
-        "mask": "train\\wd0242_ps\\wd0242_ps_mask.nii.gz",
+        "image": "train/wd0242_ps/wd0242_ps_image.nii.gz",
+        "mask": "train/wd0242_ps/wd0242_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -4971,8 +4971,8 @@
       },
       {
         "patient_id": "wd0243_ps",
-        "image": "train\\wd0243_ps\\wd0243_ps_image.nii.gz",
-        "mask": "train\\wd0243_ps\\wd0243_ps_mask.nii.gz",
+        "image": "train/wd0243_ps/wd0243_ps_image.nii.gz",
+        "mask": "train/wd0243_ps/wd0243_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5000,8 +5000,8 @@
       },
       {
         "patient_id": "wd0244_ps",
-        "image": "train\\wd0244_ps\\wd0244_ps_image.nii.gz",
-        "mask": "train\\wd0244_ps\\wd0244_ps_mask.nii.gz",
+        "image": "train/wd0244_ps/wd0244_ps_image.nii.gz",
+        "mask": "train/wd0244_ps/wd0244_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5029,8 +5029,8 @@
       },
       {
         "patient_id": "wd0245_ps",
-        "image": "train\\wd0245_ps\\wd0245_ps_image.nii.gz",
-        "mask": "train\\wd0245_ps\\wd0245_ps_mask.nii.gz",
+        "image": "train/wd0245_ps/wd0245_ps_image.nii.gz",
+        "mask": "train/wd0245_ps/wd0245_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5058,8 +5058,8 @@
       },
       {
         "patient_id": "wd0246_ps",
-        "image": "train\\wd0246_ps\\wd0246_ps_image.nii.gz",
-        "mask": "train\\wd0246_ps\\wd0246_ps_mask.nii.gz",
+        "image": "train/wd0246_ps/wd0246_ps_image.nii.gz",
+        "mask": "train/wd0246_ps/wd0246_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5087,8 +5087,8 @@
       },
       {
         "patient_id": "wd0247_ps",
-        "image": "train\\wd0247_ps\\wd0247_ps_image.nii.gz",
-        "mask": "train\\wd0247_ps\\wd0247_ps_mask.nii.gz",
+        "image": "train/wd0247_ps/wd0247_ps_image.nii.gz",
+        "mask": "train/wd0247_ps/wd0247_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5116,8 +5116,8 @@
       },
       {
         "patient_id": "wd0251_ps",
-        "image": "train\\wd0251_ps\\wd0251_ps_image.nii.gz",
-        "mask": "train\\wd0251_ps\\wd0251_ps_mask.nii.gz",
+        "image": "train/wd0251_ps/wd0251_ps_image.nii.gz",
+        "mask": "train/wd0251_ps/wd0251_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5145,8 +5145,8 @@
       },
       {
         "patient_id": "wd0254_ps",
-        "image": "train\\wd0254_ps\\wd0254_ps_image.nii.gz",
-        "mask": "train\\wd0254_ps\\wd0254_ps_mask.nii.gz",
+        "image": "train/wd0254_ps/wd0254_ps_image.nii.gz",
+        "mask": "train/wd0254_ps/wd0254_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5174,8 +5174,8 @@
       },
       {
         "patient_id": "wd0255_ps",
-        "image": "train\\wd0255_ps\\wd0255_ps_image.nii.gz",
-        "mask": "train\\wd0255_ps\\wd0255_ps_mask.nii.gz",
+        "image": "train/wd0255_ps/wd0255_ps_image.nii.gz",
+        "mask": "train/wd0255_ps/wd0255_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5203,8 +5203,8 @@
       },
       {
         "patient_id": "wd0256_ps",
-        "image": "train\\wd0256_ps\\wd0256_ps_image.nii.gz",
-        "mask": "train\\wd0256_ps\\wd0256_ps_mask.nii.gz",
+        "image": "train/wd0256_ps/wd0256_ps_image.nii.gz",
+        "mask": "train/wd0256_ps/wd0256_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5232,8 +5232,8 @@
       },
       {
         "patient_id": "wd0258_ps",
-        "image": "train\\wd0258_ps\\wd0258_ps_image.nii.gz",
-        "mask": "train\\wd0258_ps\\wd0258_ps_mask.nii.gz",
+        "image": "train/wd0258_ps/wd0258_ps_image.nii.gz",
+        "mask": "train/wd0258_ps/wd0258_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5263,8 +5263,8 @@
     "val": [
       {
         "patient_id": "wd0004_ps",
-        "image": "val\\wd0004_ps\\wd0004_ps_image.nii.gz",
-        "mask": "val\\wd0004_ps\\wd0004_ps_mask.nii.gz",
+        "image": "val/wd0004_ps/wd0004_ps_image.nii.gz",
+        "mask": "val/wd0004_ps/wd0004_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5292,8 +5292,8 @@
       },
       {
         "patient_id": "wd0008_ps",
-        "image": "val\\wd0008_ps\\wd0008_ps_image.nii.gz",
-        "mask": "val\\wd0008_ps\\wd0008_ps_mask.nii.gz",
+        "image": "val/wd0008_ps/wd0008_ps_image.nii.gz",
+        "mask": "val/wd0008_ps/wd0008_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5321,8 +5321,8 @@
       },
       {
         "patient_id": "wd0014_ps",
-        "image": "val\\wd0014_ps\\wd0014_ps_image.nii.gz",
-        "mask": "val\\wd0014_ps\\wd0014_ps_mask.nii.gz",
+        "image": "val/wd0014_ps/wd0014_ps_image.nii.gz",
+        "mask": "val/wd0014_ps/wd0014_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5350,8 +5350,8 @@
       },
       {
         "patient_id": "wd0016_ps",
-        "image": "val\\wd0016_ps\\wd0016_ps_image.nii.gz",
-        "mask": "val\\wd0016_ps\\wd0016_ps_mask.nii.gz",
+        "image": "val/wd0016_ps/wd0016_ps_image.nii.gz",
+        "mask": "val/wd0016_ps/wd0016_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5379,8 +5379,8 @@
       },
       {
         "patient_id": "wd0040_ps",
-        "image": "val\\wd0040_ps\\wd0040_ps_image.nii.gz",
-        "mask": "val\\wd0040_ps\\wd0040_ps_mask.nii.gz",
+        "image": "val/wd0040_ps/wd0040_ps_image.nii.gz",
+        "mask": "val/wd0040_ps/wd0040_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5408,8 +5408,8 @@
       },
       {
         "patient_id": "wd0043_ps",
-        "image": "val\\wd0043_ps\\wd0043_ps_image.nii.gz",
-        "mask": "val\\wd0043_ps\\wd0043_ps_mask.nii.gz",
+        "image": "val/wd0043_ps/wd0043_ps_image.nii.gz",
+        "mask": "val/wd0043_ps/wd0043_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5437,8 +5437,8 @@
       },
       {
         "patient_id": "wd0048_ps",
-        "image": "val\\wd0048_ps\\wd0048_ps_image.nii.gz",
-        "mask": "val\\wd0048_ps\\wd0048_ps_mask.nii.gz",
+        "image": "val/wd0048_ps/wd0048_ps_image.nii.gz",
+        "mask": "val/wd0048_ps/wd0048_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5466,8 +5466,8 @@
       },
       {
         "patient_id": "wd0067_ps",
-        "image": "val\\wd0067_ps\\wd0067_ps_image.nii.gz",
-        "mask": "val\\wd0067_ps\\wd0067_ps_mask.nii.gz",
+        "image": "val/wd0067_ps/wd0067_ps_image.nii.gz",
+        "mask": "val/wd0067_ps/wd0067_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5495,8 +5495,8 @@
       },
       {
         "patient_id": "wd0070_ps",
-        "image": "val\\wd0070_ps\\wd0070_ps_image.nii.gz",
-        "mask": "val\\wd0070_ps\\wd0070_ps_mask.nii.gz",
+        "image": "val/wd0070_ps/wd0070_ps_image.nii.gz",
+        "mask": "val/wd0070_ps/wd0070_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5524,8 +5524,8 @@
       },
       {
         "patient_id": "wd0072_ps",
-        "image": "val\\wd0072_ps\\wd0072_ps_image.nii.gz",
-        "mask": "val\\wd0072_ps\\wd0072_ps_mask.nii.gz",
+        "image": "val/wd0072_ps/wd0072_ps_image.nii.gz",
+        "mask": "val/wd0072_ps/wd0072_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5553,8 +5553,8 @@
       },
       {
         "patient_id": "wd0073_ps",
-        "image": "val\\wd0073_ps\\wd0073_ps_image.nii.gz",
-        "mask": "val\\wd0073_ps\\wd0073_ps_mask.nii.gz",
+        "image": "val/wd0073_ps/wd0073_ps_image.nii.gz",
+        "mask": "val/wd0073_ps/wd0073_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5582,8 +5582,8 @@
       },
       {
         "patient_id": "wd0079_ps",
-        "image": "val\\wd0079_ps\\wd0079_ps_image.nii.gz",
-        "mask": "val\\wd0079_ps\\wd0079_ps_mask.nii.gz",
+        "image": "val/wd0079_ps/wd0079_ps_image.nii.gz",
+        "mask": "val/wd0079_ps/wd0079_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5611,8 +5611,8 @@
       },
       {
         "patient_id": "wd0080_ps",
-        "image": "val\\wd0080_ps\\wd0080_ps_image.nii.gz",
-        "mask": "val\\wd0080_ps\\wd0080_ps_mask.nii.gz",
+        "image": "val/wd0080_ps/wd0080_ps_image.nii.gz",
+        "mask": "val/wd0080_ps/wd0080_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5640,8 +5640,8 @@
       },
       {
         "patient_id": "wd0091_ps",
-        "image": "val\\wd0091_ps\\wd0091_ps_image.nii.gz",
-        "mask": "val\\wd0091_ps\\wd0091_ps_mask.nii.gz",
+        "image": "val/wd0091_ps/wd0091_ps_image.nii.gz",
+        "mask": "val/wd0091_ps/wd0091_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5669,8 +5669,8 @@
       },
       {
         "patient_id": "wd0112_ps",
-        "image": "val\\wd0112_ps\\wd0112_ps_image.nii.gz",
-        "mask": "val\\wd0112_ps\\wd0112_ps_mask.nii.gz",
+        "image": "val/wd0112_ps/wd0112_ps_image.nii.gz",
+        "mask": "val/wd0112_ps/wd0112_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5698,8 +5698,8 @@
       },
       {
         "patient_id": "wd0122_ps",
-        "image": "val\\wd0122_ps\\wd0122_ps_image.nii.gz",
-        "mask": "val\\wd0122_ps\\wd0122_ps_mask.nii.gz",
+        "image": "val/wd0122_ps/wd0122_ps_image.nii.gz",
+        "mask": "val/wd0122_ps/wd0122_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5727,8 +5727,8 @@
       },
       {
         "patient_id": "wd0124_ps",
-        "image": "val\\wd0124_ps\\wd0124_ps_image.nii.gz",
-        "mask": "val\\wd0124_ps\\wd0124_ps_mask.nii.gz",
+        "image": "val/wd0124_ps/wd0124_ps_image.nii.gz",
+        "mask": "val/wd0124_ps/wd0124_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5756,8 +5756,8 @@
       },
       {
         "patient_id": "wd0130_ps",
-        "image": "val\\wd0130_ps\\wd0130_ps_image.nii.gz",
-        "mask": "val\\wd0130_ps\\wd0130_ps_mask.nii.gz",
+        "image": "val/wd0130_ps/wd0130_ps_image.nii.gz",
+        "mask": "val/wd0130_ps/wd0130_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5785,8 +5785,8 @@
       },
       {
         "patient_id": "wd0132_ps",
-        "image": "val\\wd0132_ps\\wd0132_ps_image.nii.gz",
-        "mask": "val\\wd0132_ps\\wd0132_ps_mask.nii.gz",
+        "image": "val/wd0132_ps/wd0132_ps_image.nii.gz",
+        "mask": "val/wd0132_ps/wd0132_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5814,8 +5814,8 @@
       },
       {
         "patient_id": "wd0141_ps",
-        "image": "val\\wd0141_ps\\wd0141_ps_image.nii.gz",
-        "mask": "val\\wd0141_ps\\wd0141_ps_mask.nii.gz",
+        "image": "val/wd0141_ps/wd0141_ps_image.nii.gz",
+        "mask": "val/wd0141_ps/wd0141_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5843,8 +5843,8 @@
       },
       {
         "patient_id": "wd0151_ps",
-        "image": "val\\wd0151_ps\\wd0151_ps_image.nii.gz",
-        "mask": "val\\wd0151_ps\\wd0151_ps_mask.nii.gz",
+        "image": "val/wd0151_ps/wd0151_ps_image.nii.gz",
+        "mask": "val/wd0151_ps/wd0151_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5872,8 +5872,8 @@
       },
       {
         "patient_id": "wd0157_ps",
-        "image": "val\\wd0157_ps\\wd0157_ps_image.nii.gz",
-        "mask": "val\\wd0157_ps\\wd0157_ps_mask.nii.gz",
+        "image": "val/wd0157_ps/wd0157_ps_image.nii.gz",
+        "mask": "val/wd0157_ps/wd0157_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5901,8 +5901,8 @@
       },
       {
         "patient_id": "wd0165_ps",
-        "image": "val\\wd0165_ps\\wd0165_ps_image.nii.gz",
-        "mask": "val\\wd0165_ps\\wd0165_ps_mask.nii.gz",
+        "image": "val/wd0165_ps/wd0165_ps_image.nii.gz",
+        "mask": "val/wd0165_ps/wd0165_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5930,8 +5930,8 @@
       },
       {
         "patient_id": "wd0166_ps",
-        "image": "val\\wd0166_ps\\wd0166_ps_image.nii.gz",
-        "mask": "val\\wd0166_ps\\wd0166_ps_mask.nii.gz",
+        "image": "val/wd0166_ps/wd0166_ps_image.nii.gz",
+        "mask": "val/wd0166_ps/wd0166_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5959,8 +5959,8 @@
       },
       {
         "patient_id": "wd0170_ps",
-        "image": "val\\wd0170_ps\\wd0170_ps_image.nii.gz",
-        "mask": "val\\wd0170_ps\\wd0170_ps_mask.nii.gz",
+        "image": "val/wd0170_ps/wd0170_ps_image.nii.gz",
+        "mask": "val/wd0170_ps/wd0170_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -5988,8 +5988,8 @@
       },
       {
         "patient_id": "wd0171_ps",
-        "image": "val\\wd0171_ps\\wd0171_ps_image.nii.gz",
-        "mask": "val\\wd0171_ps\\wd0171_ps_mask.nii.gz",
+        "image": "val/wd0171_ps/wd0171_ps_image.nii.gz",
+        "mask": "val/wd0171_ps/wd0171_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6017,8 +6017,8 @@
       },
       {
         "patient_id": "wd0184_ps",
-        "image": "val\\wd0184_ps\\wd0184_ps_image.nii.gz",
-        "mask": "val\\wd0184_ps\\wd0184_ps_mask.nii.gz",
+        "image": "val/wd0184_ps/wd0184_ps_image.nii.gz",
+        "mask": "val/wd0184_ps/wd0184_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6046,8 +6046,8 @@
       },
       {
         "patient_id": "wd0186_ps",
-        "image": "val\\wd0186_ps\\wd0186_ps_image.nii.gz",
-        "mask": "val\\wd0186_ps\\wd0186_ps_mask.nii.gz",
+        "image": "val/wd0186_ps/wd0186_ps_image.nii.gz",
+        "mask": "val/wd0186_ps/wd0186_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6075,8 +6075,8 @@
       },
       {
         "patient_id": "wd0190_ps",
-        "image": "val\\wd0190_ps\\wd0190_ps_image.nii.gz",
-        "mask": "val\\wd0190_ps\\wd0190_ps_mask.nii.gz",
+        "image": "val/wd0190_ps/wd0190_ps_image.nii.gz",
+        "mask": "val/wd0190_ps/wd0190_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6104,8 +6104,8 @@
       },
       {
         "patient_id": "wd0193_ps",
-        "image": "val\\wd0193_ps\\wd0193_ps_image.nii.gz",
-        "mask": "val\\wd0193_ps\\wd0193_ps_mask.nii.gz",
+        "image": "val/wd0193_ps/wd0193_ps_image.nii.gz",
+        "mask": "val/wd0193_ps/wd0193_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6133,8 +6133,8 @@
       },
       {
         "patient_id": "wd0194_ps",
-        "image": "val\\wd0194_ps\\wd0194_ps_image.nii.gz",
-        "mask": "val\\wd0194_ps\\wd0194_ps_mask.nii.gz",
+        "image": "val/wd0194_ps/wd0194_ps_image.nii.gz",
+        "mask": "val/wd0194_ps/wd0194_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6162,8 +6162,8 @@
       },
       {
         "patient_id": "wd0228_ps",
-        "image": "val\\wd0228_ps\\wd0228_ps_image.nii.gz",
-        "mask": "val\\wd0228_ps\\wd0228_ps_mask.nii.gz",
+        "image": "val/wd0228_ps/wd0228_ps_image.nii.gz",
+        "mask": "val/wd0228_ps/wd0228_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6191,8 +6191,8 @@
       },
       {
         "patient_id": "wd0234_ps",
-        "image": "val\\wd0234_ps\\wd0234_ps_image.nii.gz",
-        "mask": "val\\wd0234_ps\\wd0234_ps_mask.nii.gz",
+        "image": "val/wd0234_ps/wd0234_ps_image.nii.gz",
+        "mask": "val/wd0234_ps/wd0234_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6220,8 +6220,8 @@
       },
       {
         "patient_id": "wd0241_ps",
-        "image": "val\\wd0241_ps\\wd0241_ps_image.nii.gz",
-        "mask": "val\\wd0241_ps\\wd0241_ps_mask.nii.gz",
+        "image": "val/wd0241_ps/wd0241_ps_image.nii.gz",
+        "mask": "val/wd0241_ps/wd0241_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6249,8 +6249,8 @@
       },
       {
         "patient_id": "wd0249_ps",
-        "image": "val\\wd0249_ps\\wd0249_ps_image.nii.gz",
-        "mask": "val\\wd0249_ps\\wd0249_ps_mask.nii.gz",
+        "image": "val/wd0249_ps/wd0249_ps_image.nii.gz",
+        "mask": "val/wd0249_ps/wd0249_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6278,8 +6278,8 @@
       },
       {
         "patient_id": "wd0252_ps",
-        "image": "val\\wd0252_ps\\wd0252_ps_image.nii.gz",
-        "mask": "val\\wd0252_ps\\wd0252_ps_mask.nii.gz",
+        "image": "val/wd0252_ps/wd0252_ps_image.nii.gz",
+        "mask": "val/wd0252_ps/wd0252_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6307,8 +6307,8 @@
       },
       {
         "patient_id": "wd0253_ps",
-        "image": "val\\wd0253_ps\\wd0253_ps_image.nii.gz",
-        "mask": "val\\wd0253_ps\\wd0253_ps_mask.nii.gz",
+        "image": "val/wd0253_ps/wd0253_ps_image.nii.gz",
+        "mask": "val/wd0253_ps/wd0253_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6336,8 +6336,8 @@
       },
       {
         "patient_id": "wd0259_ps",
-        "image": "val\\wd0259_ps\\wd0259_ps_image.nii.gz",
-        "mask": "val\\wd0259_ps\\wd0259_ps_mask.nii.gz",
+        "image": "val/wd0259_ps/wd0259_ps_image.nii.gz",
+        "mask": "val/wd0259_ps/wd0259_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6367,8 +6367,8 @@
     "test": [
       {
         "patient_id": "wd0003_ps",
-        "image": "test\\wd0003_ps\\wd0003_ps_image.nii.gz",
-        "mask": "test\\wd0003_ps\\wd0003_ps_mask.nii.gz",
+        "image": "test/wd0003_ps/wd0003_ps_image.nii.gz",
+        "mask": "test/wd0003_ps/wd0003_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6396,8 +6396,8 @@
       },
       {
         "patient_id": "wd0007_ps",
-        "image": "test\\wd0007_ps\\wd0007_ps_image.nii.gz",
-        "mask": "test\\wd0007_ps\\wd0007_ps_mask.nii.gz",
+        "image": "test/wd0007_ps/wd0007_ps_image.nii.gz",
+        "mask": "test/wd0007_ps/wd0007_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6425,8 +6425,8 @@
       },
       {
         "patient_id": "wd0017_ps",
-        "image": "test\\wd0017_ps\\wd0017_ps_image.nii.gz",
-        "mask": "test\\wd0017_ps\\wd0017_ps_mask.nii.gz",
+        "image": "test/wd0017_ps/wd0017_ps_image.nii.gz",
+        "mask": "test/wd0017_ps/wd0017_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6454,8 +6454,8 @@
       },
       {
         "patient_id": "wd0020_ps",
-        "image": "test\\wd0020_ps\\wd0020_ps_image.nii.gz",
-        "mask": "test\\wd0020_ps\\wd0020_ps_mask.nii.gz",
+        "image": "test/wd0020_ps/wd0020_ps_image.nii.gz",
+        "mask": "test/wd0020_ps/wd0020_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6483,8 +6483,8 @@
       },
       {
         "patient_id": "wd0035_ps",
-        "image": "test\\wd0035_ps\\wd0035_ps_image.nii.gz",
-        "mask": "test\\wd0035_ps\\wd0035_ps_mask.nii.gz",
+        "image": "test/wd0035_ps/wd0035_ps_image.nii.gz",
+        "mask": "test/wd0035_ps/wd0035_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6512,8 +6512,8 @@
       },
       {
         "patient_id": "wd0037_ps",
-        "image": "test\\wd0037_ps\\wd0037_ps_image.nii.gz",
-        "mask": "test\\wd0037_ps\\wd0037_ps_mask.nii.gz",
+        "image": "test/wd0037_ps/wd0037_ps_image.nii.gz",
+        "mask": "test/wd0037_ps/wd0037_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6541,8 +6541,8 @@
       },
       {
         "patient_id": "wd0041_ps",
-        "image": "test\\wd0041_ps\\wd0041_ps_image.nii.gz",
-        "mask": "test\\wd0041_ps\\wd0041_ps_mask.nii.gz",
+        "image": "test/wd0041_ps/wd0041_ps_image.nii.gz",
+        "mask": "test/wd0041_ps/wd0041_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6570,8 +6570,8 @@
       },
       {
         "patient_id": "wd0046_ps",
-        "image": "test\\wd0046_ps\\wd0046_ps_image.nii.gz",
-        "mask": "test\\wd0046_ps\\wd0046_ps_mask.nii.gz",
+        "image": "test/wd0046_ps/wd0046_ps_image.nii.gz",
+        "mask": "test/wd0046_ps/wd0046_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6599,8 +6599,8 @@
       },
       {
         "patient_id": "wd0053_ps",
-        "image": "test\\wd0053_ps\\wd0053_ps_image.nii.gz",
-        "mask": "test\\wd0053_ps\\wd0053_ps_mask.nii.gz",
+        "image": "test/wd0053_ps/wd0053_ps_image.nii.gz",
+        "mask": "test/wd0053_ps/wd0053_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6628,8 +6628,8 @@
       },
       {
         "patient_id": "wd0055_ps",
-        "image": "test\\wd0055_ps\\wd0055_ps_image.nii.gz",
-        "mask": "test\\wd0055_ps\\wd0055_ps_mask.nii.gz",
+        "image": "test/wd0055_ps/wd0055_ps_image.nii.gz",
+        "mask": "test/wd0055_ps/wd0055_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6657,8 +6657,8 @@
       },
       {
         "patient_id": "wd0061_ps",
-        "image": "test\\wd0061_ps\\wd0061_ps_image.nii.gz",
-        "mask": "test\\wd0061_ps\\wd0061_ps_mask.nii.gz",
+        "image": "test/wd0061_ps/wd0061_ps_image.nii.gz",
+        "mask": "test/wd0061_ps/wd0061_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6686,8 +6686,8 @@
       },
       {
         "patient_id": "wd0066_ps",
-        "image": "test\\wd0066_ps\\wd0066_ps_image.nii.gz",
-        "mask": "test\\wd0066_ps\\wd0066_ps_mask.nii.gz",
+        "image": "test/wd0066_ps/wd0066_ps_image.nii.gz",
+        "mask": "test/wd0066_ps/wd0066_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6715,8 +6715,8 @@
       },
       {
         "patient_id": "wd0071_ps",
-        "image": "test\\wd0071_ps\\wd0071_ps_image.nii.gz",
-        "mask": "test\\wd0071_ps\\wd0071_ps_mask.nii.gz",
+        "image": "test/wd0071_ps/wd0071_ps_image.nii.gz",
+        "mask": "test/wd0071_ps/wd0071_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6744,8 +6744,8 @@
       },
       {
         "patient_id": "wd0074_ps",
-        "image": "test\\wd0074_ps\\wd0074_ps_image.nii.gz",
-        "mask": "test\\wd0074_ps\\wd0074_ps_mask.nii.gz",
+        "image": "test/wd0074_ps/wd0074_ps_image.nii.gz",
+        "mask": "test/wd0074_ps/wd0074_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6773,8 +6773,8 @@
       },
       {
         "patient_id": "wd0098_ps",
-        "image": "test\\wd0098_ps\\wd0098_ps_image.nii.gz",
-        "mask": "test\\wd0098_ps\\wd0098_ps_mask.nii.gz",
+        "image": "test/wd0098_ps/wd0098_ps_image.nii.gz",
+        "mask": "test/wd0098_ps/wd0098_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6802,8 +6802,8 @@
       },
       {
         "patient_id": "wd0106_ps",
-        "image": "test\\wd0106_ps\\wd0106_ps_image.nii.gz",
-        "mask": "test\\wd0106_ps\\wd0106_ps_mask.nii.gz",
+        "image": "test/wd0106_ps/wd0106_ps_image.nii.gz",
+        "mask": "test/wd0106_ps/wd0106_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6831,8 +6831,8 @@
       },
       {
         "patient_id": "wd0107_ps",
-        "image": "test\\wd0107_ps\\wd0107_ps_image.nii.gz",
-        "mask": "test\\wd0107_ps\\wd0107_ps_mask.nii.gz",
+        "image": "test/wd0107_ps/wd0107_ps_image.nii.gz",
+        "mask": "test/wd0107_ps/wd0107_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6860,8 +6860,8 @@
       },
       {
         "patient_id": "wd0109_ps",
-        "image": "test\\wd0109_ps\\wd0109_ps_image.nii.gz",
-        "mask": "test\\wd0109_ps\\wd0109_ps_mask.nii.gz",
+        "image": "test/wd0109_ps/wd0109_ps_image.nii.gz",
+        "mask": "test/wd0109_ps/wd0109_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6889,8 +6889,8 @@
       },
       {
         "patient_id": "wd0116_ps",
-        "image": "test\\wd0116_ps\\wd0116_ps_image.nii.gz",
-        "mask": "test\\wd0116_ps\\wd0116_ps_mask.nii.gz",
+        "image": "test/wd0116_ps/wd0116_ps_image.nii.gz",
+        "mask": "test/wd0116_ps/wd0116_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6918,8 +6918,8 @@
       },
       {
         "patient_id": "wd0119_ps",
-        "image": "test\\wd0119_ps\\wd0119_ps_image.nii.gz",
-        "mask": "test\\wd0119_ps\\wd0119_ps_mask.nii.gz",
+        "image": "test/wd0119_ps/wd0119_ps_image.nii.gz",
+        "mask": "test/wd0119_ps/wd0119_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6947,8 +6947,8 @@
       },
       {
         "patient_id": "wd0121_ps",
-        "image": "test\\wd0121_ps\\wd0121_ps_image.nii.gz",
-        "mask": "test\\wd0121_ps\\wd0121_ps_mask.nii.gz",
+        "image": "test/wd0121_ps/wd0121_ps_image.nii.gz",
+        "mask": "test/wd0121_ps/wd0121_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -6976,8 +6976,8 @@
       },
       {
         "patient_id": "wd0139_ps",
-        "image": "test\\wd0139_ps\\wd0139_ps_image.nii.gz",
-        "mask": "test\\wd0139_ps\\wd0139_ps_mask.nii.gz",
+        "image": "test/wd0139_ps/wd0139_ps_image.nii.gz",
+        "mask": "test/wd0139_ps/wd0139_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7005,8 +7005,8 @@
       },
       {
         "patient_id": "wd0153_ps",
-        "image": "test\\wd0153_ps\\wd0153_ps_image.nii.gz",
-        "mask": "test\\wd0153_ps\\wd0153_ps_mask.nii.gz",
+        "image": "test/wd0153_ps/wd0153_ps_image.nii.gz",
+        "mask": "test/wd0153_ps/wd0153_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7034,8 +7034,8 @@
       },
       {
         "patient_id": "wd0161_ps",
-        "image": "test\\wd0161_ps\\wd0161_ps_image.nii.gz",
-        "mask": "test\\wd0161_ps\\wd0161_ps_mask.nii.gz",
+        "image": "test/wd0161_ps/wd0161_ps_image.nii.gz",
+        "mask": "test/wd0161_ps/wd0161_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7063,8 +7063,8 @@
       },
       {
         "patient_id": "wd0167_ps",
-        "image": "test\\wd0167_ps\\wd0167_ps_image.nii.gz",
-        "mask": "test\\wd0167_ps\\wd0167_ps_mask.nii.gz",
+        "image": "test/wd0167_ps/wd0167_ps_image.nii.gz",
+        "mask": "test/wd0167_ps/wd0167_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7092,8 +7092,8 @@
       },
       {
         "patient_id": "wd0175_ps",
-        "image": "test\\wd0175_ps\\wd0175_ps_image.nii.gz",
-        "mask": "test\\wd0175_ps\\wd0175_ps_mask.nii.gz",
+        "image": "test/wd0175_ps/wd0175_ps_image.nii.gz",
+        "mask": "test/wd0175_ps/wd0175_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7121,8 +7121,8 @@
       },
       {
         "patient_id": "wd0176_ps",
-        "image": "test\\wd0176_ps\\wd0176_ps_image.nii.gz",
-        "mask": "test\\wd0176_ps\\wd0176_ps_mask.nii.gz",
+        "image": "test/wd0176_ps/wd0176_ps_image.nii.gz",
+        "mask": "test/wd0176_ps/wd0176_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7150,8 +7150,8 @@
       },
       {
         "patient_id": "wd0185_ps",
-        "image": "test\\wd0185_ps\\wd0185_ps_image.nii.gz",
-        "mask": "test\\wd0185_ps\\wd0185_ps_mask.nii.gz",
+        "image": "test/wd0185_ps/wd0185_ps_image.nii.gz",
+        "mask": "test/wd0185_ps/wd0185_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7179,8 +7179,8 @@
       },
       {
         "patient_id": "wd0198_ps",
-        "image": "test\\wd0198_ps\\wd0198_ps_image.nii.gz",
-        "mask": "test\\wd0198_ps\\wd0198_ps_mask.nii.gz",
+        "image": "test/wd0198_ps/wd0198_ps_image.nii.gz",
+        "mask": "test/wd0198_ps/wd0198_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7208,8 +7208,8 @@
       },
       {
         "patient_id": "wd0199_ps",
-        "image": "test\\wd0199_ps\\wd0199_ps_image.nii.gz",
-        "mask": "test\\wd0199_ps\\wd0199_ps_mask.nii.gz",
+        "image": "test/wd0199_ps/wd0199_ps_image.nii.gz",
+        "mask": "test/wd0199_ps/wd0199_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7237,8 +7237,8 @@
       },
       {
         "patient_id": "wd0213_ps",
-        "image": "test\\wd0213_ps\\wd0213_ps_image.nii.gz",
-        "mask": "test\\wd0213_ps\\wd0213_ps_mask.nii.gz",
+        "image": "test/wd0213_ps/wd0213_ps_image.nii.gz",
+        "mask": "test/wd0213_ps/wd0213_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7266,8 +7266,8 @@
       },
       {
         "patient_id": "wd0214_ps",
-        "image": "test\\wd0214_ps\\wd0214_ps_image.nii.gz",
-        "mask": "test\\wd0214_ps\\wd0214_ps_mask.nii.gz",
+        "image": "test/wd0214_ps/wd0214_ps_image.nii.gz",
+        "mask": "test/wd0214_ps/wd0214_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7295,8 +7295,8 @@
       },
       {
         "patient_id": "wd0217_ps",
-        "image": "test\\wd0217_ps\\wd0217_ps_image.nii.gz",
-        "mask": "test\\wd0217_ps\\wd0217_ps_mask.nii.gz",
+        "image": "test/wd0217_ps/wd0217_ps_image.nii.gz",
+        "mask": "test/wd0217_ps/wd0217_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7324,8 +7324,8 @@
       },
       {
         "patient_id": "wd0226_ps",
-        "image": "test\\wd0226_ps\\wd0226_ps_image.nii.gz",
-        "mask": "test\\wd0226_ps\\wd0226_ps_mask.nii.gz",
+        "image": "test/wd0226_ps/wd0226_ps_image.nii.gz",
+        "mask": "test/wd0226_ps/wd0226_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7353,8 +7353,8 @@
       },
       {
         "patient_id": "wd0237_ps",
-        "image": "test\\wd0237_ps\\wd0237_ps_image.nii.gz",
-        "mask": "test\\wd0237_ps\\wd0237_ps_mask.nii.gz",
+        "image": "test/wd0237_ps/wd0237_ps_image.nii.gz",
+        "mask": "test/wd0237_ps/wd0237_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7382,8 +7382,8 @@
       },
       {
         "patient_id": "wd0238_ps",
-        "image": "test\\wd0238_ps\\wd0238_ps_image.nii.gz",
-        "mask": "test\\wd0238_ps\\wd0238_ps_mask.nii.gz",
+        "image": "test/wd0238_ps/wd0238_ps_image.nii.gz",
+        "mask": "test/wd0238_ps/wd0238_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7411,8 +7411,8 @@
       },
       {
         "patient_id": "wd0248_ps",
-        "image": "test\\wd0248_ps\\wd0248_ps_image.nii.gz",
-        "mask": "test\\wd0248_ps\\wd0248_ps_mask.nii.gz",
+        "image": "test/wd0248_ps/wd0248_ps_image.nii.gz",
+        "mask": "test/wd0248_ps/wd0248_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7440,8 +7440,8 @@
       },
       {
         "patient_id": "wd0250_ps",
-        "image": "test\\wd0250_ps\\wd0250_ps_image.nii.gz",
-        "mask": "test\\wd0250_ps\\wd0250_ps_mask.nii.gz",
+        "image": "test/wd0250_ps/wd0250_ps_image.nii.gz",
+        "mask": "test/wd0250_ps/wd0250_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",
@@ -7469,8 +7469,8 @@
       },
       {
         "patient_id": "wd0257_ps",
-        "image": "test\\wd0257_ps\\wd0257_ps_image.nii.gz",
-        "mask": "test\\wd0257_ps\\wd0257_ps_mask.nii.gz",
+        "image": "test/wd0257_ps/wd0257_ps_image.nii.gz",
+        "mask": "test/wd0257_ps/wd0257_ps_mask.nii.gz",
         "original_orientation": [
           "L",
           "P",

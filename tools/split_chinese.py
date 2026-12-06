@@ -3,6 +3,7 @@
 import argparse
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,11 @@ from scipy import ndimage
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from preprocessing.dataset_paths import portable_path, source_nifti_files  # noqa: E402
+
 DEFAULT_RATIOS = (0.70, 0.15, 0.15)
 SPLIT_NAMES = ("train", "val", "test")
 SIZE_CLASSES = ("none", "small", "medium", "large")
@@ -26,7 +32,7 @@ def discover_patients(dataset: Path) -> list[dict[str, Any]]:
         raise ValueError(f"Dataset directory does not exist: {dataset}")
 
     pairs: dict[tuple[Path, str], dict[str, Path]] = {}
-    for path in sorted(dataset.rglob("*.nii.gz")):
+    for path in source_nifti_files(dataset):
         for kind in ("image", "mask"):
             suffix = f"_{kind}.nii.gz"
             if path.name.endswith(suffix):
@@ -203,7 +209,13 @@ def create_split_manifest(
     seed: int = 42,
     expected_count: int | None = None,
     excluded_patients: tuple[str, ...] = DEFAULT_EXCLUDED_PATIENTS,
+    manifest_dir: Path | None = None,
 ) -> dict[str, Any]:
+    """Build the split manifest.
+
+    ``dataset`` is stored relative to ``manifest_dir`` (the directory the
+    manifest will be written to), so the manifest is portable between machines.
+    """
     discovered = discover_patients(dataset)
     known_patient_ids = {patient["patient_id"] for patient in discovered}
     unknown_exclusions = set(excluded_patients) - known_patient_ids
@@ -230,7 +242,7 @@ def create_split_manifest(
             },
         }
     return {
-        "dataset": str(dataset.resolve()),
+        "dataset": portable_path(dataset, manifest_dir if manifest_dir is not None else dataset),
         "seed": seed,
         "stone_label": stone_label,
         "ratios": dict(zip(SPLIT_NAMES, ratios)),
@@ -281,6 +293,7 @@ def main() -> int:
             args.seed,
             args.expected_count,
             tuple(args.excluded_patients),
+            args.output.parent,
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(

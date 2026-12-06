@@ -22,8 +22,9 @@ python -m pip install -r requirements.txt
 python tools\verify_chinese.py > datasets\chinese\verification_report.txt
 ```
 
-Skrypt wyszukuje pary `*_image.nii.gz` i `*_mask.nii.gz` we wszystkich częściach
-zbioru. Wypisuje dla każdego pacjenta wymiary, rozmiar woksela i liczebność
+Skrypt wyszukuje pary `*_image.nii.gz` i `*_mask.nii.gz` w katalogu głównym
+zbioru i w częściach `part*/` (bez podkatalogów, więc dane pochodne, takie jak
+`preprocessed_*` i `debug_nifti`, są pomijane). Wypisuje dla każdego pacjenta wymiary, rozmiar woksela i liczebność
 etykiet oraz porównuje geometrię obrazu i maski. Na końcu podaje rozkład rozmiarów
 wokseli, listy masek pustych i pozbawionych każdej z etykiet oraz wykryte problemy.
 domyślnie oczekuje 260 par; inną liczbę można podać przez `--expected-count`.
@@ -311,6 +312,15 @@ strony do `debug_nifti/` i zapisuje deterministyczną listę w
 
 Raport CSV zawiera średnie i maksymalne HU kamienia oraz procent wokseli
 kamienia z `HU > 130` przed i po resamplingu.
+
+## Ścieżki w manifestach
+
+Manifesty zbioru Chinese (`patient_splits.json`, `preprocessed_ras/manifest.json`,
+`preprocessed_roi*/manifest.json`) zapisują ścieżki względem katalogu, w którym
+leży dany manifest, zawsze z separatorem `/`. Dzięki temu repozytorium działa po
+przeniesieniu na inny dysk lub system. Wspólne funkcje są w
+`preprocessing/dataset_paths.py`; odczyt akceptuje też starsze ścieżki
+bezwzględne i z `\`.
 
 ## Dane medyczne i Git
 

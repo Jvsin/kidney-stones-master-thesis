@@ -1,5 +1,5 @@
 {
-  "dataset": "D:\\kidney-stones-master-thesis\\datasets\\chinese",
+  "dataset": ".",
   "seed": 42,
   "stone_label": 1,
   "ratios": {

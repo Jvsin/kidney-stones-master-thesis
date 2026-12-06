@@ -1,6 +1,7 @@
 """Verify image/mask pairs in the Chinese kidney stone dataset."""
 
 import argparse
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -9,6 +10,10 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from preprocessing.dataset_paths import source_nifti_files  # noqa: E402
 
 
 def verify(dataset: Path, expected_count: int, stone_label: int | None = None) -> int:
@@ -18,7 +23,7 @@ def verify(dataset: Path, expected_count: int, stone_label: int | None = None) -
 
     pairs = {}
     problems = []
-    for path in sorted(dataset.rglob("*.nii.gz")):
+    for path in source_nifti_files(dataset):
         for kind in ("image", "mask"):
             suffix = f"_{kind}.nii.gz"
             if path.name.endswith(suffix):
@@ -43,7 +48,7 @@ def verify(dataset: Path, expected_count: int, stone_label: int | None = None) -
     checked = 0
 
     for (directory, name), files in sorted(pairs.items()):
-        patient = f"{directory.relative_to(dataset) / name}"
+        patient = (directory.relative_to(dataset) / name).as_posix()
         if set(files) != {"image", "mask"}:
             problems.append(f"{patient}: missing {'image' if 'image' not in files else 'mask'}")
             print(f"{patient}: ERROR: incomplete pair")

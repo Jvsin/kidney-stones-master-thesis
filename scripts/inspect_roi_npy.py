@@ -54,8 +54,8 @@ def main() -> None:
     roi = select_roi(manifest, args)
     root = args.manifest.parent
 
-    img = np.load(root / roi["image_npy"])
-    mask = np.load(root / roi["mask_npy"])
+    img = np.load(root / roi["image_npy"].replace("\\", "/"))
+    mask = np.load(root / roi["mask_npy"].replace("\\", "/"))
     spacing = manifest["target_spacing_mm"]
 
     # Domyslna warstwa Z: ta z najwieksza liczba pikseli kamienia (lub srodek)
