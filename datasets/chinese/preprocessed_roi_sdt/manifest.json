@@ -27,8 +27,8 @@
         159,
         121
       ],
-      "has_stone": true,
-      "stone_voxels_in_roi": 3
+      "has_stone": false,
+      "stone_voxels_in_roi": 0
     },
     {
       "split": "train",
@@ -322,7 +322,7 @@
         136
       ],
       "has_stone": true,
-      "stone_voxels_in_roi": 3031
+      "stone_voxels_in_roi": 3055
     },
     {
       "split": "train",

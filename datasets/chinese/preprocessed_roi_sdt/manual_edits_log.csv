@@ -508,3 +508,6 @@ timestamp,split,patient_id,side,action,voxels_before,voxels_after,mean_hu_before
 2026-12-03T18:13:04,test,wd0226_ps,L,approved,0,0,,,,,
 2026-12-03T18:13:06,test,wd0248_ps,L,approved,0,0,,,,,
 2026-12-03T18:13:09,test,wd0248_ps,R,approved,0,0,,,,,
+2026-12-06T15:06:17,train,wd0000_ps,L,edited,3,0,93.6667,,0.0000,,
+2026-12-06T15:22:52,train,wd0015_ps,R,edited,3031,3055,762.0947,758.2471,95.3151,95.6137,
+2026-12-06T15:30:46,train,wd0015_ps,R,flagged,3055,3055,758.2471,758.2471,95.6137,95.6137,czy to nie kontrast? (maska poprawiona 06.12)
