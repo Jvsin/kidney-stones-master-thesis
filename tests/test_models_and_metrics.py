@@ -1,0 +1,286 @@
+import json
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.data.preprocessing import PadInfo  # noqa: E402
+from src.models import ResUNet3D, UNet3Plus25D  # noqa: E402
+from src.training.inference import (  # noqa: E402
+    predict_roi_25d_volume,
+    predict_roi_3d_sliding_window,
+    window_starts,
+)
+from src.training.losses import SegmentationLoss, SoftDiceLoss, consistency_kl_loss  # noqa: E402
+from src.training.metrics import (  # noqa: E402
+    VOXEL_VOLUME_MM3,
+    aggregate_metrics,
+    bootstrap_ci,
+    compute_roi_metrics,
+    size_category,
+)
+
+
+class PointwiseModel(nn.Module):
+    """logits = [0, x_center] -> P(stone) = sigmoid(x) of the central channel, voxel-wise."""
+
+    def __init__(self):
+        super().__init__()
+        self.dummy = nn.Parameter(torch.zeros(()))
+
+    def forward(self, x):
+        c = x[:, :1] if x.shape[1] == 1 else x[:, 1:2]
+        return torch.cat([torch.zeros_like(c), c + 0 * self.dummy], dim=1)
+
+
+class ModelTests(unittest.TestCase):
+    def test_resunet3d_shapes(self):
+        model = ResUNet3D(channels=(4, 8, 16, 32, 48)).eval()
+        with torch.no_grad():
+            out = model(torch.randn(2, 1, 32, 32, 32))
+        self.assertEqual(tuple(out.shape), (2, 2, 32, 32, 32))
+        with self.assertRaises(ValueError):
+            model(torch.randn(1, 1, 30, 32, 32))
+
+    def test_resunet3d_default_width_and_residual_shortcut(self):
+        model = ResUNet3D()
+        self.assertEqual(model.channels, [24, 48, 96, 192, 320])
+        self.assertEqual(len(model.encoders), 5)  # 4 levels + bottleneck
+        self.assertIsInstance(model.encoders[1].shortcut[0], nn.Conv3d)
+        self.assertEqual(model.encoders[1].shortcut[0].kernel_size, (1, 1, 1))
+
+    def test_unet3plus_full_scale_and_non_square_input(self):
+        model = UNet3Plus25D(base_channels=8, cat_channels=4).eval()
+        self.assertEqual(model.filters, [8, 16, 32, 64, 128])
+        self.assertEqual(model.up_channels, 20)
+        self.assertEqual(len(model.branch_convs), 4 * 5)  # D4..D1, each from 5 scales
+        with torch.no_grad():
+            out = model(torch.randn(2, 3, 208, 192))
+        self.assertEqual(tuple(out.shape), (2, 2, 208, 192))
+        with self.assertRaises(ValueError):
+            model(torch.randn(1, 3, 200, 192))
+
+    def test_unet3plus_deep_supervision_and_batchnorm_variant(self):
+        model = UNet3Plus25D(base_channels=8, cat_channels=4, norm="batch", act="relu", deep_supervision=True)
+        outs = model.train()(torch.randn(2, 3, 32, 32))
+        self.assertEqual(len(outs), 5)
+        self.assertTrue(all(tuple(o.shape) == (2, 2, 32, 32) for o in outs))
+        self.assertEqual(tuple(model.eval()(torch.randn(1, 3, 32, 32)).shape), (1, 2, 32, 32))
+
+
+def _logits_from_probs(p):
+    p = torch.as_tensor(p, dtype=torch.float32).clamp(1e-7, 1 - 1e-7)
+    return torch.stack([torch.zeros_like(p), torch.log(p / (1 - p))])[None]  # (1, 2, N)
+
+
+class LossTests(unittest.TestCase):
+    def test_soft_dice_worked_example(self):
+        # the 10-pixel example from the explanation: soft Dice = 5.2 / 7.3
+        g = torch.tensor([[0, 0, 0, 1, 1, 1, 1, 0, 0, 0]])
+        logits = _logits_from_probs([0.0, 0.1, 0.2, 0.9, 0.8, 0.6, 0.3, 0.4, 0.0, 0.0])
+        self.assertAlmostEqual(float(SoftDiceLoss()(logits, g)), 1 - 5.2 / 7.3, places=4)
+
+    def test_dice_perfect_and_empty(self):
+        g = torch.tensor([[0, 1, 1, 0]])
+        self.assertLess(float(SoftDiceLoss()(_logits_from_probs([0, 1, 1, 0]), g)), 1e-5)
+        # no stone and nothing predicted -> loss ~0 thanks to smoothing, not NaN
+        empty = float(SoftDiceLoss()(_logits_from_probs([0, 0, 0, 0]), torch.zeros(1, 4, dtype=torch.long)))
+        self.assertTrue(math.isfinite(empty) and empty < 0.5)
+
+    def test_segmentation_loss_and_deep_supervision_list(self):
+        loss_fn = SegmentationLoss()
+        logits = torch.randn(2, 2, 8, 8, requires_grad=True)
+        target = torch.randint(0, 2, (2, 8, 8))
+        total, parts = loss_fn(logits, target)
+        self.assertAlmostEqual(float(total), parts["ce"] + parts["dice"], places=5)
+        total.backward()
+        self.assertIsNotNone(logits.grad)
+        total_ds, _ = loss_fn([logits, logits], target)
+        self.assertAlmostEqual(float(total_ds), float(total), places=5)
+
+    def test_consistency_kl(self):
+        a = torch.randn(2, 2, 4, 4)
+        self.assertAlmostEqual(float(consistency_kl_loss(a, a)), 0.0, places=6)
+        b = torch.randn(2, 2, 4, 4)
+        p, q = a.softmax(1), b.softmax(1)
+        manual = (p * (p.log() - q.log())).sum(1).mean()
+        self.assertAlmostEqual(float(consistency_kl_loss(a, b)), float(manual), places=5)
+        self.assertGreater(float(consistency_kl_loss(a, b)), 0.0)
+
+
+class InferenceTests(unittest.TestCase):
+    def test_window_starts_cover_volume(self):
+        for dim in (96, 97, 150, 263):
+            starts = window_starts(dim, 96, 0.5)
+            self.assertEqual(starts[0], 0)
+            self.assertEqual(starts[-1], dim - 96)
+            self.assertTrue(all(b - a <= 48 for a, b in zip(starts, starts[1:])))
+
+    def test_3d_sliding_window_reconstructs_pointwise_prediction(self):
+        rng = np.random.default_rng(0)
+        orig = rng.normal(size=(10, 21, 27)).astype(np.float32)
+        pad = PadInfo((10, 21, 27), ((3, 3), (0, 0), (2, 3)))  # dataset padding to (16, 21, 32)
+        padded = np.pad(orig, pad.pad_width, constant_values=-5.0)
+        prob = predict_roi_3d_sliding_window(
+            PointwiseModel(), torch.from_numpy(padded)[None], patch_size=(16, 16, 16), overlap=0.5,
+            amp=False, pad_info=pad,
+        )
+        self.assertEqual(prob.shape, orig.shape)
+        np.testing.assert_allclose(prob, 1 / (1 + np.exp(-orig)), atol=1e-5)
+
+    def test_3d_sliding_window_pads_volume_smaller_than_patch(self):
+        vol = np.random.default_rng(1).normal(size=(8, 20, 20)).astype(np.float32)
+        prob = predict_roi_3d_sliding_window(PointwiseModel(), vol, patch_size=(16, 16, 16), amp=False)
+        np.testing.assert_allclose(prob, 1 / (1 + np.exp(-vol)), atol=1e-5)
+
+    def test_25d_volume_prediction(self):
+        orig = np.random.default_rng(2).normal(size=(7, 20, 30)).astype(np.float32)
+        pad = PadInfo((7, 20, 30), ((0, 0), (6, 6), (1, 1)))
+        padded = np.pad(orig, pad.pad_width)
+        prob = predict_roi_25d_volume(PointwiseModel(), torch.from_numpy(padded), batch_size=3, amp=False,
+                                      pad_info=pad)
+        np.testing.assert_allclose(prob, 1 / (1 + np.exp(-orig)), atol=1e-5)
+
+
+class MetricTests(unittest.TestCase):
+    def test_voxel_and_object_metrics(self):
+        gt = np.zeros((20, 20, 20), bool)
+        gt[0:2, 0:5, 0:1] = True  # small stone: 10 voxels = 7.03 mm^3, missed
+        gt[10:15, 10:20, 10:20] = True  # large stone: 500 voxels = 351.6 mm^3
+        pred = np.zeros_like(gt)
+        pred[10:15, 10:20, 10:15] = True  # half of the large stone: TP = 250
+        pred[0:2, 18:20, 18:20] = True  # FP blob: 8 voxels
+        r = compute_roi_metrics(pred, gt)
+        self.assertEqual((r["tp"], r["fp"], r["fn"]), (250, 8, 260))
+        self.assertAlmostEqual(r["dice"], 500 / (500 + 8 + 260))
+        self.assertAlmostEqual(r["iou"], 250 / (250 + 8 + 260))
+        self.assertAlmostEqual(r["precision"], 250 / 258)
+        self.assertAlmostEqual(r["recall"], 250 / 510)
+        self.assertEqual(r["size_category"], "large")
+        self.assertAlmostEqual(r["largest_component_mm3"], 500 * VOXEL_VOLUME_MM3)
+        self.assertEqual((r["n_gt_objects"], r["n_detected_objects"]), (2, 1))
+        self.assertEqual((r["n_pred_objects"], r["n_fp_objects"]), (2, 1))
+        self.assertEqual((r["gt_objects_small"], r["detected_objects_small"]), (1, 0))
+        self.assertEqual((r["gt_objects_large"], r["detected_objects_large"]), (1, 1))
+
+    def test_six_connectivity(self):
+        gt = np.zeros((3, 3, 3), bool)
+        gt[0, 0, 0] = gt[1, 1, 1] = True  # touch only by a corner -> 2 objects
+        self.assertEqual(compute_roi_metrics(gt, gt)["n_gt_objects"], 2)
+
+    def test_size_category_boundaries(self):
+        self.assertEqual(VOXEL_VOLUME_MM3, 0.703125)
+        self.assertEqual(size_category(28.0), "small")
+        self.assertEqual(size_category(28.01), "medium")
+        self.assertEqual(size_category(315.0), "medium")
+        self.assertEqual(size_category(315.01), "large")
+
+    def test_healthy_rois_and_aggregation(self):
+        shape = (8, 8, 8)
+        gt_pos = np.zeros(shape, bool)
+        gt_pos[2:4, 2:4, 2:4] = True
+        healthy_clean = compute_roi_metrics(np.zeros(shape), np.zeros(shape))
+        fp_pred = np.zeros(shape, bool)
+        fp_pred[0, 0, 0] = fp_pred[7, 7, 7] = True
+        healthy_fp = compute_roi_metrics(fp_pred, np.zeros(shape))
+        perfect = compute_roi_metrics(gt_pos, gt_pos)
+        missed = compute_roi_metrics(np.zeros(shape), gt_pos)
+        self.assertTrue(math.isnan(healthy_clean["dice"]))
+        self.assertEqual(missed["precision"], 0.0)
+        s = aggregate_metrics([healthy_clean, healthy_fp, perfect, missed], ci=True, n_resamples=200)
+        self.assertEqual((s["n_positive_rois"], s["n_healthy_rois"]), (2, 2))
+        self.assertAlmostEqual(s["voxel_positive_mean"]["dice"]["mean"], 0.5)
+        self.assertAlmostEqual(s["voxel_global"]["dice"]["value"], 16 / (16 + 2 + 8))
+        self.assertEqual(s["objects"]["fp_on_healthy_rois"], 2)
+        self.assertAlmostEqual(s["objects"]["healthy_roi_specificity"], 0.5)
+        self.assertAlmostEqual(s["objects"]["object_recall"], 0.5)
+        self.assertEqual(s["size_strata"]["small"]["n_rois"], 2)  # 8 voxels = 5.6 mm^3
+        json.dumps(s, allow_nan=True)
+
+    def test_bootstrap_ci(self):
+        values = [0.2, 0.4, 0.6, 0.8, float("nan")]
+        ci = bootstrap_ci(values, n_resamples=500, seed=42)
+        self.assertEqual(ci["n"], 4)
+        self.assertAlmostEqual(ci["mean"], 0.5)
+        self.assertLessEqual(ci["ci_low"], 0.5)
+        self.assertGreaterEqual(ci["ci_high"], 0.5)
+        self.assertEqual(ci, bootstrap_ci(values, n_resamples=500, seed=42))
+
+
+def _write_roi(root, split, pid, side, image_xyz, mask_xyz):
+    (root / split).mkdir(parents=True, exist_ok=True)
+    img_rel, msk_rel = f"{split}/{pid}_{side}_img.npy", f"{split}/{pid}_{side}_mask.npy"
+    np.save(root / img_rel, image_xyz.astype(np.int16))
+    np.save(root / msk_rel, mask_xyz.astype(np.uint8))
+    return {"split": split, "patient_id": pid, "side": side, "image_npy": img_rel, "mask_npy": msk_rel,
+            "roi_shape": list(image_xyz.shape), "has_stone": bool((mask_xyz == 1).any()),
+            "stone_voxels_in_roi": int((mask_xyz == 1).sum())}
+
+
+class TrainerSmokeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        rng = np.random.default_rng(0)
+        rois = []
+        for split, pids in (("train", ("p0", "p1")), ("val", ("p2",))):
+            for pid in pids:
+                img = rng.integers(-150, 100, size=(36, 34, 20))
+                msk = np.full(img.shape, 2, np.uint8)
+                msk[15:19, 14:18, 8:11] = 1
+                img[msk == 1] = 900
+                rois.append(_write_roi(root, split, pid, "L", img, msk))
+                rois.append(_write_roi(root, split, pid, "R", rng.integers(-150, 100, size=(36, 34, 20)),
+                                       np.zeros((36, 34, 20))))
+        self.manifest = root / "manifest.json"
+        self.manifest.write_text(json.dumps({"target_spacing_mm": [0.75, 0.75, 1.25], "rois": rois}))
+        self.out = root / "runs"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_3d_training_checkpoints_and_evaluate_script(self):
+        from scripts.evaluate import main as evaluate_main
+        from src.training.trainer import Trainer, TrainConfig
+
+        cfg = TrainConfig(model="resunet3d", manifest=str(self.manifest), out_dir=str(self.out), run_name="r3d",
+                          epochs=2, batch_size=2, samples_per_epoch=4, patch_size=[16, 16, 16],
+                          channels=[4, 8, 16], num_workers=0, amp=False, grad_accum_steps=2)
+        result = Trainer(cfg).fit()
+        run = Path(result["run_dir"])
+        for name in ("config.json", "history.csv", "best.pt", "last.pt"):
+            self.assertTrue((run / name).exists(), name)
+        self.assertEqual(len((run / "history.csv").read_text().strip().splitlines()), 3)
+
+        summary = evaluate_main(["--checkpoint", str(run / "best.pt"), "--split", "val", "--n-resamples", "50"])
+        self.assertEqual(summary["n_rois"], 2)
+        out = run / "eval_val_best"
+        self.assertTrue((out / "summary.json").exists() and (out / "per_roi_metrics.csv").exists())
+        self.assertIn("ci_low", json.loads((out / "summary.json").read_text())["voxel_positive_mean"]["dice"])
+
+    def test_25d_overfit_mode(self):
+        from src.training.trainer import Trainer, TrainConfig
+
+        cfg = TrainConfig(model="unet3plus25d", manifest=str(self.manifest), out_dir=str(self.out), run_name="o25",
+                          epochs=3, batch_size=2, crop_size=[32, 32], base_channels=4, cat_channels=4,
+                          num_workers=0, amp=False, overfit_batches=2, lr=1e-3)
+        result = Trainer(cfg).fit()
+        self.assertGreaterEqual(result["best_epoch"], 0)
+        self.assertIn("overfit_dice", (Path(result["run_dir"]) / "history.csv").read_text())
+
+    def test_unregistered_variant_is_rejected(self):
+        from src.training.trainer import get_variant
+
+        with self.assertRaises(ValueError):
+            get_variant("B")
+
+
+if __name__ == "__main__":
+    unittest.main()

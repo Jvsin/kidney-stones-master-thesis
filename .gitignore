@@ -11,6 +11,7 @@
 /datasets/iczmp/original_dicoms/Pac*/
 # /datasets/iczmp/info.txt
 # /datasets/iczmp/descriptions.md
+/datasets/barlicki/
 
 # DICOM
 *.[dD][cC][mM]
@@ -31,3 +32,6 @@ __pycache__/
 .venv/
 .venv-totalseg/
 .cache/
+
+# training runs (checkpoints, logs)
+runs/

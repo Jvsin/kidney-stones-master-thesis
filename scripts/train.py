@@ -1,0 +1,91 @@
+"""Train the 3D Res U-Net or the 2.5D U-Net3+ (Variant A = baseline without augmentation).
+
+Examples::
+
+    # sanity check: can the model memorise 2 fixed batches? (overfit_dice -> ~1)
+    python scripts/train.py --model resunet3d --overfit-batches 2 --epochs 150
+    python scripts/train.py --model unet3plus25d --overfit-batches 2 --epochs 150
+
+    # full training
+    python scripts/train.py --model resunet3d --epochs 300 --val-every 5
+    python scripts/train.py --model unet3plus25d --epochs 100 --val-every 2
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.training.trainer import VARIANTS, Trainer, TrainConfig  # noqa: E402
+
+
+def parse_args(argv: list[str] | None = None) -> TrainConfig:
+    d = TrainConfig()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--model", choices=["resunet3d", "unet3plus25d"], default=d.model)
+    p.add_argument("--variant", default=d.variant, help=f"registered: {sorted(VARIANTS)}")
+    p.add_argument("--manifest", default=d.manifest)
+    p.add_argument("--out-dir", default=d.out_dir)
+    p.add_argument("--run-name", default=None)
+    p.add_argument("--seed", type=int, default=d.seed)
+    p.add_argument("--deterministic", action="store_true")
+    # optimisation
+    p.add_argument("--epochs", type=int, default=d.epochs)
+    p.add_argument("--batch-size", type=int, default=None, help="default: 2 (3D) / 16 (2.5D)")
+    p.add_argument("--lr", type=float, default=d.lr)
+    p.add_argument("--weight-decay", type=float, default=d.weight_decay)
+    p.add_argument("--scheduler", choices=["cosine", "multistep", "plateau", "none"], default=d.scheduler)
+    p.add_argument("--min-lr", type=float, default=d.min_lr)
+    p.add_argument("--milestones", type=int, nargs="*", default=[])
+    p.add_argument("--gamma", type=float, default=d.gamma)
+    p.add_argument("--plateau-patience", type=int, default=d.plateau_patience)
+    p.add_argument("--grad-accum-steps", type=int, default=d.grad_accum_steps)
+    p.add_argument("--grad-clip", type=float, default=d.grad_clip)
+    p.add_argument("--no-amp", action="store_true")
+    p.add_argument("--early-stopping-patience", type=int, default=d.early_stopping_patience)
+    # data
+    p.add_argument("--norm-mode", choices=["minmax", "zscore_global"], default=d.norm_mode)
+    p.add_argument("--num-workers", type=int, default=d.num_workers)
+    p.add_argument("--preload", action="store_true", help="load the train split into RAM (~3 GB)")
+    p.add_argument("--patch-size", type=int, nargs=3, default=d.patch_size)
+    p.add_argument("--samples-per-epoch", type=int, default=d.samples_per_epoch)
+    p.add_argument("--fg-prob", type=float, default=d.fg_prob)
+    p.add_argument("--crop-size", type=int, nargs=2, default=d.crop_size)
+    p.add_argument("--neg-to-pos-ratio", type=float, default=d.neg_to_pos_ratio)
+    p.add_argument("--jitter", type=int, default=None)
+    # model
+    p.add_argument("--channels", type=int, nargs="+", default=d.channels, help="3D Res U-Net widths")
+    p.add_argument("--base-channels", type=int, default=d.base_channels)
+    p.add_argument("--cat-channels", type=int, default=d.cat_channels)
+    p.add_argument("--norm", choices=["instance", "batch"], default=d.norm)
+    p.add_argument("--act", choices=["leakyrelu", "relu"], default=d.act)
+    p.add_argument("--deep-supervision", action="store_true")
+    # loss
+    p.add_argument("--ce-weight", type=float, default=d.ce_weight)
+    p.add_argument("--dice-weight", type=float, default=d.dice_weight)
+    p.add_argument("--consistency-weight", type=float, default=None)
+    # validation / misc
+    p.add_argument("--val-every", type=int, default=d.val_every)
+    p.add_argument("--sw-overlap", type=float, default=d.sw_overlap)
+    p.add_argument("--threshold", type=float, default=d.threshold)
+    p.add_argument("--max-val-rois", type=int, default=None)
+    p.add_argument("--overfit-batches", type=int, default=0, help="sanity check on N fixed batches")
+    p.add_argument("--comet", action="store_true")
+    p.add_argument("--comet-project", default=None)
+    p.add_argument("--resume", default=None, help="path to last.pt")
+    a = p.parse_args(argv)
+
+    values = {k.replace("-", "_"): v for k, v in vars(a).items()}
+    values["amp"] = not values.pop("no_amp")
+    return TrainConfig.from_dict(values)
+
+
+def main(argv: list[str] | None = None) -> None:
+    Trainer(parse_args(argv)).fit()
+
+
+if __name__ == "__main__":
+    main()
