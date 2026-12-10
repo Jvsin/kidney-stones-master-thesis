@@ -11,7 +11,9 @@
 /datasets/iczmp/original_dicoms/Pac*/
 # /datasets/iczmp/info.txt
 # /datasets/iczmp/descriptions.md
-/datasets/barlicki/
+/datasets/barlicki/original
+/datasets/barlicki/wlasciwe_skany
+/datasets/barlicki/_kamienica_zbior.tgz
 
 # DICOM
 *.[dD][cC][mM]
