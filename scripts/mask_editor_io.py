@@ -59,7 +59,7 @@ MANIFEST_FILENAME = "manifest.json"
 REPORT_FILENAME = "preprocessing_report.csv"
 
 STATUSES = ("pending", "edited", "approved", "flagged")
-SPLITS = ("train", "val", "test")
+SPLITS = ("train", "val", "test", "unassigned")  # unassigned: Barlicki ROIs before the final split
 
 LOG_COLUMNS = (
     "timestamp",
@@ -701,7 +701,7 @@ def summarize(root: Path, threshold: float = DEFAULT_HU_THRESHOLD) -> str:
     manifest = load_manifest(root)
     state = ReviewState(root)
     lines = [f"Podsumowanie recznego przegladu masek: {root}", ""]
-    header = f"{'split':<6} {'ROI':>5} {'pending':>8} {'approved':>9} {'edited':>7} {'flagged':>8} {'backupy':>8}"
+    header = f"{'split':<10} {'ROI':>5} {'pending':>8} {'approved':>9} {'edited':>7} {'flagged':>8} {'backupy':>8}"
     lines.append(header)
     lines.append("-" * len(header))
     per_split_changes = {}
@@ -711,7 +711,7 @@ def summarize(root: Path, threshold: float = DEFAULT_HU_THRESHOLD) -> str:
         edited = [r for r in rois if backup_path(root, r).exists()]
         per_split_changes[split] = edited
         lines.append(
-            f"{split:<6} {len(rois):>5} {counts['pending']:>8} {counts['approved']:>9} "
+            f"{split:<10} {len(rois):>5} {counts['pending']:>8} {counts['approved']:>9} "
             f"{counts['edited']:>7} {counts['flagged']:>8} {len(edited):>8}"
         )
     lines.append("")

@@ -19,7 +19,7 @@ Każdy etap zapisuje wynik do osobnego folderu; pliki źródłowe nie są zmieni
 | 1. NIfTI w RAS | `preprocessed_ras/` | `preprocessing/preprocess_barlicki_orientation.py` |
 | 2. podział pacjentów (tymczasowy) | `patient_splits.json` | `tools/split_barlicki.py` |
 | 3. maski nerek | `totalseg/` | `preprocessing/run_totalseg_barlicki.py` |
-| 4. resampling + ROI nerek | `preprocessed_roi/` | (do napisania, wzór: `preprocess_iczmp_roi.py`) |
+| 4. resampling + ROI nerek | `preprocessed_roi/` | `preprocessing/preprocess_barlicki_roi.py` |
 | 5. maski kamieni | `preprocessed_roi/` (maski) | `scripts/mask_editor.py` |
 | 6. ostateczny podział | `patient_splits.json` | `tools/split_barlicki.py` (do rozbudowy) |
 
@@ -46,8 +46,14 @@ wyników – błędy modelu u tych pacjentów mogą wynikać z danych.
 | 189 | **prawa nerka usunięta** – tylko nerka L (151 ml) | zostaje; jedno ROI |
 | 29 | obie nerki powiększone (P 394, L 445 ml; opis: NP 145 mm, NL 133 mm, poszerzone miedniczki), złogi do 36 mm | zostaje; duże ROI |
 | 134 | wybrana seria natywna („STD-1.25”, tylko ostry filtr `LUNG`, 270 mm) obejmuje **tylko klatkę piersiową – nerek nie ma w obrazie**; TotalSegmentator nic nie znalazł | **WYKLUCZONY z każdego zbioru** (decyzja 2026-12-11; `EXCLUDED_PATIENTS` w `tools/split_barlicki.py`) |
-| 11 | prawa nerka mała (23 ml), zepchnięta przez dużą strukturę po stronie prawej; opis jej nie wymienia | zostaje; sprawdzić ROI P w kroku 4 |
+| 11 | prawa nerka mała (23 ml), zepchnięta przez dużą strukturę po stronie prawej; opis jej nie wymienia | zostaje; ROI P sprawdzone w kroku 4 (nerka w ramce, widoczne złogi) |
+| 91 | seria 0,625 mm z małym polem widzenia (piksel 0,51 mm): **prawa nerka dochodzi do brzegu pola skanu** (1 woksel), bok nerki może być minimalnie ucięty; w ROI P 6% wokseli −3024 HU, w L 1,7% | zostaje; przy masce sprawdzić boczną krawędź nerki P |
+| 92 | prawa nerka blisko granicy skanu w osi Z (margines ROI 10 zamiast 16 warstw) | zostaje; nerka w całości |
+| 207 | 0,5% wokseli ROI L spoza pola skanu (−3024 HU) | zostaje |
 | 34 | lewa nerka mała, marska (22 ml; opis 60×30×25 mm) | zostaje |
+| 79 | opis: „nerka prawa … złóg 13×10 mm w dolnym kielichu”, a w obrazie złóg ~11 mm (1532 HU) w dolnym biegunie **lewej** nerki, w prawej brak; orientacja sprawdzona (wątroba) | zostaje; **prawdopodobnie pomyłka strony w opisie** – potwierdzić w viewerze, maska wg obrazu |
+| 78, 81, 128 | złóg w moczowodzie (78: środkowa część P; 81: L, 4–5 cm od miedniczki; 128: L, 4 cm od pęcherza) – poza ROI nerek; flagi Excela = 0 | zostają; `stones_outside_kidney_rois` w manifeście ROI |
+| 13 | w prawej nerce cewnik (~4000 mm³, 2000 HU) – przy maskach nie oznaczać jako kamień | zostaje |
 | 75 | Excel: wiek −63 (DICOM: 36 l.) | tylko metadane |
 | 112, 208 | data badania DICOM ≠ Excel o 1 dzień | tylko metadane |
 | 118, 204 | brak płci w DICOM i w Excelu | tylko metadane |
@@ -243,15 +249,85 @@ python tools\view_totalseg_barlicki.py 31
 - Pełne podsumowanie kroku i opis zawartości folderu:
   **`totalseg/PODSUMOWANIE.md`**.
 
-## Krok 4. Resampling i ROI nerek – `[ ]`
+## Krok 4. Resampling i ROI nerek – `[x]`
 
-- Spacing jak w chinese: **(0,75; 0,75; 1,25) mm**, marginesy ROI jak w
-  `preprocess_chinese_roi.py` (funkcje importowane jak w `preprocess_iczmp_roi.py`).
-- XY: Barlicki 0,51–0,98 mm (mediana 0,75) – prawie bez zmian. Z: większość
-  2,5 mm → interpolacja ×2 (jak 118 pacjentów chinese z 2,5 mm).
-- Złogi poza nerką (flagi w Excelu ich nie pokazują!): **Kamica_nerkowa_51 –
-  złóg w moczowodzie prawym**, **Kamica_nerkowa_119 – złóg w pęcherzu**.
-  ROI nerek ich nie obejmie – decyzja przy tym kroku.
+```powershell
+python preprocessing\preprocess_barlicki_roi.py                         # wszyscy, 4 procesy
+python preprocessing\preprocess_barlicki_roi.py --update --patient 11   # po ręcznym ROI
+```
+
+- Ten sam kod i parametry co chinese (`preprocessed_roi_sdt`) i ICZMP
+  (funkcje z `preprocess_chinese_roi.py` i `preprocess_iczmp_roi.py`):
+  spacing **(0,75; 0,75; 1,25) mm**, CT interpolacja liniowa (tło −1024),
+  maska nerki przez SDT w przestrzeni indeksów, ROI = ramka największej
+  spójnej części nerki + margines **(27, 27, 16) wokseli** (~2 cm),
+  nerki ≤ 15 ml bez ROI. Strona z etykiet TotalSegmentatora (2 = P, 3 = L).
+- Wynik w `preprocessed_roi/`:
+  - `unassigned/Kamica_nerkowa_N_{R,L}_img.npy` (HU, `int16`) i `_mask.npy`
+    (`uint8`: 2 = nerka, kamieni jeszcze brak), osie X, Y, Z jak w chinese – 2,8 GB,
+  - `debug_nifti/` – te same ROI jako NIfTI z poprawnym affine (1,5 GB),
+  - `manifest.json` (format chinese; `split = "unassigned"`), `preprocessing_report.csv`.
+- **Wszystkie ROI w `unassigned/`** – podział jest tymczasowy (krok 6), a
+  ścieżki plików i klucze przeglądu w `mask_editor` nie mogą od niego
+  zależeć. Podział nałoży się w kroku 6 w manifeście treningowym.
+  `scripts/mask_editor.py --root datasets\barlicki\preprocessed_roi --split all`
+  (do podsumowania `--summary` dodano wiersz `unassigned` w
+  `scripts/mask_editor_io.py`; testy repozytorium: 110 passed).
+
+**Wynik (2026-12-11): 200 pacjentów, 397 ROI, 0 błędów, 21 min.**
+
+| | |
+|---|---|
+| Pominięci | 134 (wykluczony) |
+| Pacjenci z jednym ROI | 49, 189 (L – nefrektomia P), 152 (P – jedyna nerka; fragment L 0,3 ml odrzucony) |
+| Rozmiar ROI (X × Y × Z) | min 96 × 96 × 72, mediana 144 × 146 × 116, max 194 × 210 × 158 (chinese: mediana 152 × 148 × 115) |
+| ROI > 192 w XY | 4 (do przycięcia w 2.5D jak w chinese) |
+| ROI z Z < 96 | 15 (dopełniane do 96 w modelu 3D, jak w chinese) |
+| ROI ucięte granicą wolumenu (margines < 2 cm) | 31 P (Z), 91 P (X), 92 P (Z) – nerka mieści się w całości |
+| ROI z wartościami spoza pola skanu (−3024 HU) | 91 L (1,7% wokseli), 91 P (6%), 207 L (0,5%) – okno HU [−200, 1000] i tak je obcina |
+
+- Przegląd wizualny: pacjenci szczególni (11, 31, 49, 109, 152, 180) i ROI
+  ucięte (31, 91, 92) – nerka w środku ramki, kamienie widoczne jako jasne
+  ogniska (np. 49 L, 11 P).
+- Złogi poza nerkami – w manifeście jako `stones_outside_kidney_rois`
+  (decyzja: pacjent zostaje, tylko ROI nerek): **51** (moczowód P),
+  **119** (pęcherz).
+
+### Przegląd ROI i kandydaci na złogi (2026-12-11)
+
+```powershell
+python tools\barlicki_roi_review.py           # -> preprocessed_roi/review_candidates.csv, review_summary.md (~45 s)
+python tools\view_roi_barlicki.py --review     # tylko ROI do przejrzenia, wg priorytetu
+python tools\view_roi_barlicki.py 79L          # konkretne ROI
+```
+
+- **Kandydat na złóg** (podgląd kroku 5, nie maska): woksele ≥ 150 HU w
+  otoczce wypukłej nerki (na każdym przekroju) + 5 mm, ognisko z maksimum
+  ≥ 200 HU. Otoczka obejmuje zatokę/miedniczkę (TotalSegmentator ich nie
+  bierze), a nie sięga kręgosłupa. Ogniska poza samą otoczką o długości
+  ≥ 15 mm są odrzucane – to żebra przylegające do nerki (sprawdzone
+  wizualnie; wcześniej margines 10–20 mm dawał głównie kości).
+- Wynik: kandydat w **261 / 397 ROI**, u **184 / 200 pacjentów**.
+- **Kontrola stron**: 137 pacjentów z kamicą jednostronną wg opisu – najjaśniejsze
+  ognisko po stronie z opisu u 122. Anatomicznie: wątroba po prawej u 200/200,
+  nerka „prawa” TotalSegmentatora zawsze po stronie wątroby (FFS i HFS) –
+  **brak zamiany stron w danych**; rozbieżności to pojedyncze przypadki.
+- Ograniczenie: złogi ≤ 3–4 mm w warstwach 2,5 mm po interpolacji mają często
+  < 150 HU – próg półautomatyczny trzeba będzie obniżyć albo dorysować ręcznie.
+
+**ROI do przejrzenia: 84 (57 pacjentów)** – pełna lista z powodami:
+`preprocessed_roi/review_summary.md`.
+
+| Grupa | ROI |
+|---|---|
+| ognisko po przeciwnej stronie niż w opisie | 79 L (**złóg ~11 mm w lewej nerce, opis: prawa 13 mm** – prawdopodobnie pomyłka strony w opisie), 102 R (zwapnienia w torbieli P), 13 R (cewnik), 91 R, 206 L (złogi obustronnie) |
+| opis: złóg po tej stronie, brak kandydata | 5 R, 15 L, 17 L, 22 L, 47 L, 65 R, 73 R, 76 R, 78 R, 79 R, 81 L, 115 R, 125 R, 128 L, 135 L, 145 L, 148 L, 155 R, 165 R, 182 L, 191 L, 196 L/R – głównie złogi 1,5–4 mm (za blade) i złogi w UPJ/moczowodzie |
+| złóg w połączeniu miedniczkowo-moczowodowym / moczowodzie | 27, 29, 43 R, 51 R, 56 L, 73 R, 76 R, 78 R, 81 L, 128 L, 144 L, 189 L |
+| złóg poza nerkami (poza ROI) | 51, 78, 81, 119, 128 |
+| ROI ucięte granicą skanu | 31 R, 91 R, 92 R |
+| strona „bez kamicy”, a jest kandydat | 55 L, 132 L |
+| dużo kandydatów (≥ 8) | 9, 34 L, 35 L, 67 L, 75 L, 91 R, 121 R, 123, 157 R, 169 R |
+| niepewny opis | 12, 27, 35, 47, 61, 64, 109, 144, 152, 163, 175 |
 
 ## Krok 5. Maski kamieni (półautomatycznie) – `[ ]`
 

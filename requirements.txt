@@ -7,3 +7,4 @@ pylibjpeg>=2
 pylibjpeg-libjpeg>=2.1
 openpyxl>=3
 pandas>=2
+scikit-image>=0.24

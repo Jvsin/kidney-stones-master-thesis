@@ -327,6 +327,9 @@ python preprocessing\preprocess_barlicki_orientation.py # NIfTI RAS (HU int16) -
 python tools\split_barlicki.py                          # patient_splits.json (tymczasowy, ostateczny po maskach kamieni)
 .\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py --split test   # maski nerek -> totalseg/
 python tools\view_totalseg_barlicki.py 31             # maski nerek + ramki ROI kroku 4, ręczne ROI
+python preprocessing\preprocess_barlicki_roi.py         # ROI nerek (0,75×0,75×1,25 mm, jak chinese) -> preprocessed_roi/unassigned
+python tools\barlicki_roi_review.py                    # kandydaci na złogi w ROI vs opis -> review_summary.md
+python tools\view_roi_barlicki.py --review              # przegląd ROI (kandydaci, kontur nerki, MIP, opis)
 ```
 
 - Seria: osiowa ORIGINAL/PRIMARY, bez kontrastu (pusty `ContrastBolusAgent`),
