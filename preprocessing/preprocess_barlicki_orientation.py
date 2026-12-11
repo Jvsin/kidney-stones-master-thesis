@@ -1,10 +1,10 @@
 """Convert the selected Barlicki DICOM series into canonical RAS+ NIfTI volumes.
 
-Input: ``datasets/barlicki/wlasciwe_skany/Kamica_nerkowa_N/dicom`` (one native
-series per patient, chosen by ``build_barlicki_selection.py``) and the table
-``datasets/barlicki/pacjenci.xlsx``.
+Input: ``datasets/barlicki/01_wybor_serii_natywnej/Kamica_nerkowa_N/dicom`` (one
+native series per patient, chosen by ``build_barlicki_selection.py``) and the
+table ``01_wybor_serii_natywnej/pacjenci.xlsx``.
 
-Output: ``datasets/barlicki/preprocessed_ras/Kamica_nerkowa_N/Kamica_nerkowa_N_image.nii.gz``
+Output: ``datasets/barlicki/02_konwersja_nifti_ras/Kamica_nerkowa_N/Kamica_nerkowa_N_image.nii.gz``
 (HU, int16) and ``manifest.json``. The volumes are built with the same code as
 ICZMP (``preprocess_iczmp_orientation.build_volume``): slices are sorted by
 position along the slice normal, so index 2 runs from feet to head regardless
@@ -47,10 +47,11 @@ from preprocessing.preprocess_iczmp_orientation import (  # noqa: E402
     reorient_volume,
 )
 
-DATASET = ROOT / "datasets" / "barlicki"
-DEFAULT_SOURCE = DATASET / "wlasciwe_skany"
-DEFAULT_OUTPUT = DATASET / "preprocessed_ras"
-DEFAULT_TABLE = DATASET / "pacjenci.xlsx"
+from preprocessing import barlicki_paths as paths  # noqa: E402
+
+DEFAULT_SOURCE = paths.SELECTION
+DEFAULT_OUTPUT = paths.RAS
+DEFAULT_TABLE = paths.PATIENT_TABLE
 RECORD_NAME = "record.json"
 CHECK_PIXELS_PER_SLICE = 200
 

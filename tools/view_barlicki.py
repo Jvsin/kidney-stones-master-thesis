@@ -1,8 +1,8 @@
 """Viewer for manual validation of the Barlicki patients (selected native series).
 
-Reads ``datasets/barlicki/wlasciwe_skany/Kamica_nerkowa_N/dicom`` and the
-table ``datasets/barlicki/pacjenci.xlsx`` (also accepted inside
-``wlasciwe_skany``), both made by ``preprocessing/build_barlicki_selection.py``.
+Reads ``datasets/barlicki/01_wybor_serii_natywnej/Kamica_nerkowa_N/dicom`` and the
+table ``pacjenci.xlsx`` in the same folder (also accepted one level up), both
+made by ``preprocessing/build_barlicki_selection.py``.
 
 Examples:
     python tools/view_barlicki.py              # first patient
@@ -41,7 +41,7 @@ import pydicom
 from matplotlib.widgets import Button, CheckButtons, RadioButtons, Slider, TextBox
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ROOT = ROOT / "datasets" / "barlicki" / "wlasciwe_skany"
+DEFAULT_ROOT = ROOT / "datasets" / "barlicki" / "01_wybor_serii_natywnej"  # preprocessing/barlicki_paths.py
 WINDOWS = {
     "soft 40/400": (40.0, 400.0),
     "stone 400/1200": (400.0, 1200.0),
@@ -410,7 +410,7 @@ def find_table(root: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("patient", nargs="?", help="numer pacjenta, np. 105, albo Kamica_nerkowa_105")
-    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="folder wlasciwe_skany")
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="folder 01_wybor_serii_natywnej")
     parser.add_argument("--only-unvalidated", action="store_true", help="tylko pacjenci bez oceny w walidacja.csv")
     args = parser.parse_args()
     table_path = find_table(args.root)

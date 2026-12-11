@@ -7,11 +7,12 @@ resampling with -1024 padding, kidney mask resampled by index-space SDT, ROI =
 bounding box of the largest connected part of each kidney + margin
 ``(27, 27, 16)`` voxels, kidneys of 15 ml or less get no ROI.
 
-Input: ``preprocessed_ras/`` (images), ``totalseg/`` (kidney labels 2 = right,
-3 = left), ``roi_overrides.json`` (manual kidney boxes drawn in
-``tools/view_totalseg_barlicki.py``; none so far).
+Input: ``02_konwersja_nifti_ras/`` (images), ``03_segmentacja_nerek_totalseg/``
+(kidney labels 2 = right, 3 = left) and its ``roi_overrides.json`` (manual
+kidney boxes drawn in ``tools/view_totalseg_barlicki.py``; none so far).
+Folder layout: ``preprocessing/barlicki_paths.py``.
 
-Output ``datasets/barlicki/preprocessed_roi/``:
+Output ``datasets/barlicki/04_wycinanie_roi_nerek/``:
 
 * ``unassigned/Kamica_nerkowa_N_{R,L}_img.npy`` (HU, int16) and ``_mask.npy``
   (uint8: 2 = kidney, no stones yet), axes X, Y, Z of the resampled RAS volume;
@@ -64,9 +65,10 @@ from preprocessing.preprocess_iczmp_roi import (  # noqa: E402
     extent_to_target,
     largest_component,
 )
+from preprocessing import barlicki_paths as paths  # noqa: E402
+from preprocessing.dataset_paths import portable_path  # noqa: E402
 from tools.split_barlicki import EXCLUDED_PATIENTS  # noqa: E402
 
-DATASET = ROOT / "datasets" / "barlicki"
 SPLIT = "unassigned"
 # Stones described outside the kidneys: not inside any kidney ROI (decision: keep
 # the patient, kidney ROIs only; see "Pacjenci szczególni" in PLAN.md).
@@ -88,12 +90,12 @@ def patient_number(patient_id: str) -> int:
 
 def process_patient(task: dict[str, Any]) -> dict[str, Any]:
     started = time.perf_counter()
-    source, output = Path(task["source"]), Path(task["output"])
+    ras, totalseg, output = Path(task["ras"]), Path(task["totalseg"]), Path(task["output"])
     record, overrides = task["record"], task["overrides"]
     pid = record["patient_id"]
 
-    image = nib.load(str(source / "preprocessed_ras" / record["image"]))
-    seg = nib.load(str(source / "totalseg" / pid / f"{pid}_totalseg.nii.gz"))
+    image = nib.load(str(ras / record["image"]))
+    seg = nib.load(str(totalseg / pid / f"{pid}_totalseg.nii.gz"))
     if nib.aff2axcodes(image.affine) != ("R", "A", "S"):
         raise ValueError(f"{pid}: image is not RAS")
     if image.shape != seg.shape or not np.allclose(image.affine, seg.affine, atol=1e-4):
@@ -213,7 +215,8 @@ def check_safe_to_replace(output: Path, manifest: dict[str, Any], patients: set[
 
 
 def write_outputs(output: Path, results: list[dict[str, Any]], skipped: list[dict[str, str]],
-                  failed: dict[str, str], previous: dict[str, Any] | None) -> dict[str, Any]:
+                  failed: dict[str, str], previous: dict[str, Any] | None, ras: Path = paths.RAS,
+                  totalseg: Path = paths.TOTALSEG) -> dict[str, Any]:
     updated = {r["patient_id"] for r in results} | {s["patient_id"] for s in skipped} | set(failed)
     rows = [report_row(r) for r in results]
     rois = [e for r in results for e in r["roi_entries"]]
@@ -231,8 +234,9 @@ def write_outputs(output: Path, results: list[dict[str, Any]], skipped: list[dic
     patients = sorted({e["patient_id"] for e in rois}, key=patient_number)
     manifest = {
         "dataset": "barlicki",
-        "source_ras_manifest": "../preprocessed_ras/manifest.json",
-        "kidney_masks": "TotalSegmentator task 'total' (../totalseg), labels 2 (right) / 3 (left) -> 2",
+        "source_ras_manifest": portable_path(ras / "manifest.json", output),
+        "kidney_masks": f"TotalSegmentator task 'total' ({portable_path(totalseg, output)}), "
+                        "labels 2 (right) / 3 (left) -> 2",
         "target_spacing_mm": list(TARGET_SPACING),
         "margin_voxels": list(MARGIN_VOXELS),
         "minimum_component_volume_mm3": MIN_COMPONENT_VOLUME_MM3,
@@ -260,7 +264,7 @@ def write_outputs(output: Path, results: list[dict[str, Any]], skipped: list[dic
     return manifest
 
 
-def preprocess(source: Path, output: Path, workers: int, patients: tuple[str, ...], update: bool) -> dict[str, Any]:
+def preprocess(ras: Path, totalseg: Path, output: Path, workers: int, patients: tuple[str, ...], update: bool) -> dict[str, Any]:
     wanted = {p if p.startswith("Kamica") else f"Kamica_nerkowa_{p}" for p in patients}
     previous = None
     if update:
@@ -275,12 +279,12 @@ def preprocess(source: Path, output: Path, workers: int, patients: tuple[str, ..
     elif output.exists():
         raise ValueError(f"Output directory already exists: {output} (use --update --patient ...)")
 
-    records = json.loads((source / "preprocessed_ras" / "manifest.json").read_text(encoding="utf-8"))["patients"]
+    records = json.loads((ras / "manifest.json").read_text(encoding="utf-8"))["patients"]
     known = {r["patient_id"] for r in records}
     unknown = wanted - known
     if unknown:
-        raise ValueError(f"Not in preprocessed_ras: {', '.join(sorted(unknown))}")
-    overrides_path = source / "roi_overrides.json"
+        raise ValueError(f"Not in the RAS manifest: {', '.join(sorted(unknown))}")
+    overrides_path = totalseg / paths.ROI_OVERRIDES.name
     overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.is_file() else {}
     excluded = {f"Kamica_nerkowa_{n}": reason for n, reason in EXCLUDED_PATIENTS.items()}
 
@@ -292,10 +296,10 @@ def preprocess(source: Path, output: Path, workers: int, patients: tuple[str, ..
         if pid in excluded:
             skipped.append({"patient_id": pid, "reason": excluded[pid]})
             continue
-        if not (source / "totalseg" / pid / f"{pid}_totalseg.nii.gz").is_file():
+        if not (totalseg / pid / f"{pid}_totalseg.nii.gz").is_file():
             skipped.append({"patient_id": pid, "reason": "no TotalSegmentator mask"})
             continue
-        tasks.append({"source": str(source), "output": str(output), "record": record,
+        tasks.append({"ras": str(ras), "totalseg": str(totalseg), "output": str(output), "record": record,
                       "overrides": overrides.get(pid, {})})
 
     if update:
@@ -326,19 +330,20 @@ def preprocess(source: Path, output: Path, workers: int, patients: tuple[str, ..
             print(f"[{number}/{len(tasks)}] {pid}: ROIs {r['sides'] or '-'} {r['roi_shapes']} {r['seconds']} s "
                   f"(total {(time.time() - start) / 60:.0f} min) " + "  ".join(extra), flush=True)
             results.append(r)
-    return write_outputs(output, results, skipped, failed, previous)
+    return write_outputs(output, results, skipped, failed, previous, ras, totalseg)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", type=Path, default=DATASET)
-    parser.add_argument("--output", type=Path, default=DATASET / "preprocessed_roi")
+    parser.add_argument("--ras", type=Path, default=paths.RAS, help="folder with manifest.json of step 1")
+    parser.add_argument("--totalseg", type=Path, default=paths.TOTALSEG, help="TotalSegmentator masks (step 3)")
+    parser.add_argument("--output", type=Path, default=paths.ROI)
     parser.add_argument("--workers", type=int, default=4, help="parallel patients (SDT needs a few GB each)")
     parser.add_argument("--patient", action="append", default=[], help="only this patient (number or id); repeatable")
     parser.add_argument("--update", action="store_true", help="recompute --patient inside an existing output")
     args = parser.parse_args()
     try:
-        manifest = preprocess(args.source, args.output, args.workers, tuple(args.patient), args.update)
+        manifest = preprocess(args.ras, args.totalseg, args.output, args.workers, tuple(args.patient), args.update)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
     print(f"\nPatients: {manifest['patients']}  ROIs: {manifest['roi_count']}  "

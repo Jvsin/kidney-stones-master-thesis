@@ -317,18 +317,34 @@ kamienia z `HU > 130` przed i po resamplingu.
 
 Surowe badania TK (DICOM, JPEG Lossless – wymaga `pylibjpeg` i
 `pylibjpeg-libjpeg`) i eksport opisów z RIS, bez masek. Cały folder
-`datasets/barlicki/` jest ignorowany przez Git; postęp i decyzje są w
-lokalnym `datasets/barlicki/PLAN.md`.
+`datasets/barlicki/` jest ignorowany przez Git (dane pacjentów); postęp i
+decyzje są w lokalnym `datasets/barlicki/PLAN.md`. Każdy etap zapisuje wynik do
+osobnego, numerowanego folderu z `README.md` (układ:
+`preprocessing/barlicki_paths.py`):
+
+```
+datasets/barlicki/
+├── PLAN.md, PACJENCI_PODSUMOWANIE.md/.xlsx, PROBLEMY_PRZED_MASKAMI.md
+├── 00_dane_zrodlowe/                 dicom_pacs/ (PACS), Excel szpitala, raport zgodności
+├── 01_wybor_serii_natywnej/          jedna natywna seria na pacjenta + pacjenci.xlsx
+├── 02_konwersja_nifti_ras/           NIfTI RAS, HU int16
+├── 03_segmentacja_nerek_totalseg/    maski nerek TotalSegmentatora
+├── 04_wycinanie_roi_nerek/           ROI nerek .npy (0,75×0,75×1,25 mm) + notatki do masek
+├── podzial_wstepny/                  tymczasowy podział pacjentów
+├── 05_maski_kamieni/                 (plan) kopia ROI z maskami kamieni
+└── 06_zbior_koncowy/                 (plan) train/val/test dla modeli
+```
 
 ```powershell
-python preprocessing\build_barlicki_selection.py       # jedna natywna seria na pacjenta -> wlasciwe_skany/, pacjenci.xlsx
+python preprocessing\build_barlicki_selection.py       # jedna natywna seria na pacjenta -> 01_wybor_serii_natywnej/
 python tools\view_barlicki.py 105                       # ręczna walidacja: obraz, MIP, opis i liczba złogów
-python preprocessing\preprocess_barlicki_orientation.py # NIfTI RAS (HU int16) -> preprocessed_ras/
-python tools\split_barlicki.py                          # patient_splits.json (tymczasowy, ostateczny po maskach kamieni)
-.\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py --split test   # maski nerek -> totalseg/
+python preprocessing\preprocess_barlicki_orientation.py # NIfTI RAS (HU int16) -> 02_konwersja_nifti_ras/
+python tools\split_barlicki.py                          # podzial_wstepny/patient_splits.json (tymczasowy)
+.\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py --split test   # maski nerek -> 03_segmentacja_nerek_totalseg/
 python tools\view_totalseg_barlicki.py 31             # maski nerek + ramki ROI kroku 4, ręczne ROI
-python preprocessing\preprocess_barlicki_roi.py         # ROI nerek (0,75×0,75×1,25 mm, jak chinese) -> preprocessed_roi/unassigned
-python tools\barlicki_roi_review.py                    # kandydaci na złogi w ROI vs opis -> review_summary.md
+python preprocessing\preprocess_barlicki_roi.py         # ROI nerek (jak chinese) -> 04_wycinanie_roi_nerek/unassigned
+python tools\barlicki_roi_review.py                    # kandydaci na złogi vs opis -> review_summary.md, roi_notes.json
+python tools\barlicki_patient_summary.py               # PACJENCI_PODSUMOWANIE.md/.xlsx, PROBLEMY_PRZED_MASKAMI.md
 python tools\view_roi_barlicki.py --review              # przegląd ROI (kandydaci, kontur nerki, MIP, opis)
 ```
 

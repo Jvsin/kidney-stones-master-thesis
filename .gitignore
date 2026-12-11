@@ -11,9 +11,10 @@
 /datasets/iczmp/original_dicoms/Pac*/
 # /datasets/iczmp/info.txt
 # /datasets/iczmp/descriptions.md
-/datasets/barlicki/original
-/datasets/barlicki/wlasciwe_skany
-/datasets/barlicki/_kamienica_zbior.tgz
+# Barlicki: cały folder zawiera dane pacjentów (Excel szpitala „tylko do użytku
+# wewnętrznego”, opisy badań, UID badań) – nic z niego nie trafia do repozytorium.
+# Opis zbioru i kroków jest w kodzie (preprocessing/barlicki_paths.py) i README.md.
+/datasets/barlicki/*
 
 # DICOM
 *.[dD][cC][mM]

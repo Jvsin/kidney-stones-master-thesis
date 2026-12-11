@@ -259,3 +259,13 @@ def test_summary_reports_progress(dataset):
     mio.save_edited_mask(dataset, roi, _edited_mask(dataset, roi), image, mio.ReviewState(dataset))
     text = mio.summarize(dataset)
     assert "train" in text and "edytowane ROI: 1" in text and "8 -> 9" in text
+
+
+def test_load_roi_notes_missing_and_present(tmp_path):
+    assert mio.load_roi_notes(tmp_path) == {}
+    payload = {"description": "x", "rois": {"unassigned/P_1_L": {"report": "opis", "suggestion": "s",
+                                                                 "hints": [{"label": "#1", "z": 1, "y": 2, "x": 3}]}}}
+    (tmp_path / mio.NOTES_FILENAME).write_text(json.dumps(payload), encoding="utf-8")
+    notes = mio.load_roi_notes(tmp_path)
+    assert notes["unassigned/P_1_L"]["hints"][0]["z"] == 1
+    assert mio.roi_key({"split": "unassigned", "patient_id": "P_1", "side": "L"}) in notes

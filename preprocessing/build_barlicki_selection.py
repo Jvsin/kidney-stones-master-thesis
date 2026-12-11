@@ -1,18 +1,17 @@
 """Select one native CT series per patient of the Barlicki dataset.
 
-Reads ``datasets/barlicki/original/Kamica_nerkowa_N/<SeriesInstanceUID>/*.dcm``
-and the hospital export ``datasets/barlicki/kamica-nerkowa-BLI-*.xlsx`` (sheet
+Reads ``datasets/barlicki/00_dane_zrodlowe/dicom_pacs/Kamica_nerkowa_N/<SeriesInstanceUID>/*.dcm``
+and the hospital export ``00_dane_zrodlowe/kamica-nerkowa-BLI-*.xlsx`` (sheet
 ``Do_pobrania``; folder ``Kamica_nerkowa_N`` is row ``Lp. N``, checked by
-StudyInstanceUID), and writes:
+StudyInstanceUID), and writes to ``datasets/barlicki/01_wybor_serii_natywnej/``:
 
-* ``wlasciwe_skany/Kamica_nerkowa_N/dicom/*.dcm`` – the chosen series (hard
-  links to the original files; copies if linking fails),
-* ``wlasciwe_skany/Kamica_nerkowa_N/opis.txt`` – scan parameters, stone data
-  and report text,
+* ``Kamica_nerkowa_N/dicom/*.dcm`` – the chosen series (hard links to the
+  original files; copies if linking fails),
+* ``Kamica_nerkowa_N/opis.txt`` – scan parameters, stone data and report text,
 * ``pacjenci.xlsx`` / ``pacjenci.csv`` – one row per patient,
-* ``README.md`` – selection rules and column meanings,
+* ``README.md`` – what this step did, selection rules and column meanings.
 
-the last three directly in ``datasets/barlicki``.
+Folder layout: ``preprocessing/barlicki_paths.py``.
 
 The output contains radiology reports and lives in a directory ignored by Git.
 
@@ -30,13 +29,18 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
 import pydicom
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "datasets" / "barlicki"
-OUT_NAME = "wlasciwe_skany"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from preprocessing import barlicki_paths as paths  # noqa: E402
+
 SHEET = "Do_pobrania"
 
 AUX_DESC = re.compile(
@@ -231,17 +235,15 @@ def link_or_copy(src: Path, dst: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--dataset", type=Path, default=DATASET, help="barlicki folder: Excel export and output tables")
-    ap.add_argument("--originals", type=Path, default=None, help="Kamica_nerkowa_N folders (default: <dataset>/original)")
-    ap.add_argument("--excel", type=Path, default=None)
-    ap.add_argument("--out", type=Path, default=None, help="patient folders (default: <dataset>/wlasciwe_skany)")
+    ap.add_argument("--originals", type=Path, default=paths.ORIGINAL_DICOM, help="Kamica_nerkowa_N folders from PACS")
+    ap.add_argument("--excel", type=Path, default=None, help="default: newest kamica-nerkowa-BLI-*.xlsx in 00_dane_zrodlowe")
+    ap.add_argument("--out", type=Path, default=paths.SELECTION, help="patient folders and tables")
     ap.add_argument("--no-files", action="store_true", help="only write tables, do not link DICOM files")
     args = ap.parse_args()
-    base = args.dataset
-    ds = args.originals or base / "original"
-    excel = args.excel or sorted(base.glob("kamica-nerkowa-BLI-*.xlsx"))[-1]
-    out = args.out or base / OUT_NAME
-    out.mkdir(exist_ok=True)
+    ds = args.originals
+    excel = args.excel or paths.hospital_excel()
+    out = base = args.out
+    out.mkdir(parents=True, exist_ok=True)
 
     d = pd.read_excel(excel, SHEET)
     d["Lp."] = d["Lp."].astype(int)
@@ -279,7 +281,7 @@ def main() -> None:
             "Pacjent": folder.name, "Lp. (Excel)": n, "Lista": e["Lista"],
             "Do weryfikacji": "TAK" if any("weryfik" in x or "UWAGA" in x for x in notes) else "",
             "Uwagi do wyboru serii": "; ".join(notes),
-            "Folder DICOM": f"{OUT_NAME}/{folder.name}/dicom",
+            "Folder DICOM": f"{folder.name}/dicom",
             "StudyInstanceUID (badanie)": e["StudyInstanceUID"],
             "SeriesInstanceUID (seria)": best["SeriesInstanceUID"],
             "Nr serii": best["SeriesNumber"],
@@ -413,19 +415,26 @@ def write_readme(path: Path, df: pd.DataFrame, skipped: pd.DataFrame) -> None:
     kern = df["Kernel"].value_counts()
     ver = df[df["Do weryfikacji"] == "TAK"]
     md = [
-        "# Właściwe skany – zbiór Barlicki",
+        "# Etap 01 – wybór serii natywnej (zbiór Barlicki)",
         "",
-        "Jedna natywna (bez kontrastu) seria TK na pacjenta, gotowa do tworzenia masek kamieni.",
-        "Wygenerowano skryptem `preprocessing/build_barlicki_selection.py` – uruchom go ponownie po dograniu danych.",
+        "**Czego dotyczy:** pacjenci z PACS mają po kilka serii (topogram, raport dawki, fazy z kontrastem, "
+        "rekonstrukcje). Do masek i nauki potrzebna jest jedna natywna (bez kontrastu) seria TK na pacjenta. "
+        "Ten etap ją wybiera, odkłada jej pliki DICOM do osobnego folderu pacjenta i zbiera w jednej tabeli "
+        "parametry skanu oraz dane o złogach z opisu.",
+        "",
+        "**Wejście:** `../00_dane_zrodlowe/dicom_pacs/` (wszystkie serie) i `../00_dane_zrodlowe/kamica-nerkowa-BLI-*.xlsx`. "
+        "**Następny etap:** `../02_konwersja_nifti_ras/`. Plan całego zbioru: `../PLAN.md`.",
+        "",
+        "Wygenerowano skryptem `preprocessing/build_barlicki_selection.py` – uruchom go ponownie po dograniu danych "
+        "(`--no-files` = tylko tabele i `opis.txt`).",
         "",
         "> Zawiera opisy badań z pliku „tylko do użytku wewnętrznego”. Folder jest w `.gitignore`.",
         "",
         "## Zawartość",
         "",
-        "- `original/` – surowe foldery pobrane z PACS (wszystkie serie).",
-        "- `wlasciwe_skany/Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów: "
-        "nie zajmują dodatkowego miejsca, usunięcie tutaj nie usuwa oryginału).",
-        "- `wlasciwe_skany/Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.",
+        "- `Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów z "
+        "`../00_dane_zrodlowe/dicom_pacs/`: nie zajmują dodatkowego miejsca, usunięcie tutaj nie usuwa oryginału).",
+        "- `Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.",
         "- `pacjenci.xlsx` – arkusze `Pacjenci` (wszystko w jednej tabeli), `Serie_kandydaci` "
         "(wszystkie rozważane serie, wybrana na zielono), `Pominieci`.",
         "- `pacjenci.csv` – to samo co arkusz `Pacjenci`, bez pełnego opisu (separator `;`).",
@@ -439,6 +448,14 @@ def write_readme(path: Path, df: pd.DataFrame, skipped: pd.DataFrame) -> None:
         "- Grubość warstwy: " + ", ".join(f"{k:g} mm: {v}" for k, v in thick.items()),
         "- Kernel: " + ", ".join(f"{k}: {v}" for k, v in kern.items()),
         "- Aparaty: " + ", ".join(f"{k}: {v}" for k, v in models.items()),
+        "",
+        "## Co zostało zrobione",
+        "",
+        "1. Zgodność DICOM ↔ Excel sprawdzona przed wyborem (`../00_dane_zrodlowe/raport_zgodnosci_barlicki.md`).",
+        "2. Wybór serii regułami poniżej; seria pacjenta 134 („STD-1.25”, filtr LUNG) obejmuje tylko klatkę "
+        "piersiową – pacjent wykluczony później (krok 3 w `../PLAN.md`).",
+        "3. Ręczna walidacja w `python tools\\view_barlicki.py` (obraz + opis + liczba złogów; oceny zapisuje do "
+        "`walidacja.csv` w tym folderze): przejrzani pacjenci zgodni z opisem (2026-12-10).",
         "",
         "## Jak wybrano serię",
         "",

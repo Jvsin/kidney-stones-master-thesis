@@ -57,6 +57,9 @@ STATE_FILENAME = "manual_review_state.json"
 LOG_FILENAME = "manual_edits_log.csv"
 MANIFEST_FILENAME = "manifest.json"
 REPORT_FILENAME = "preprocessing_report.csv"
+# Opcjonalne notatki do ROI (np. opis badania i podpowiedzi, gdzie szukac kamieni),
+# generowane przez skrypty zbioru (Barlicki: tools/barlicki_roi_review.py).
+NOTES_FILENAME = "roi_notes.json"
 
 STATUSES = ("pending", "edited", "approved", "flagged")
 SPLITS = ("train", "val", "test", "unassigned")  # unassigned: Barlicki ROIs before the final split
@@ -215,6 +218,20 @@ def backup_path(root: Path, roi: dict) -> Path:
 def load_manifest(root: Path) -> dict:
     with open(Path(root) / MANIFEST_FILENAME, encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def load_roi_notes(root: Path) -> dict[str, dict]:
+    """Notatki do ROI z ``roi_notes.json`` (klucz jak ``roi_key``); pusty slownik, gdy pliku brak.
+
+    Format wpisu: ``{"report": str, "suggestion": str, "hints": [{"label", "z", "y", "x", "text"}]}``,
+    wspolrzedne ``z, y, x`` w ukladzie edytora (os ``(Z, Y, X)``). Plik jest tylko czytany.
+    """
+    path = Path(root) / NOTES_FILENAME
+    if not path.is_file():
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+    return payload.get("rois", payload)
 
 
 def load_image_xyz(root: Path, roi: dict) -> np.ndarray:

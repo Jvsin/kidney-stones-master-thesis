@@ -10,18 +10,37 @@ taka jak w ICZMP (DICOM → RAS → TotalSegmentator → ROI → maski kamieni
 półautomatycznie + ręczna korekta).
 
 Status: `[x]` zrobione, `[~]` w toku, `[ ]` do zrobienia.
-Każdy etap zapisuje wynik do osobnego folderu; pliki źródłowe nie są zmieniane.
+Każdy etap zapisuje wynik (kopię danych po danej czynności) do osobnego,
+numerowanego folderu nazwanego tą czynnością, z `README.md` – czego etap
+dotyczył i co zrobiono. Wcześniejsze etapy nie są zmieniane. Układ folderów w
+kodzie: `preprocessing/barlicki_paths.py` (wszystkie skrypty biorą ścieżki
+stamtąd). Uporządkowane 2026-12-11 (dawne nazwy w nawiasach).
+
+> **Dane pacjentów** – cały `datasets/barlicki/` jest w `.gitignore` (od
+> 2026-12-11; wcześniej część plików, w tym Excel szpitala, trafiła do gita).
+
+W katalogu głównym tylko:
+
+- `PLAN.md` – ten plik (plan, decyzje, log kroków),
+- `PACJENCI_PODSUMOWANIE.md` / `.xlsx` – każdy pacjent: status w zbiorze, nerka
+  prawa i lewa (ROI, co mówi opis, złogi z opisu, kandydaci w obrazie, priorytet
+  przeglądu, status maski), uwagi,
+- `PROBLEMY_PRZED_MASKAMI.md` – konkretne problemy do sprawdzenia przy maskach,
+  wg pacjenta i priorytetu, z opisem i czynnością do wykonania.
+
+Oba podsumowania generuje `python tools\barlicki_patient_summary.py` (po
+`tools\barlicki_roi_review.py`); uruchamiać ponownie po każdej zmianie.
 
 | Etap | Folder | Skrypt |
 |---|---|---|
-| 0. surowe dane z PACS | `original/` | – |
-| 0. wybór serii natywnej | `wlasciwe_skany/` + `pacjenci.xlsx` | `preprocessing/build_barlicki_selection.py` |
-| 1. NIfTI w RAS | `preprocessed_ras/` | `preprocessing/preprocess_barlicki_orientation.py` |
-| 2. podział pacjentów (tymczasowy) | `patient_splits.json` | `tools/split_barlicki.py` |
-| 3. maski nerek | `totalseg/` | `preprocessing/run_totalseg_barlicki.py` |
-| 4. resampling + ROI nerek | `preprocessed_roi/` | `preprocessing/preprocess_barlicki_roi.py` |
-| 5. maski kamieni | `preprocessed_roi/` (maski) | `scripts/mask_editor.py` |
-| 6. ostateczny podział | `patient_splits.json` | `tools/split_barlicki.py` (do rozbudowy) |
+| 00. dane źródłowe (PACS, Excel szpitala, raport zgodności) | `00_dane_zrodlowe/` (`original/` → `dicom_pacs/`) | – |
+| 01. wybór serii natywnej (krok 0) | `01_wybor_serii_natywnej/` (`wlasciwe_skany/` + `pacjenci.xlsx`) | `preprocessing/build_barlicki_selection.py` |
+| 02. NIfTI w RAS (krok 1) | `02_konwersja_nifti_ras/` (`preprocessed_ras/`) | `preprocessing/preprocess_barlicki_orientation.py` |
+| podział pacjentów – tymczasowy (krok 2) | `podzial_wstepny/patient_splits.json` | `tools/split_barlicki.py` |
+| 03. maski nerek (krok 3) | `03_segmentacja_nerek_totalseg/` (`totalseg/`) | `preprocessing/run_totalseg_barlicki.py` |
+| 04. resampling + ROI nerek (krok 4, 5.1) | `04_wycinanie_roi_nerek/` (`preprocessed_roi/`) | `preprocessing/preprocess_barlicki_roi.py`, `tools/barlicki_roi_review.py` |
+| 05. maski kamieni (krok 5) | `05_maski_kamieni/` – kopia ROI z 04 + maski | `preprocessing/propose_barlicki_stone_masks.py`, `scripts/mask_editor.py` |
+| 06. ostateczny podział i zbiór dla modeli (kroki 6–7) | `06_zbior_koncowy/` | `tools/split_barlicki.py`, `preprocessing/export_barlicki_final.py` |
 
 ---
 
@@ -51,7 +70,7 @@ wyników – błędy modelu u tych pacjentów mogą wynikać z danych.
 | 92 | prawa nerka blisko granicy skanu w osi Z (margines ROI 10 zamiast 16 warstw) | zostaje; nerka w całości |
 | 207 | 0,5% wokseli ROI L spoza pola skanu (−3024 HU) | zostaje |
 | 34 | lewa nerka mała, marska (22 ml; opis 60×30×25 mm) | zostaje |
-| 79 | opis: „nerka prawa … złóg 13×10 mm w dolnym kielichu”, a w obrazie złóg ~11 mm (1532 HU) w dolnym biegunie **lewej** nerki, w prawej brak; orientacja sprawdzona (wątroba) | zostaje; **prawdopodobnie pomyłka strony w opisie** – potwierdzić w viewerze, maska wg obrazu |
+| 79 | opis: „nerka prawa … złóg 13×10 mm w dolnym kielichu”, a w obrazie złóg ~11 mm (1532 HU) w dolnym biegunie **lewej** nerki, w prawej brak; orientacja sprawdzona (wątroba) | zostaje; **pomyłka strony w opisie – opis stosujemy do nerki lewej** (decyzja 2026-12-11, `REPORT_SIDE_SWAPPED` w `tools/barlicki_roi_review.py`) |
 | 78, 81, 128 | złóg w moczowodzie (78: środkowa część P; 81: L, 4–5 cm od miedniczki; 128: L, 4 cm od pęcherza) – poza ROI nerek; flagi Excela = 0 | zostają; `stones_outside_kidney_rois` w manifeście ROI |
 | 13 | w prawej nerce cewnik (~4000 mm³, 2000 HU) – przy maskach nie oznaczać jako kamień | zostaje |
 | 75 | Excel: wiek −63 (DICOM: 36 l.) | tylko metadane |
@@ -66,11 +85,11 @@ TotalSegmentatora dla pozostałych pacjentów).
 
 ## Krok 0. Wybór serii i walidacja – `[x]`
 
-- Raport zgodności DICOM ↔ Excel: `raport_zgodnosci_barlicki.md`.
+- Raport zgodności DICOM ↔ Excel: `00_dane_zrodlowe/raport_zgodnosci_barlicki.md`.
 - 210 folderów, 9 bez obrazów CT (28, 30, 40, 140, 143, 146, 167, 183, 199) →
-  **201 pacjentów** z serią natywną w `wlasciwe_skany/` (twarde dowiązania).
-- Opis każdego pacjenta: `wlasciwe_skany/Kamica_nerkowa_N/opis.txt`, tabela
-  `pacjenci.xlsx` / `pacjenci.csv`, kolumny opisane w `README.md`.
+  **201 pacjentów** z serią natywną w `01_wybor_serii_natywnej/` (twarde dowiązania).
+- Opis każdego pacjenta: `01_wybor_serii_natywnej/Kamica_nerkowa_N/opis.txt`, tabela
+  `01_wybor_serii_natywnej/pacjenci.xlsx` / `.csv`, kolumny opisane w jego `README.md`.
 - Ręczna walidacja w `tools/view_barlicki.py` (oceny w `walidacja.csv`):
   przejrzani pacjenci zgodni z opisem (2026-12-10).
 - DICOM-y są skompresowane bezstratnie (JPEG Lossless) – potrzebne
@@ -83,8 +102,8 @@ python preprocessing\preprocess_barlicki_orientation.py            # wszyscy, 6 
 python preprocessing\preprocess_barlicki_orientation.py --patient 5 180 --overwrite
 ```
 
-- Wynik: `preprocessed_ras/Kamica_nerkowa_N/Kamica_nerkowa_N_image.nii.gz`
-  (HU, `int16`) i `preprocessed_ras/manifest.json`.
+- Wynik: `02_konwersja_nifti_ras/Kamica_nerkowa_N/Kamica_nerkowa_N_image.nii.gz`
+  (HU, `int16`) i `02_konwersja_nifti_ras/manifest.json`.
 - Ten sam kod co ICZMP (`build_volume`, `reorient_volume` z
   `preprocess_iczmp_orientation.py`): slice'y sortowane po pozycji wzdłuż
   normalnej, **indeks z rośnie od stóp do głowy** niezależnie od
@@ -129,7 +148,7 @@ kontrola pikseli z DICOM bez zmian. Kod ICZMP nie został zmieniony.
 > do kolejności pracy (TotalSegmentator najpierw dla `test`).
 
 ```powershell
-python tools\split_barlicki.py            # seed 42 -> patient_splits.json
+python tools\split_barlicki.py            # seed 42 -> podzial_wstepny/patient_splits.json
 ```
 
 - Podział **według pacjenta** (201 unikalnych PatientID; eksport szpitala
@@ -198,9 +217,9 @@ wszyscy z LightSpeed VCT (2010–2018, starsza generacja).
 .\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py                # pozostali
 ```
 
-- Wejście: `preprocessed_ras/manifest.json`; wynik:
-  `totalseg/Kamica_nerkowa_N/Kamica_nerkowa_N_totalseg.nii.gz` (ta sama siatka
-  RAS co obraz) i `totalseg/summary.json` (objętości nerek i pęcherza,
+- Wejście: `02_konwersja_nifti_ras/manifest.json`; wynik:
+  `03_segmentacja_nerek_totalseg/Kamica_nerkowa_N/Kamica_nerkowa_N_totalseg.nii.gz` (ta sama siatka
+  RAS co obraz) i `03_segmentacja_nerek_totalseg/summary.json` (objętości nerek i pęcherza,
   ostrzeżenia, gdy nerki brak albo ma < 20 ml lub > 400 ml).
 - Etykiety (`--ml`, zadanie `total`): nerka prawa = 2, lewa = 3, pęcherz = 21.
 - Przerwany przebieg można wznowić – gotowi pacjenci są pomijani.
@@ -225,7 +244,7 @@ wszyscy z LightSpeed VCT (2010–2018, starsza generacja).
     cewnikiem”), silna skolioza; maska poprawna, asymetria prawdziwa.
 
 Przegląd masek i ramek ROI (ROI jak w kroku 4: największa spójna część
-nerki, nerki ≤ 15 ml bez ROI; ręczne ROI → `roi_overrides.json`):
+nerki, nerki ≤ 15 ml bez ROI; ręczne ROI → `03_segmentacja_nerek_totalseg/roi_overrides.json`):
 
 ```powershell
 python tools\view_totalseg_barlicki.py 31
@@ -247,7 +266,7 @@ python tools\view_totalseg_barlicki.py 31
 - Łącznie 4,6 h (mediana 81 s / pacjent). **ROI do wycięcia w kroku 4: 397**
   (197 pacjentów × 2 nerki + 49, 152, 189 po jednej; 134 wykluczony).
 - Pełne podsumowanie kroku i opis zawartości folderu:
-  **`totalseg/PODSUMOWANIE.md`**.
+  **`03_segmentacja_nerek_totalseg/README.md`**.
 
 ## Krok 4. Resampling i ROI nerek – `[x]`
 
@@ -262,7 +281,7 @@ python preprocessing\preprocess_barlicki_roi.py --update --patient 11   # po rę
   maska nerki przez SDT w przestrzeni indeksów, ROI = ramka największej
   spójnej części nerki + margines **(27, 27, 16) wokseli** (~2 cm),
   nerki ≤ 15 ml bez ROI. Strona z etykiet TotalSegmentatora (2 = P, 3 = L).
-- Wynik w `preprocessed_roi/`:
+- Wynik w `04_wycinanie_roi_nerek/`:
   - `unassigned/Kamica_nerkowa_N_{R,L}_img.npy` (HU, `int16`) i `_mask.npy`
     (`uint8`: 2 = nerka, kamieni jeszcze brak), osie X, Y, Z jak w chinese – 2,8 GB,
   - `debug_nifti/` – te same ROI jako NIfTI z poprawnym affine (1,5 GB),
@@ -270,7 +289,7 @@ python preprocessing\preprocess_barlicki_roi.py --update --patient 11   # po rę
 - **Wszystkie ROI w `unassigned/`** – podział jest tymczasowy (krok 6), a
   ścieżki plików i klucze przeglądu w `mask_editor` nie mogą od niego
   zależeć. Podział nałoży się w kroku 6 w manifeście treningowym.
-  `scripts/mask_editor.py --root datasets\barlicki\preprocessed_roi --split all`
+  `scripts/mask_editor.py --root datasets\barlicki\04_wycinanie_roi_nerek --split all`
   (do podsumowania `--summary` dodano wiersz `unassigned` w
   `scripts/mask_editor_io.py`; testy repozytorium: 110 passed).
 
@@ -296,7 +315,7 @@ python preprocessing\preprocess_barlicki_roi.py --update --patient 11   # po rę
 ### Przegląd ROI i kandydaci na złogi (2026-12-11)
 
 ```powershell
-python tools\barlicki_roi_review.py           # -> preprocessed_roi/review_candidates.csv, review_summary.md (~45 s)
+python tools\barlicki_roi_review.py           # -> 04_wycinanie_roi_nerek/review_candidates.csv, review_summary.md, roi_notes.json (~45 s)
 python tools\view_roi_barlicki.py --review     # tylko ROI do przejrzenia, wg priorytetu
 python tools\view_roi_barlicki.py 79L          # konkretne ROI
 ```
@@ -315,35 +334,134 @@ python tools\view_roi_barlicki.py 79L          # konkretne ROI
 - Ograniczenie: złogi ≤ 3–4 mm w warstwach 2,5 mm po interpolacji mają często
   < 150 HU – próg półautomatyczny trzeba będzie obniżyć albo dorysować ręcznie.
 
-**ROI do przejrzenia: 84 (57 pacjentów)** – pełna lista z powodami:
-`preprocessed_roi/review_summary.md`.
+**ROI do przejrzenia: 84 (56 pacjentów)** – P1: 25, P2: 11, P3: 20, P4–5: 28.
+Pełna lista wg pacjenta, z fragmentem opisu i czynnością do wykonania:
+**`PROBLEMY_PRZED_MASKAMI.md`** (tabela: `04_wycinanie_roi_nerek/review_summary.md`).
 
-| Grupa | ROI |
-|---|---|
-| ognisko po przeciwnej stronie niż w opisie | 79 L (**złóg ~11 mm w lewej nerce, opis: prawa 13 mm** – prawdopodobnie pomyłka strony w opisie), 102 R (zwapnienia w torbieli P), 13 R (cewnik), 91 R, 206 L (złogi obustronnie) |
-| opis: złóg po tej stronie, brak kandydata | 5 R, 15 L, 17 L, 22 L, 47 L, 65 R, 73 R, 76 R, 78 R, 79 R, 81 L, 115 R, 125 R, 128 L, 135 L, 145 L, 148 L, 155 R, 165 R, 182 L, 191 L, 196 L/R – głównie złogi 1,5–4 mm (za blade) i złogi w UPJ/moczowodzie |
-| złóg w połączeniu miedniczkowo-moczowodowym / moczowodzie | 27, 29, 43 R, 51 R, 56 L, 73 R, 76 R, 78 R, 81 L, 128 L, 144 L, 189 L |
-| złóg poza nerkami (poza ROI) | 51, 78, 81, 119, 128 |
-| ROI ucięte granicą skanu | 31 R, 91 R, 92 R |
-| strona „bez kamicy”, a jest kandydat | 55 L, 132 L |
-| dużo kandydatów (≥ 8) | 9, 34 L, 35 L, 67 L, 75 L, 91 R, 121 R, 123, 157 R, 169 R |
-| niepewny opis | 12, 27, 35, 47, 61, 64, 109, 144, 152, 163, 175 |
+Poprawka 2026-12-11: strona złogu w opisie – fragment zdania bez strony
+dziedziczy stronę całego zdania (`patient_report_sides`). Dotyczy 24 pacjentów,
+np. 206 („…nerki lewej złóg 11 mm // …nerki prawej dwa złogi 1 mm” – obustronna,
+zniknął fałszywy alarm „pomyłka strony” dla 206 L), 13 (złóg 5 mm w nerce prawej z
+cewnikiem – 13 R już nie P1), 11 L i 102 R (strona „bez kamicy” z ogniskiem →
+P3/P1), 135 (złóg 2 mm bez strony – do sprawdzenia obie nerki).
 
-## Krok 5. Maski kamieni (półautomatycznie) – `[ ]`
+## Krok 5. Maski kamieni (półautomatycznie) – `[~]` PLAN
 
-- Propozycja maski: próg HU w obrębie maski nerki z TotalSegmentatora
-  (i/lub predykcja modelu z chinese), potem korekta w `scripts/mask_editor.py`.
-- Maski dla **wszystkich** ROI, z jednakową starannością (podział zapada
-  dopiero w kroku 6, więc nie wiadomo jeszcze, kto będzie w teście).
+### Cel – jak ma wyglądać gotowy zbiór (jak `chinese/preprocessed_roi_sdt`)
+
+```
+datasets/barlicki/06_zbior_koncowy/
+├── main/                                     ← schemat (a) 70/15/15
+│   ├── train/ val/ test/                         ← Kamica_nerkowa_N_{L,R}_img.npy  (int16, HU, osie X,Y,Z)
+│   │                                            Kamica_nerkowa_N_{L,R}_mask.npy (uint8: 0 tło, 1 kamień, 2 nerka)
+│   ├── manifest.json                         ← target_spacing_mm (0.75, 0.75, 1.25), margin_voxels, …,
+│   │                                            rois: split, patient_id, side, image_npy, mask_npy, roi_shape,
+│   │                                            has_stone, stone_voxels_in_roi (+ scanner, rozmiar z maski)
+│   ├── manifest_test_extra.json              ← 6 pacjentów z serią 5 mm (split "test", osobna ocena)
+│   └── preprocessing_report.csv
+├── scanner_lightspeed/                       ← schemat (b), ten sam układ
+├── patient_splits.json                       ← ostateczny podział (krok 6)
+└── README.md
+```
+
+- Pliki `.npy` – **kopie** z `05_maski_kamieni/unassigned` (nie twarde dowiązania:
+  edytor zapisuje maski atomowo, więc dowiązanie by się rozłączyło).
+- Manifest musi przejść `src.data.preprocessing.load_manifest` (spacing, splity
+  tylko train/val/test, brak przecieku pacjentów) i dać się wczytać datasetom
+  3D i 2.5D. Statystyki normalizacji (`norm_stats_zscore_global_train.json`)
+  liczy kod treningowy z `train` – nie tworzymy ich ręcznie.
+
+### 5.1 Przygotowanie do rysowania – `[x]` (2026-12-11)
+
+- ROI w `04_wycinanie_roi_nerek/unassigned` (krok 4); maski mają na razie tylko nerkę (2) –
+  sprawdzone: etykiety we wszystkich maskach = {0, 2}.
+- `tools/barlicki_roi_review.py` → `review_summary.md` (84 ROI do przejrzenia)
+  i **`roi_notes.json`** – dla każdego ROI pełny opis, co opis mówi o tej stronie
+  (lokalizacja → zakres Z: kielich górny/środkowy/dolny = górna/środkowa/dolna
+  1/3 nerki, miedniczka = środek), kandydaci w obrazie z położeniem Z, Y, X
+  i zgodnością z opisem, uwagi z przeglądu.
+- **`scripts/mask_editor.py` pokazuje te notatki** (sekcja „Opis i podpowiedzi”,
+  warstwa „Podpowiedzi” z numerami na obrazie, **G** = skok do następnej
+  podpowiedzi). Bez `roi_notes.json` edytor działa jak dotąd (chinese, ICZMP).
+- Korekta opisu: **79 – opis stosujemy do nerki lewej** (`REPORT_SIDE_SWAPPED`).
+
+### 5.2 Propozycje masek – `[ ]` (do decyzji)
+
+Skrypt `preprocessing/propose_barlicki_stone_masks.py`:
+
+- **kopiuje** `04_wycinanie_roi_nerek/` (bez `debug_nifti/`) do nowego folderu
+  `05_maski_kamieni/` (+ `README.md`) i tylko tam zapisuje maski – etap 04 zostaje
+  nietknięty (ROI z samą nerką);
+- przed zmianą kopia maski z samą nerką do
+  `05_maski_kamieni/masks_backup_sdt/unassigned/` – ten sam mechanizm co edytor,
+  więc „Revert” w edytorze wraca do maski bez kamieni;
+- etykieta 1 = woksele **≥ 130 HU** (próg z chinese: 91% wokseli kamieni > 130 HU,
+  domyślny próg edytora) w ogniskach ze szczytem ≥ 200 HU, w otoczce nerki + 5 mm,
+  bez żeber (jak kandydaci z 5.1);
+- propozycja tylko tam, gdzie opis mówi o złogu po tej stronie albo nie mówi nic;
+  po stronie „bez kamicy” – tylko podpowiedź, maska pusta; znane nie-kamienie
+  pomijane (13 P – cewnik);
+- `manifest.json` (`has_stone`, `stone_voxels_in_roi`) aktualizowany; status
+  przeglądu zostaje `pending` – propozycja **nie jest** zatwierdzeniem.
+
+### 5.3 Ręczny przegląd w edytorze – `[ ]`
+
+```powershell
+.venv\Scripts\python scripts\mask_editor.py --root datasets\barlicki\05_maski_kamieni --split all --sort patient
+```
+
+- Kolejność: najpierw 84 ROI z `PROBLEMY_PRZED_MASKAMI.md` (priorytet 1 → 5), potem reszta.
+- Postęp widać w `PACJENCI_PODSUMOWANIE.md` (kolumna „maska kamieni”) po
+  `python tools\barlicki_patient_summary.py`.
+- Każde ROI kończy się statusem: **Shift+A** `approved` (propozycja dobra / pusta
+  nerka), **Ctrl+S** `edited` (poprawione), **Shift+F** `flagged` + notatka (wątpliwe).
+- Zasady (jak w ICZMP, `iczmp/MASKI_INSTRUKCJA.md`):
+  1. zaznaczać **każdy kamień widoczny w ROI**, także w UPJ / moczowodzie, jeśli
+     mieści się w ramce – niezaznaczony kamień liczyłby się jako fałszywy alarm;
+  2. kamieni poza ROI (51, 78, 81, 119, 128) nie da się zaznaczyć – zostają w manifeście;
+  3. nie zaznaczać: zwapnień naczyń, flebolitów, zwapnień w torbielach, kości,
+     cewników (13 P);
+  4. małe złogi (≤ 3 mm, po interpolacji 120–250 HU): okno „Kamienie”, Smart Seed
+     z progiem ~120–150 HU; pędzel, gdy seed łapie za dużo;
+  5. niepewne (11 pacjentów z niepewnym opisem i inne) – zaznaczyć wg najlepszej
+     oceny + Shift+F z notatką „kamień?” / „zwapnienie – hard negative”.
+- Szacunek: ~400 ROI × 1–2 min ≈ 7–12 h pracy; postęp: `mask_editor.py --summary`.
+
+### 5.4 Kontrola jakości masek – `[ ]`
+
+Skrypt kontrolny (do napisania) po przeglądzie:
+
+- brak ROI `pending`; lista `flagged` z notatkami do decyzji;
+- etykiety tylko {0, 1, 2}; nerka (2) niezmieniona względem kopii w `masks_backup_sdt`;
+- statystyki HU kamieni (średnia, % > 130 HU) obok chinese – wyłapanie
+  zaznaczeń tkanki miękkiej;
+- zgodność z opisem: strona kamienia i największy wymiar z maski vs opis / Excel –
+  rozbieżności do drugiego spojrzenia;
+- `has_stone` / `stone_voxels_in_roi` w manifeście zgodne z maskami.
 
 ## Krok 6. Ostateczny podział pacjentów – `[ ]`
 
 - Nadal **według pacjenta** – obie nerki pacjenta zawsze w tym samym splicie.
-- Stratyfikacja: kamica jednostronna / obustronna (z masek) × wielkość
-  największego kamienia z maski (small / medium / large w mm³, progi jak
-  chinese: 28 i 315 mm³) × tomograf.
-- Bez zmian: wykluczony 134, `test_extra` (5 mm), niepewni → `test` (albo decyzja po
-  maskach: kamień / trudny negatyw), oba schematy (`main` 70/15/15 i
-  `scanner_lightspeed`).
-- Raportować liczbę ROI z kamieniem i bez w każdym splicie (jak tabela
-  „Dane” w `docs/nauka_modeli.md`).
+- Stratyfikacja z masek: kamica jednostronna / obustronna × wielkość
+  największego kamienia (`none` / `small` / `medium` / `large`, progi jak chinese:
+  28 i 315 mm³; `none` = brak kamienia w ROI, np. tylko w moczowodzie) × tomograf.
+- Bez zmian: wykluczony 134, `test_extra` (5 mm), oba schematy (`main` 70/15/15
+  i `scanner_lightspeed`). Niepewni: decyzja po maskach – pewne kamienie wracają
+  do zwykłej stratyfikacji, wątpliwe zostają w `test` jako osobna grupa w raporcie.
+- `tools/split_barlicki.py` rozbudować o odczyt masek z `05_maski_kamieni/`;
+  wynik: `06_zbior_koncowy/patient_splits.json` (`podzial_wstepny/` zostaje jako
+  historia); tabela ROI z kamieniem / bez w każdym splicie (jak „Dane” w
+  `docs/nauka_modeli.md`).
+
+## Krok 7. Eksport zbioru końcowego – `[ ]`
+
+Skrypt `preprocessing/export_barlicki_final.py`:
+
+- dla każdego schematu (`06_zbior_koncowy/main/`, `06_zbior_koncowy/scanner_lightspeed/`):
+  kopie `.npy` z `05_maski_kamieni/unassigned/` do `train/ val/ test/`, `manifest.json`
+  w formacie chinese, `manifest_test_extra.json`, `preprocessing_report.csv`;
+- weryfikacja: `load_manifest` (spacing, splity, przeciek), utworzenie
+  datasetów 3D i 2.5D i pobranie próbek, porównanie dtype / osi / etykiet
+  z chinese, testy repozytorium;
+- opis zbioru (tabela splitów, aparaty, wielkości kamieni) do pracy –
+  `06_zbior_koncowy/README.md`.

@@ -19,7 +19,9 @@ Patient groups (the same in both schemes):
 
 The size class from the Excel export is used because stone masks do not exist
 yet; it can be replaced by the mask volume (as in the Chinese split) later.
-Each patient entry carries the image path relative to the manifest.
+Each patient entry carries the image path relative to the manifest. Output:
+``datasets/barlicki/podzial_wstepny/patient_splits.json`` (provisional: the
+final split is made from the stone masks, PLAN.md step 6).
 """
 
 import argparse
@@ -36,12 +38,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from preprocessing import barlicki_paths as paths  # noqa: E402
+from preprocessing.dataset_paths import portable_path  # noqa: E402
 from tools.split_chinese import _largest_remainder_counts  # noqa: E402
 
-DATASET = ROOT / "datasets" / "barlicki"
-DEFAULT_TABLE = DATASET / "pacjenci.xlsx"
-DEFAULT_RAS_MANIFEST = DATASET / "preprocessed_ras" / "manifest.json"
-DEFAULT_OUTPUT = DATASET / "patient_splits.json"
+DEFAULT_TABLE = paths.PATIENT_TABLE
+DEFAULT_RAS_MANIFEST = paths.RAS_MANIFEST
+DEFAULT_OUTPUT = paths.SPLITS
 SIZE_CLASSES = ("<5 mm", "5–9 mm", "10–19 mm", "≥20 mm lub odlewowa")
 SIZE_KEYS = {"<5 mm": "lt5", "5–9 mm": "5_9", "10–19 mm": "10_19", "≥20 mm lub odlewowa": "ge20_or_staghorn"}
 SCANNERS = ("Revolution CT", "Optima CT540", "LightSpeed VCT")
@@ -105,7 +108,7 @@ def load_patients(table: Path, ras_manifest: Path, output: Path) -> list[dict[st
         n = patient_number(pid)
         patients.append({
             "patient_id": pid,
-            "image": Path(*Path(image).relative_to(output.parent.resolve()).parts).as_posix(),
+            "image": portable_path(image, output.parent),
             "scanner": scanner_name(r["Model aparatu"]),
             "size_class": SIZE_KEYS[r["Przedział wielkości"]],
             "size_class_label": r["Przedział wielkości"],

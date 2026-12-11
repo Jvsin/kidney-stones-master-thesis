@@ -1,8 +1,8 @@
 """Stone candidates in the Barlicki kidney ROIs and a list of ROIs worth reviewing.
 
-    python tools/barlicki_roi_review.py          # -> preprocessed_roi/review_candidates.csv + review_summary.md
+    python tools/barlicki_roi_review.py   # -> 04_wycinanie_roi_nerek/review_candidates.csv, review_summary.md, roi_notes.json
 
-For every ROI of ``preprocessed_roi/manifest.json`` the script finds bright
+For every ROI of ``04_wycinanie_roi_nerek/manifest.json`` the script finds bright
 foci that may be stones: voxels >= 150 HU inside the per-slice convex hull of
 the kidney mask widened by 5 mm, grouped into 26-connected components with
 peak >= 200 HU. TotalSegmentator leaves the renal sinus / pelvis outside the
@@ -38,9 +38,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from preprocessing.preprocess_barlicki_roi import STONES_OUTSIDE_KIDNEYS  # noqa: E402
+from preprocessing import barlicki_paths as paths  # noqa: E402
 from tools.split_barlicki import UNCERTAIN_PATIENTS  # noqa: E402
 
-DATASET = ROOT / "datasets" / "barlicki"
 SPACING = (0.75, 0.75, 1.25)
 VOXEL_MM3 = float(np.prod(SPACING))
 CANDIDATE_HU = 150.0
@@ -48,6 +48,13 @@ CANDIDATE_PEAK_HU = 200.0
 SEARCH_MARGIN_MM = 5.0
 BONE_MIN_EXTENT_MM = 15.0
 LABEL_KIDNEY = 2
+
+# Reports whose side is wrong (stone seen in the other kidney); the report text is
+# applied to the opposite side. Decisions of the user, see PLAN.md.
+REPORT_SIDE_SWAPPED = {
+    79: "opis: nerka prawa, złóg 13x10 mm w dolnym kielichu; w obrazie złóg ~11 mm w dolnym biegunie "
+        "nerki lewej - opis stosujemy do nerki lewej (decyzja 2026-12-11)",
+}
 
 # Short notes from the table "Pacjenci szczególni" in datasets/barlicki/PLAN.md.
 SPECIAL_NOTES = {
@@ -191,11 +198,14 @@ def patient_reasons(rois: list[dict], comps: dict[str, list[dict]], row: pd.Seri
     largest = {side: (c[0]["volume_mm3"] if c else 0.0) for side, c in comps.items()}
     if row is not None:
         sentences = row.get("Zdania o złogach (z opisu)")
-        sides = report_sides(sentences)
+        sides = patient_report_sides(sentences, n in REPORT_SIDE_SWAPPED)
+        flags = {"L": row.get("Lewa") == 1 or row.get("Obustronnie") == 1,
+                 "R": row.get("Prawa") == 1 or row.get("Obustronnie") == 1}
+        if n in REPORT_SIDE_SWAPPED:
+            swap = {"L": "R", "R": "L"}
+            flags = {swap[s]: on for s, on in flags.items()}
         expected, source = sides["stone"], "opis"
         if not expected:
-            flags = {"L": row.get("Lewa") == 1 or row.get("Obustronnie") == 1,
-                     "R": row.get("Prawa") == 1 or row.get("Obustronnie") == 1}
             expected, source = {s for s, on in flags.items() if on}, "flaga Excela"
         for side in out:
             if side in expected and not comps[side]:
@@ -230,31 +240,180 @@ def patient_reasons(rois: list[dict], comps: dict[str, list[dict]], row: pd.Seri
             add(side, 4, "pacjent szczególny: " + SPECIAL_NOTES[n])
         if pid in STONES_OUTSIDE_KIDNEYS:
             add(side, 4, "złóg poza nerkami: " + STONES_OUTSIDE_KIDNEYS[pid])
+        if n in REPORT_SIDE_SWAPPED:
+            add(side, 4, "strona w opisie poprawiona: " + REPORT_SIDE_SWAPPED[n])
     return out
 
 
-def load_table(dataset: Path) -> pd.DataFrame:
-    return pd.read_excel(dataset / "pacjenci.xlsx", sheet_name="Pacjenci").set_index("Pacjent")
+LOCATIONS = (
+    ("górna", re.compile(r"g[óo]rn\w*|biegun\w* g[óo]rn", re.I), "kielich / biegun górny"),
+    ("środkowa", re.compile(r"[śs]rodkow\w*", re.I), "kielich środkowy"),
+    ("dolna", re.compile(r"doln\w*", re.I), "kielich / biegun dolny"),
+)
+PELVIS = re.compile(r"miedniczk|\bUKM\b|ukm|wn[ęe]k|zatok|pole centraln|polu centraln", re.I)
+STAGHORN = re.compile(r"odlew", re.I)
+SIDE_NAME = {"L": "lewa", "R": "prawa"}
 
 
-def _roi_candidates(task: tuple[str, dict]) -> tuple[str, list[dict]]:
+def side_findings(sentences: str, side: str, swapped: bool) -> dict[str, list]:
+    """Report clauses about stones on one side (positive and negated), side inherited from the sentence."""
+    swap = {"L": "R", "R": "L"} if swapped else {"L": "L", "R": "R"}
+    found = {"stone": [], "free": []}
+    for sentence in str(sentences or "").splitlines():
+        if HISTORY.search(sentence):
+            continue
+        sentence_sides = ({"L", "R"} if BOTH.search(sentence) else set()) | \
+                         ({"L"} if LEFT.search(sentence) else set()) | ({"R"} if RIGHT.search(sentence) else set())
+        for clause in re.split(r",(?!\d)|;|\s-\s", sentence):
+            if not STONE.search(clause):
+                continue
+            own = ({"L", "R"} if BOTH.search(clause) else set()) | \
+                  ({"L"} if LEFT.search(clause) else set()) | ({"R"} if RIGHT.search(clause) else set())
+            sides = {swap[s] for s in (own or sentence_sides)}
+            if side in sides or not sides:
+                kind = "free" if NEGATION.search(clause) else "stone"
+                found[kind].append((clause.strip(), bool(sides)))
+    return found
+
+
+def patient_report_sides(sentences: str, swapped: bool = False) -> dict[str, set]:
+    """Sides with stones and stone-free sides; a clause without a side takes the side of its sentence.
+
+    "Nerka prawa z cewnikiem, w kielichu dolnym złóg ok. 5 mm." is a right-sided
+    stone although the clause with the stone does not name the side
+    (``report_sides`` reads clauses alone and missed such stones).
+    """
+    sides = {"stone": set(), "free": set()}
+    for side in ("L", "R"):
+        found = side_findings(sentences, side, swapped)
+        if any(known for _, known in found["stone"]):
+            sides["stone"].add(side)
+        elif any(known for _, known in found["free"]):
+            sides["free"].add(side)
+    return sides
+
+
+def build_note(roi: dict, comps: list[dict], thirds: dict, row: pd.Series | None, reasons: list[str]) -> dict:
+    """Full report, a suggestion where to look and hint points for scripts/mask_editor.py."""
+    from preprocessing.build_barlicki_selection import stone_sizes
+
+    side = roi["side"]
+    n = patient_number(roi["patient_id"])
+    lines = [f"**{roi['patient_id']} – nerka {SIDE_NAME[side]}** (ROI {side})"]
+    report = ""
+    wanted_thirds: set[str] = set()
+    expected = None
+    if row is not None:
+        report = str(row.get("Opis") or "")
+        swapped = n in REPORT_SIDE_SWAPPED
+        if swapped:
+            lines.append("**Strona w opisie poprawiona:** " + REPORT_SIDE_SWAPPED[n])
+        finds = side_findings(row.get("Zdania o złogach (z opisu)"), side, swapped)
+        positive = [c for c, known in finds["stone"] if known]
+        unknown = [c for c, known in finds["stone"] if not known]
+        if positive:
+            expected = True
+            lines.append(f"**Opis – złogi po tej stronie ({len(positive)}):**")
+            for clause in positive:
+                sizes = stone_sizes(clause)
+                where = [label for name, rx, label in LOCATIONS if rx.search(clause)]
+                wanted_thirds |= {name for name, rx, _ in LOCATIONS if rx.search(clause)}
+                extra = []
+                if PELVIS.search(clause):
+                    extra.append("miedniczka / wnęka – środek nerki od strony przyśrodkowej")
+                    wanted_thirds.add("środkowa")
+                if STAGHORN.search(clause):
+                    extra.append("kamica odlewowa – złóg wypełnia kielichy i miedniczkę")
+                if URETER.search(clause):
+                    extra.append("moczowód / UPJ – przyśrodkowo, poniżej miedniczki; może być na krawędzi lub poza ROI")
+                tag = "; ".join(where + extra + ([f"wymiary {', '.join(sizes)} mm"] if sizes else []))
+                lines.append(f"  • „{clause}”" + (f"  → {tag}" if tag else ""))
+        elif [c for c, known in finds["free"] if known]:
+            expected = False
+            lines.append("**Opis – ta strona bez kamicy:** " + "; ".join(f"„{c}”" for c, k in finds["free"] if k)
+                         + " → oczekiwana pusta nerka (Shift+A), chyba że w obrazie jest pewny złóg.")
+        else:
+            lines.append("**Opis nie mówi wprost o tej stronie.**")
+        if unknown:
+            lines.append("Zdania o złogach bez strony: " + "; ".join(f"„{c}”" for c in unknown[:3]))
+        flags = [f for f in ("Lewa", "Prawa", "Obustronnie", "Mnogie", "Odlewowa", "Kielich", "Miedniczka")
+                 if row.get(f) == 1]
+        size = row.get("Największy złóg mm")
+        lines.append(f"Excel: największy złóg {'-' if pd.isna(size) else f'{size:g} mm'}, flagi: {', '.join(flags) or '-'} "
+                     "(flagi bywają błędne)")
+    if wanted_thirds and thirds:
+        zr = ", ".join(f"{name} 1/3: Z {thirds[name]['z'][0]}–{thirds[name]['z'][1]}"
+                       for name in ("górna", "środkowa", "dolna") if name in wanted_thirds and name in thirds)
+        lines.append(f"**Gdzie szukać:** {zr}")
+    hints = []
+    if comps:
+        lines.append(f"**Kandydaci w obrazie** (≥ {CANDIDATE_HU:g} HU, szczyt ≥ {CANDIDATE_PEAK_HU:g} HU): {len(comps)}")
+        for i, c in enumerate(comps[:8], start=1):
+            x, y, z = c["centroid"]
+            third = next((name for name, th in thirds.items() if th["z"][0] <= z <= th["z"][1]), "poza nerką")
+            match = " ✔ zgodne z opisem" if third in wanted_thirds else ""
+            text = f"{c['volume_mm3']:g} mm³, ~{c['max_extent_mm']:g} mm, {c['peak_hu']} HU, {third} 1/3{match}"
+            hints.append({"label": f"#{i}", "z": int(z), "y": int(y), "x": int(x), "text": text})
+            lines.append(f"  #{i}: Z {z}, Y {y}, X {x} – {text}")
+        if len(comps) > 8:
+            lines.append(f"  … i {len(comps) - 8} mniejszych (J po zaznaczeniu, okno „Kamienie”)")
+        if expected is False:
+            lines.append("Opis: bez kamicy – kandydaci mogą być zwapnieniami (naczynia, torbiel); zaznacz tylko pewne złogi.")
+    else:
+        lines.append("**Brak kandydata w obrazie.**")
+        if expected:
+            lines.append("Złóg z opisu może być mały (< 4 mm, po interpolacji < 150 HU) albo poza otoczką nerki: "
+                         "okno „Kamienie”, przejrzyj zakres Z wyżej, Smart Seed z progiem ~120–150 HU.")
+    if expected and not comps:
+        for name in sorted(wanted_thirds):
+            if name in thirds:
+                cx, cy, cz = thirds[name]["centre_xyz"]
+                hints.append({"label": f"? {name}", "z": int(cz), "y": int(cy), "x": int(cx),
+                              "text": f"środek {name} 1/3 nerki (z opisu)"})
+    if reasons:
+        lines.append("**Uwagi z przeglądu:** " + " | ".join(reasons))
+    return {"report": report, "suggestion": "\n".join(lines), "hints": hints}
+
+
+def load_table(table: Path = paths.PATIENT_TABLE) -> pd.DataFrame:
+    return pd.read_excel(table, sheet_name="Pacjenci").set_index("Pacjent")
+
+
+def kidney_thirds(mask: np.ndarray) -> dict[str, dict]:
+    """Lower / middle / upper third of the kidney along Z (0 = feet) with the kidney centre in each."""
+    kidney = mask == LABEL_KIDNEY
+    zs = np.flatnonzero(kidney.any(axis=(0, 1)))
+    if not len(zs):
+        return {}
+    z0, z1 = int(zs[0]), int(zs[-1])
+    edges = np.linspace(z0, z1 + 1, 4).round().astype(int)
+    out = {}
+    for name, a, b in zip(("dolna", "środkowa", "górna"), edges[:-1], edges[1:]):
+        part = np.argwhere(kidney[:, :, a:b])
+        centre = part.mean(axis=0).round().astype(int) if len(part) else np.array([0, 0, 0])
+        out[name] = {"z": [int(a), int(b) - 1], "centre_xyz": [int(centre[0]), int(centre[1]), int(centre[2]) + int(a)]}
+    return out
+
+
+def _roi_candidates(task: tuple[str, dict]) -> tuple[str, list[dict], dict]:
     root, roi = task
     image = np.load(Path(root) / roi["image_npy"])
     mask = np.load(Path(root) / roi["mask_npy"])
-    return f"{roi['patient_id']}_{roi['side']}", find_candidates(image, mask)[1]
+    return f"{roi['patient_id']}_{roi['side']}", find_candidates(image, mask)[1], kidney_thirds(mask)
 
 
-def analyse(dataset: Path, workers: int = 8) -> pd.DataFrame:
-    root = dataset / "preprocessed_roi"
+def analyse(root: Path = paths.ROI, workers: int = 8, table_path: Path = paths.PATIENT_TABLE) -> pd.DataFrame:
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    table = load_table(dataset)
-    comps = {}
+    table = load_table(table_path)
+    comps, thirds = {}, {}
     with ProcessPoolExecutor(max_workers=workers) as executor:
-        for number, (key, c) in enumerate(executor.map(_roi_candidates, [(str(root), r) for r in manifest["rois"]],
-                                                       chunksize=4), start=1):
+        for number, (key, c, th) in enumerate(executor.map(_roi_candidates, [(str(root), r) for r in manifest["rois"]],
+                                                           chunksize=4), start=1):
             comps[key] = c
+            thirds[key] = th
             if number % 50 == 0:
                 print(f"{number}/{len(manifest['rois'])}", flush=True)
+    notes: dict[str, dict] = {}
     by_patient: dict[str, list[dict]] = {}
     for roi in manifest["rois"]:
         by_patient.setdefault(roi["patient_id"], []).append(roi)
@@ -265,6 +424,7 @@ def analyse(dataset: Path, workers: int = 8) -> pd.DataFrame:
         for roi in sorted(rois, key=lambda r: r["side"]):
             c = comps[f"{pid}_{roi['side']}"]
             priority, why = reasons[roi["side"]]
+            notes[f"{roi['split']}/{pid}_{roi['side']}"] = build_note(roi, c, thirds[f"{pid}_{roi['side']}"], row, why)
             rows.append({
                 "roi": f"{pid}_{roi['side']}",
                 "patient_id": pid,
@@ -279,7 +439,7 @@ def analyse(dataset: Path, workers: int = 8) -> pd.DataFrame:
                 "total_mm3": round(sum(x["volume_mm3"] for x in c), 1),
                 "excel_largest_mm": None if row is None or pd.isna(row["Największy złóg mm"]) else row["Największy złóg mm"],
             })
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), notes
 
 
 def write_summary(df: pd.DataFrame, path: Path) -> None:
@@ -322,17 +482,22 @@ def write_summary(df: pd.DataFrame, path: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", type=Path, default=DATASET)
+    parser.add_argument("--roi", type=Path, default=paths.ROI, help="folder with the ROI manifest.json (step 4)")
+    parser.add_argument("--table", type=Path, default=paths.PATIENT_TABLE)
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
-    df = analyse(args.dataset, args.workers)
-    root = args.dataset / "preprocessed_roi"
+    df, notes = analyse(args.roi, args.workers, args.table)
+    root = args.roi
+    (root / "roi_notes.json").write_text(json.dumps({
+        "description": "Notatki do ROI dla scripts/mask_editor.py: pełny opis badania i podpowiedzi, gdzie "
+                       "szukać kamieni (z, y, x w układzie edytora). Generowane przez tools/barlicki_roi_review.py.",
+        "rois": notes}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     df.to_csv(root / "review_candidates.csv", index=False, encoding="utf-8-sig", sep=";")
     write_summary(df, root / "review_summary.md")
     review = df[df["reasons"] != ""]
     print(f"ROI: {len(df)}, with candidates: {int((df['candidates'] > 0).sum())}, to review: {len(review)}")
     print(review["priority"].value_counts().sort_index().to_string())
-    print(f"Saved: {root / 'review_candidates.csv'}, {root / 'review_summary.md'}")
+    print(f"Saved: {root / 'review_candidates.csv'}, {root / 'review_summary.md'}, {root / 'roi_notes.json'}")
     return 0
 
 

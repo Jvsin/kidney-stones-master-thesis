@@ -6,9 +6,9 @@ Run it with the separate TotalSegmentator environment:
     .venv-totalseg\\Scripts\\python preprocessing\\run_totalseg_barlicki.py --split test   # main-scheme test first
     .venv-totalseg\\Scripts\\python preprocessing\\run_totalseg_barlicki.py --patient 5 180
 
-Input: ``datasets/barlicki/preprocessed_ras/manifest.json``. For each patient a
+Input: ``datasets/barlicki/02_konwersja_nifti_ras/manifest.json``. For each patient a
 multilabel mask is saved to
-``datasets/barlicki/totalseg/Kamica_nerkowa_N/Kamica_nerkowa_N_totalseg.nii.gz``
+``datasets/barlicki/03_segmentacja_nerek_totalseg/Kamica_nerkowa_N/Kamica_nerkowa_N_totalseg.nii.gz``
 on the same RAS grid as the image. Finished patients are skipped, so an
 interrupted run can simply be started again. ``summary.json`` lists kidney and
 bladder volumes and warnings. Environment handling and the mask check are
@@ -35,10 +35,11 @@ from preprocessing.run_totalseg_iczmp import (  # noqa: E402
     disable_usage_stats,
 )
 
-DATASET = ROOT / "datasets" / "barlicki"
-DEFAULT_MANIFEST = DATASET / "preprocessed_ras" / "manifest.json"
-DEFAULT_SPLITS = DATASET / "patient_splits.json"
-DEFAULT_OUTPUT = DATASET / "totalseg"
+from preprocessing import barlicki_paths as paths  # noqa: E402
+
+DEFAULT_MANIFEST = paths.RAS_MANIFEST
+DEFAULT_SPLITS = paths.SPLITS
+DEFAULT_OUTPUT = paths.TOTALSEG
 
 
 def patient_number(patient_id: str) -> int:

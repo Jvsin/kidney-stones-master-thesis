@@ -1,4 +1,4 @@
-"""Viewer of the Barlicki kidney ROIs (``preprocessed_roi``) for manual review.
+"""Viewer of the Barlicki kidney ROIs (``04_wycinanie_roi_nerek``) for manual review.
 
     python tools/view_roi_barlicki.py               # all ROIs, from the first one
     python tools/view_roi_barlicki.py 105           # Kamica_nerkowa_105 (first side)
@@ -34,9 +34,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from preprocessing import barlicki_paths as paths  # noqa: E402
 from tools import barlicki_roi_review as review  # noqa: E402
 
-DATASET = ROOT / "datasets" / "barlicki"
 WINDOWS = {
     "soft 40/400": (40.0, 400.0),
     "stone 400/1200": (400.0, 1200.0),
@@ -50,8 +50,8 @@ def patient_number(patient_id: str) -> int:
 
 
 class RoiViewer:
-    def __init__(self, dataset: Path, rois: list[dict], start: int, reasons: dict[str, dict], table: pd.DataFrame):
-        self.root = dataset / "preprocessed_roi"
+    def __init__(self, root: Path, rois: list[dict], start: int, reasons: dict[str, dict], table: pd.DataFrame):
+        self.root = root
         self.rois = rois
         self.reasons = reasons
         self.table = table
@@ -304,11 +304,12 @@ class RoiViewer:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("roi", nargs="?", help="np. 105, 105L, Kamica_nerkowa_105_R")
-    parser.add_argument("--dataset", type=Path, default=DATASET)
+    parser.add_argument("--root", type=Path, default=paths.ROI,
+                        help="folder z manifest.json ROI (domyślnie 04_wycinanie_roi_nerek)")
     parser.add_argument("--review", action="store_true",
                         help="tylko ROI z review_candidates.csv (tools/barlicki_roi_review.py), wg priorytetu")
     args = parser.parse_args()
-    root = args.dataset / "preprocessed_roi"
+    root = args.root
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     rois = sorted(manifest["rois"], key=lambda e: (patient_number(e["patient_id"]), e["side"]))
     reasons = {}
@@ -325,8 +326,8 @@ def main() -> int:
                                  patient_number(e["patient_id"]), e["side"]))
     if not rois:
         parser.error("Brak ROI do pokazania")
-    table = review.load_table(args.dataset)
-    viewer = RoiViewer(args.dataset, rois, 0, reasons, table)
+    table = review.load_table()
+    viewer = RoiViewer(root, rois, 0, reasons, table)
     if args.roi:
         viewer.goto(args.roi)
     plt.show()

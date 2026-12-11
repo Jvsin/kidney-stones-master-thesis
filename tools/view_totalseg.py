@@ -195,13 +195,18 @@ def overlay_rgba(labels: np.ndarray, mode: str, alpha: float = 0.45) -> np.ndarr
 
 
 class TotalsegViewer:
+    # Folders inside ``source``; subclasses for other datasets override them.
+    RAS_DIRNAME = "preprocessed_ras"
+    TOTALSEG_DIRNAME = "totalseg"
+    OVERRIDES_RELPATH = OVERRIDES_FILENAME
+
     def __init__(self, source: Path, records: list[dict[str, Any]], summary: dict[str, Any], start: str):
         self.source = source
         self.records = {r["patient_id"]: r for r in records}
         self.summary = summary.get("patients", {})
         self.window = WINDOWS["soft 40/400"]
         self.overlay = OVERLAYS[0]
-        self.overrides_path = source / OVERRIDES_FILENAME
+        self.overrides_path = source / self.OVERRIDES_RELPATH
         self.manual_side = "off"
         self.draft: dict[str, Any] = {"axial": None, "coronal": None}
         self.selectors: list[RectangleSelector] = []
@@ -254,8 +259,8 @@ class TotalsegViewer:
         self.fig.canvas.draw_idle()
         self.fig.canvas.flush_events()
         record = self.records[patient_id]
-        image_path = self.source / "preprocessed_ras" / Path(record["image"].replace("\\", "/"))
-        mask_path = self.source / "totalseg" / patient_id / f"{patient_id}_totalseg.nii.gz"
+        image_path = self.source / self.RAS_DIRNAME / Path(record["image"].replace("\\", "/"))
+        mask_path = self.source / self.TOTALSEG_DIRNAME / patient_id / f"{patient_id}_totalseg.nii.gz"
         image = nib.load(str(image_path))
         self.patient_id = patient_id
         self.image = np.asarray(image.dataobj, dtype=np.int16)

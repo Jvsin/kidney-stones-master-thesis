@@ -5,8 +5,8 @@
     python tools/view_totalseg_barlicki.py --all        # also patients without a mask yet
 
 Built on ``tools/view_totalseg.py`` (the ICZMP viewer): three linked views
-(axial, coronal, sagittal) of ``preprocessed_ras`` with the mask from
-``totalseg`` and the ROI boxes that step 4 will crop (kidney + the margin of
+(axial, coronal, sagittal) of ``02_konwersja_nifti_ras`` with the mask from
+``03_segmentacja_nerek_totalseg`` and the ROI boxes that step 4 will crop (kidney + the margin of
 the Chinese set, ~2 cm). Boxes follow the step-4 rule: the largest connected
 part of each kidney label, kidneys of 15 ml or less get no ROI.
 
@@ -21,7 +21,7 @@ Images use radiological convention (patient right on screen left).
 
 Manual ROI (kidney missed or cut by TotalSegmentator): choose the side in
 "manual ROI", drag a rectangle on the coronal and on the axial view, "save ROI".
-Saved to ``datasets/barlicki/roi_overrides.json``; step 4 uses it instead of
+Saved to ``03_segmentacja_nerek_totalseg/roi_overrides.json``; step 4 uses it instead of
 the TotalSegmentator kidney for that side.
 """
 
@@ -42,9 +42,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from preprocessing import barlicki_paths as paths  # noqa: E402
 from tools import view_totalseg as base  # noqa: E402
 
-DEFAULT_SOURCE = ROOT / "datasets" / "barlicki"
+DEFAULT_SOURCE = paths.DATASET
 MIN_KIDNEY_ML = 15.0  # same as preprocess_iczmp_roi.py
 
 
@@ -75,6 +76,10 @@ def step4_extents(mask: np.ndarray, voxel_ml: float) -> tuple[dict[str, tuple[np
 
 
 class BarlickiTotalsegViewer(base.TotalsegViewer):
+    RAS_DIRNAME = paths.RAS.name
+    TOTALSEG_DIRNAME = paths.TOTALSEG.name
+    OVERRIDES_RELPATH = paths.ROI_OVERRIDES.relative_to(paths.DATASET).as_posix()
+
     def __init__(self, source: Path, records: list[dict[str, Any]], summary: dict[str, Any], start: str,
                  table: pd.DataFrame, splits: dict[str, str]):
         self.table = table
@@ -185,13 +190,15 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="także pacjenci bez maski TotalSegmentatora")
     args = parser.parse_args()
     try:
-        manifest = json.loads((args.source / "preprocessed_ras" / "manifest.json").read_text(encoding="utf-8"))
-        summary_path = args.source / "totalseg" / "summary.json"
+        ras = args.source / paths.RAS.name
+        totalseg = args.source / paths.TOTALSEG.name
+        manifest = json.loads((ras / "manifest.json").read_text(encoding="utf-8"))
+        summary_path = totalseg / "summary.json"
         summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
         records = sorted(manifest["patients"], key=lambda r: patient_number(r["patient_id"]))
         if not args.all:
             records = [r for r in records
-                       if (args.source / "totalseg" / r["patient_id"] / f"{r['patient_id']}_totalseg.nii.gz").is_file()]
+                       if (totalseg / r["patient_id"] / f"{r['patient_id']}_totalseg.nii.gz").is_file()]
         if not records:
             raise ValueError("No patients with a TotalSegmentator mask (use --all)")
         ids = [r["patient_id"] for r in records]
@@ -200,8 +207,9 @@ def main() -> int:
             start = args.patient if args.patient.startswith("Kamica") else f"Kamica_nerkowa_{args.patient}"
             if start not in ids:
                 raise ValueError(f"{start}: not on the list (no TotalSegmentator mask? use --all)")
-        table = pd.read_excel(args.source / "pacjenci.xlsx", sheet_name="Pacjenci").set_index("Pacjent")
-        splits_path = args.source / "patient_splits.json"
+        table = pd.read_excel(args.source / paths.PATIENT_TABLE.relative_to(paths.DATASET),
+                              sheet_name="Pacjenci").set_index("Pacjent")
+        splits_path = args.source / paths.SPLITS.relative_to(paths.DATASET)
         splits = {}
         if splits_path.is_file():
             scheme = json.loads(splits_path.read_text(encoding="utf-8"))["schemes"]["main"]["splits"]
