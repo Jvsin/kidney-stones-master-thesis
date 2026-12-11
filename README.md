@@ -313,6 +313,33 @@ strony do `debug_nifti/` i zapisuje deterministyczną listę w
 Raport CSV zawiera średnie i maksymalne HU kamienia oraz procent wokseli
 kamienia z `HU > 130` przed i po resamplingu.
 
+## Zbiór Barlicki
+
+Surowe badania TK (DICOM, JPEG Lossless – wymaga `pylibjpeg` i
+`pylibjpeg-libjpeg`) i eksport opisów z RIS, bez masek. Cały folder
+`datasets/barlicki/` jest ignorowany przez Git; postęp i decyzje są w
+lokalnym `datasets/barlicki/PLAN.md`.
+
+```powershell
+python preprocessing\build_barlicki_selection.py       # jedna natywna seria na pacjenta -> wlasciwe_skany/, pacjenci.xlsx
+python tools\view_barlicki.py 105                       # ręczna walidacja: obraz, MIP, opis i liczba złogów
+python preprocessing\preprocess_barlicki_orientation.py # NIfTI RAS (HU int16) -> preprocessed_ras/
+python tools\split_barlicki.py                          # patient_splits.json (tymczasowy, ostateczny po maskach kamieni)
+.\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py --split test   # maski nerek -> totalseg/
+python tools\view_totalseg_barlicki.py 31             # maski nerek + ramki ROI kroku 4, ręczne ROI
+```
+
+- Seria: osiowa ORIGINAL/PRIMARY, bez kontrastu (pusty `ContrastBolusAgent`),
+  filtr miękkotkankowy, najcieńsze warstwy.
+- Wolumen jest składany tym samym kodem co ICZMP (z od stóp do głowy); krok
+  warstw to mediana odstępów, bo pozycje w nagłówkach są zaokrąglone do 0,001 mm.
+  Każdy wolumen jest porównywany z losowymi pikselami DICOM (różnica HU = 0).
+- Podział według pacjenta, stratyfikacja wielkość złogu (z RIS) × tomograf:
+  `main` 70/15/15 oraz `scanner_lightspeed` (trening na Revolution CT +
+  Optima CT540, test na LightSpeed VCT). Pacjenci z serią natywną tylko 5 mm
+  trafiają do `test_extra`, a z niepewnym opisem do `test`. Pacjent 134 jest
+  wykluczony (`EXCLUDED_PATIENTS`), bo w jego serii nie ma nerek.
+
 ## Ścieżki w manifestach
 
 Manifesty zbioru Chinese (`patient_splits.json`, `preprocessed_ras/manifest.json`,

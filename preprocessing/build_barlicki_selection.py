@@ -1,15 +1,18 @@
 """Select one native CT series per patient of the Barlicki dataset.
 
-Reads ``datasets/barlicki/Kamica_nerkowa_N/<SeriesInstanceUID>/*.dcm`` and the
-hospital export ``kamica-nerkowa-BLI-*.xlsx`` (sheet ``Do_pobrania``; folder
-``Kamica_nerkowa_N`` is row ``Lp. N``, checked by StudyInstanceUID), and writes
-``datasets/barlicki/wlasciwe_skany/``:
+Reads ``datasets/barlicki/original/Kamica_nerkowa_N/<SeriesInstanceUID>/*.dcm``
+and the hospital export ``datasets/barlicki/kamica-nerkowa-BLI-*.xlsx`` (sheet
+``Do_pobrania``; folder ``Kamica_nerkowa_N`` is row ``Lp. N``, checked by
+StudyInstanceUID), and writes:
 
-* ``Kamica_nerkowa_N/dicom/*.dcm`` – the chosen series (hard links to the
-  original files; copies if linking fails),
-* ``Kamica_nerkowa_N/opis.txt`` – scan parameters, stone data and report text,
+* ``wlasciwe_skany/Kamica_nerkowa_N/dicom/*.dcm`` – the chosen series (hard
+  links to the original files; copies if linking fails),
+* ``wlasciwe_skany/Kamica_nerkowa_N/opis.txt`` – scan parameters, stone data
+  and report text,
 * ``pacjenci.xlsx`` / ``pacjenci.csv`` – one row per patient,
-* ``README.md`` – selection rules and column meanings.
+* ``README.md`` – selection rules and column meanings,
+
+the last three directly in ``datasets/barlicki``.
 
 The output contains radiology reports and lives in a directory ignored by Git.
 
@@ -20,6 +23,7 @@ thinnest slices, then the most images.
 """
 
 import argparse
+import html
 import os
 import re
 import shutil
@@ -227,14 +231,16 @@ def link_or_copy(src: Path, dst: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--dataset", type=Path, default=DATASET)
+    ap.add_argument("--dataset", type=Path, default=DATASET, help="barlicki folder: Excel export and output tables")
+    ap.add_argument("--originals", type=Path, default=None, help="Kamica_nerkowa_N folders (default: <dataset>/original)")
     ap.add_argument("--excel", type=Path, default=None)
-    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--out", type=Path, default=None, help="patient folders (default: <dataset>/wlasciwe_skany)")
     ap.add_argument("--no-files", action="store_true", help="only write tables, do not link DICOM files")
     args = ap.parse_args()
-    ds = args.dataset
-    excel = args.excel or sorted(ds.glob("kamica-nerkowa-BLI-*.xlsx"))[-1]
-    out = args.out or ds / OUT_NAME
+    base = args.dataset
+    ds = args.originals or base / "original"
+    excel = args.excel or sorted(base.glob("kamica-nerkowa-BLI-*.xlsx"))[-1]
+    out = args.out or base / OUT_NAME
     out.mkdir(exist_ok=True)
 
     d = pd.read_excel(excel, SHEET)
@@ -247,7 +253,8 @@ def main() -> None:
                      key=lambda p: int(p.name.split("_")[-1]))
     for folder in folders:
         n = int(folder.name.split("_")[-1])
-        e = xl.loc[n]
+        e = xl.loc[n].copy()
+        e["Opis"] = html.unescape(e["Opis"]) if isinstance(e["Opis"], str) else e["Opis"]
         series = [series_info(s) for s in folder.iterdir() if s.is_dir() and any(s.iterdir())]
         study_uids = {text(read_header(str(s["files"][0])), "StudyInstanceUID") for s in series}
         best, cands, notes = choose(series)
@@ -272,7 +279,7 @@ def main() -> None:
             "Pacjent": folder.name, "Lp. (Excel)": n, "Lista": e["Lista"],
             "Do weryfikacji": "TAK" if any("weryfik" in x or "UWAGA" in x for x in notes) else "",
             "Uwagi do wyboru serii": "; ".join(notes),
-            "Folder DICOM": f"{folder.name}/dicom",
+            "Folder DICOM": f"{OUT_NAME}/{folder.name}/dicom",
             "StudyInstanceUID (badanie)": e["StudyInstanceUID"],
             "SeriesInstanceUID (seria)": best["SeriesInstanceUID"],
             "Nr serii": best["SeriesNumber"],
@@ -307,9 +314,9 @@ def main() -> None:
               f"{best['ConvolutionKernel']} [{best['n']}] {'; '.join(notes)}")
 
     df = pd.DataFrame(rows)
-    df.drop(columns=["Opis"]).to_csv(out / "pacjenci.csv", index=False, encoding="utf-8-sig", sep=";")
-    write_xlsx(out / "pacjenci.xlsx", df, pd.DataFrame(cand_rows), pd.DataFrame(skipped))
-    write_readme(out / "README.md", df, pd.DataFrame(skipped))
+    df.drop(columns=["Opis"]).to_csv(base / "pacjenci.csv", index=False, encoding="utf-8-sig", sep=";")
+    write_xlsx(base / "pacjenci.xlsx", df, pd.DataFrame(cand_rows), pd.DataFrame(skipped))
+    write_readme(base / "README.md", df, pd.DataFrame(skipped))
     print(f"\nWybrano {len(df)} pacjentów, pominięto {len(skipped)}. Pliki: {dict(link_stats)}")
 
 
@@ -415,9 +422,10 @@ def write_readme(path: Path, df: pd.DataFrame, skipped: pd.DataFrame) -> None:
         "",
         "## Zawartość",
         "",
-        "- `Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów: "
+        "- `original/` – surowe foldery pobrane z PACS (wszystkie serie).",
+        "- `wlasciwe_skany/Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów: "
         "nie zajmują dodatkowego miejsca, usunięcie tutaj nie usuwa oryginału).",
-        "- `Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.",
+        "- `wlasciwe_skany/Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.",
         "- `pacjenci.xlsx` – arkusze `Pacjenci` (wszystko w jednej tabeli), `Serie_kandydaci` "
         "(wszystkie rozważane serie, wybrana na zielono), `Pominieci`.",
         "- `pacjenci.csv` – to samo co arkusz `Pacjenci`, bez pełnego opisu (separator `;`).",

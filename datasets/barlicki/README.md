@@ -7,8 +7,9 @@ Wygenerowano skryptem `preprocessing/build_barlicki_selection.py` – uruchom go
 
 ## Zawartość
 
-- `Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów: nie zajmują dodatkowego miejsca, usunięcie tutaj nie usuwa oryginału).
-- `Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.
+- `original/` – surowe foldery pobrane z PACS (wszystkie serie).
+- `wlasciwe_skany/Kamica_nerkowa_N/dicom/` – pliki DICOM wybranej serii (twarde dowiązania do oryginałów: nie zajmują dodatkowego miejsca, usunięcie tutaj nie usuwa oryginału).
+- `wlasciwe_skany/Kamica_nerkowa_N/opis.txt` – parametry skanu, dane o złogach, zdania o złogach i pełny opis.
 - `pacjenci.xlsx` – arkusze `Pacjenci` (wszystko w jednej tabeli), `Serie_kandydaci` (wszystkie rozważane serie, wybrana na zielono), `Pominieci`.
 - `pacjenci.csv` – to samo co arkusz `Pacjenci`, bez pełnego opisu (separator `;`).
 
