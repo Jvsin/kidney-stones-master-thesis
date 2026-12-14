@@ -65,7 +65,18 @@ KNOWN = {
                            "chyba że w obrazie jest pewny złóg.",
     "Kamica_nerkowa_13_R": "znane: jasna struktura ~4000 mm³ / 2000 HU to cewnik (opis: „nerka prawa z cewnikiem”) – "
                            "NIE oznaczać jako kamień.",
+    "Kamica_nerkowa_49_L": "znane: olbrzymia kamica odlewowa (kandydat ~114 cm³, seria natywna potwierdzona) – Smart Seed "
+                           "z promieniem 50 mm albo kilka kliknięć; sprawdzić wycieki do kręgosłupa / żeber.",
 }
+# Oral or retained contrast in the bowel visible in the native series (report): bright bowel next to the kidney.
+BOWEL_CONTRAST = {
+    96: "seria natywna PO doustnym środku cieniującym (Gastrografina) – jasne jelito przy nerce to NIE kamień",
+    109: "zalegający kontrast w jelicie grubym (do 380 HU, po wcześniejszym badaniu) – NIE oznaczać",
+    142: "zalegający środek kontrastujący w jelicie grubym – NIE oznaczać",
+}
+for _n, _text in BOWEL_CONTRAST.items():
+    for _side in ("L", "R"):
+        KNOWN.setdefault(f"Kamica_nerkowa_{_n}_{_side}", "znane: " + _text)
 # Things to decide before step 5.2 (proposals); kept here so the problem list is self-contained.
 OPEN_DECISIONS = [
     "**Propozycje masek (krok 5.2):** wpisywać kandydatów do masek automatycznie (dobra propozycja = Shift+A) "
@@ -342,6 +353,56 @@ ACTIONS = [
 ]
 
 
+def report_where(rep: dict) -> list[str]:
+    where = []
+    if rep["sizes"]:
+        where.append(", ".join(rep["sizes"]) + " mm")
+    if rep["places"]:
+        where.append(", ".join(rep["places"]))
+    return where
+
+
+def problem_actions(d: dict) -> list[str]:
+    """Review reasons of one kidney, each followed by the concrete action from ACTIONS."""
+    where = report_where(d["report"])
+    items, done = [], set()
+    for reason in [x.strip() for x in d["reasons"].split("|") if x.strip()]:
+        for pattern, action in ACTIONS:
+            if re.search(pattern, reason) and pattern not in done:
+                done.add(pattern)
+                items.append(f"[{reason}] → " + action.format(where=f" ({'; '.join(where)})" if where else ""))
+                break
+        else:
+            items.append(reason)
+    return items
+
+
+def write_editor_problems(info: dict) -> Path:
+    """``review_problems.json`` for scripts/mask_editor.py: priority, known decisions and actions per ROI.
+
+    Written next to the masks being edited (05, or 04 before 05 exists); keys as ``mio.roi_key``.
+    """
+    root = paths.STONE_MASKS if (paths.STONE_MASKS / "manifest.json").is_file() else paths.ROI
+    rois = {}
+    for key, d in info["details"].items():
+        if d["roi"] is None:
+            continue
+        n = patient_number(key.rsplit("_", 1)[0])
+        items = problem_actions(d)
+        known = [KNOWN[key]] if key in KNOWN else []
+        if n in UNCERTAIN_PATIENTS:
+            known.append("niepewny opis: " + UNCERTAIN_PATIENTS[n])
+        if not (items or known):
+            continue
+        rois[f"{d['roi']['split']}/{key}"] = {"priority": d["priority"], "items": items, "known": known}
+    path = root / "review_problems.json"
+    path.write_text(json.dumps({
+        "description": "Problemy do przejrzenia (jak PROBLEMY_PRZED_MASKAMI.md) dla scripts/mask_editor.py. "
+                       "Generowane przez tools/barlicki_patient_summary.py – nie edytować ręcznie.",
+        "rois": rois}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
 def write_problems(df: pd.DataFrame, info: dict, path: Path) -> None:
     details, table = info["details"], info["table"]
     by_patient: dict[str, list[str]] = {}
@@ -398,11 +459,7 @@ def write_problems(df: pd.DataFrame, info: dict, path: Path) -> None:
             cand = d["candidates"]
             rep = d["report"]
             label = f"**Nerka {SIDE_NAME[side]} ({side})**" + (f" – P{prio}" if prio else "")
-            where = []
-            if rep["sizes"]:
-                where.append(", ".join(rep["sizes"]) + " mm")
-            if rep["places"]:
-                where.append(", ".join(rep["places"]))
+            where = report_where(rep)
             info_bits = [f"{rep['source'] or 'opis'}: {rep['status']}" + (f" – {'; '.join(where)}" if where else "")]
             if cand is not None:
                 info_bits.append("kandydatów: 0" if not cand["candidates"] else
@@ -411,16 +468,7 @@ def write_problems(df: pd.DataFrame, info: dict, path: Path) -> None:
             lines.append(f"- {label}: " + "; ".join(info_bits))
             if key in KNOWN:
                 lines.append(f"  - ✔ {KNOWN[key]}")
-            done = set()
-            for reason in [x.strip() for x in d["reasons"].split("|") if x.strip()]:
-                for pattern, action in ACTIONS:
-                    if re.search(pattern, reason) and pattern not in done:
-                        done.add(pattern)
-                        text = action.format(where=f" ({'; '.join(where)})" if where else "")
-                        lines.append(f"  - [{reason}] → {text}")
-                        break
-                else:
-                    lines.append(f"  - {reason}")
+            lines += [f"  - {item}" for item in problem_actions(d)]
         lines.append("")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -432,6 +480,7 @@ def main() -> int:
     write_summary_md(df, info, paths.PATIENT_SUMMARY.with_suffix(".md"))
     write_summary_xlsx(df, paths.PATIENT_SUMMARY.with_suffix(".xlsx"))
     write_problems(df, info, paths.PROBLEMS)
+    print(f"Editor problems: {write_editor_problems(info)}")
     print(f"Patients: {len(df)}. Saved: {paths.PATIENT_SUMMARY.with_suffix('.md')}, .xlsx, {paths.PROBLEMS}")
     return 0
 

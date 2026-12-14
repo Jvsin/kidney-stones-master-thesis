@@ -404,10 +404,12 @@ Skrypt `preprocessing/propose_barlicki_stone_masks.py`:
 - `manifest.json` (`has_stone`, `stone_voxels_in_roi`) aktualizowany; status
   przeglądu zostaje `pending` – propozycja **nie jest** zatwierdzeniem.
 
-### 5.3 Ręczny przegląd w edytorze – `[ ]`
+### 5.3 Ręczny przegląd w edytorze – `[x]` (2026-12-13; walidacja 36 wątpliwych ROI zamknięta 2026-12-14)
+
+**Wynik:** 397/397 ROI przejrzane (234 edited, 142 approved, 21 flagged), 456 kamieni w 234 nerkach, 191/200 pacjentów z kamieniem; kontrola techniczna bez błędów. Szczegóły i lista do walidacji: `05_maski_kamieni/PODSUMOWANIE_PRZEGLADU.md`.
 
 ```powershell
-.venv\Scripts\python scripts\mask_editor.py --root datasets\barlicki\05_maski_kamieni --split all --sort patient
+.venv\Scripts\python scripts\mask_editor.py --root datasets\barlicki\05_maski_kamieni --split all --sort problems
 ```
 
 - Kolejność: najpierw 84 ROI z `PROBLEMY_PRZED_MASKAMI.md` (priorytet 1 → 5), potem reszta.
@@ -427,7 +429,9 @@ Skrypt `preprocessing/propose_barlicki_stone_masks.py`:
      oceny + Shift+F z notatką „kamień?” / „zwapnienie – hard negative”.
 - Szacunek: ~400 ROI × 1–2 min ≈ 7–12 h pracy; postęp: `mask_editor.py --summary`.
 
-### 5.4 Kontrola jakości masek – `[ ]`
+### 5.4 Kontrola jakości masek – `[x]` (2026-12-14)
+
+Kontrola techniczna wszystkich 397 masek bez błędów; walidacja 36 ROI z flagą lub notatką → `05_maski_kamieni/decyzje_walidacji.json` (14 TRENING, 6 TRENING (słaby), 5 negatyw, 11 WYKLUCZ); szczegóły: `05_maski_kamieni/PODSUMOWANIE_PRZEGLADU.md`. Poniżej pierwotny plan kontroli.
 
 Skrypt kontrolny (do napisania) po przeglądzie:
 
@@ -439,7 +443,9 @@ Skrypt kontrolny (do napisania) po przeglądzie:
   rozbieżności do drugiego spojrzenia;
 - `has_stone` / `stone_voxels_in_roi` w manifeście zgodne z maskami.
 
-## Krok 6. Ostateczny podział pacjentów – `[ ]`
+## Krok 6. Ostateczny podział pacjentów – `[x]` (2026-12-14)
+
+**Wykonano** skryptem `preprocessing/export_barlicki_final.py` (razem z krokiem 7) → `06_zbior_koncowy/patient_splits.json`. Stratyfikacja: klasa wielkości największego kamienia z masek (none / ≤ 28 / ≤ 315 / > 315 mm³) × tomograf (bez strony – za małe warstwy). Niepewni pacjenci wrócili do zwykłej stratyfikacji (wątpliwe nerki rozstrzygnięte albo wykluczone). main: train 136 / val 29 / test 29 pacjentów (+ test_extra 6); scanner_lightspeed: 121 / 21 / test 52. Poniżej pierwotny plan.
 
 - Nadal **według pacjenta** – obie nerki pacjenta zawsze w tym samym splicie.
 - Stratyfikacja z masek: kamica jednostronna / obustronna × wielkość
@@ -453,7 +459,9 @@ Skrypt kontrolny (do napisania) po przeglądzie:
   historia); tabela ROI z kamieniem / bez w każdym splicie (jak „Dane” w
   `docs/nauka_modeli.md`).
 
-## Krok 7. Eksport zbioru końcowego – `[ ]`
+## Krok 7. Eksport zbioru końcowego – `[x]` (2026-12-14)
+
+**Wykonano:** `06_zbior_koncowy/{main, scanner_lightspeed, test_extra}/manifest.json` + `.npy` (kopia 05; scanner_lightspeed = twarde dowiązania do main). Wykluczone 14 nerek (11 z walidacji, 3 automatycznie: 22 L, 77 L, 135 L – jedyne zaznaczenie ≤ 3 woksele); drobiny ≤ 3 wokseli obok większych złogów usunięte. Weryfikacja: `load_manifest`, pliki, dtype, zgodność wokseli z manifestem, próbki `KidneyStone3DEvalDataset` i `KidneyStone25DEvalDataset`. Opis: `06_zbior_koncowy/README.md`. Poniżej pierwotny plan.
 
 Skrypt `preprocessing/export_barlicki_final.py`:
 

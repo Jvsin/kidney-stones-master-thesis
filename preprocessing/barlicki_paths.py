@@ -14,8 +14,8 @@ the plan and the patient-level summaries.
     ├── 03_segmentacja_nerek_totalseg/   TotalSegmentator masks (kidneys)
     ├── 04_wycinanie_roi_nerek/          resampled kidney ROIs .npy (kidney only) + review notes
     ├── podzial_wstepny/                 provisional patient split (final split after the stone masks)
-    ├── 05_maski_kamieni/                (planned) copy of the ROIs with stone masks
-    └── 06_zbior_koncowy/                (planned) final train/val/test sets for the models
+    ├── 05_maski_kamieni/                copy of the ROIs with hand-drawn stone masks + validation decisions
+    └── 06_zbior_koncowy/                final split and train/val/test sets for the models (snapshot of 05)
 """
 
 from pathlib import Path
@@ -42,7 +42,9 @@ SPLIT_DIR = DATASET / "podzial_wstepny"
 SPLITS = SPLIT_DIR / "patient_splits.json"
 
 STONE_MASKS = DATASET / "05_maski_kamieni"
+VALIDATION_DECISIONS = STONE_MASKS / "decyzje_walidacji.json"
 FINAL = DATASET / "06_zbior_koncowy"
+FINAL_SPLITS = FINAL / "patient_splits.json"
 
 PATIENT_SUMMARY = DATASET / "PACJENCI_PODSUMOWANIE"
 PROBLEMS = DATASET / "PROBLEMY_PRZED_MASKAMI.md"

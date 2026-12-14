@@ -60,6 +60,7 @@ REPORT_FILENAME = "preprocessing_report.csv"
 # Opcjonalne notatki do ROI (np. opis badania i podpowiedzi, gdzie szukac kamieni),
 # generowane przez skrypty zbioru (Barlicki: tools/barlicki_roi_review.py).
 NOTES_FILENAME = "roi_notes.json"
+PROBLEMS_FILENAME = "review_problems.json"
 
 STATUSES = ("pending", "edited", "approved", "flagged")
 SPLITS = ("train", "val", "test", "unassigned")  # unassigned: Barlicki ROIs before the final split
@@ -227,6 +228,20 @@ def load_roi_notes(root: Path) -> dict[str, dict]:
     wspolrzedne ``z, y, x`` w ukladzie edytora (os ``(Z, Y, X)``). Plik jest tylko czytany.
     """
     path = Path(root) / NOTES_FILENAME
+    if not path.is_file():
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+    return payload.get("rois", payload)
+
+
+def load_review_problems(root: Path) -> dict[str, dict]:
+    """Problemy do przejrzenia z ``review_problems.json`` (klucz jak ``roi_key``); pusty slownik, gdy pliku brak.
+
+    Format wpisu: ``{"priority": int | None, "items": [str], "known": [str]}``
+    (Barlicki: ``tools/barlicki_patient_summary.py``). Plik jest tylko czytany.
+    """
+    path = Path(root) / PROBLEMS_FILENAME
     if not path.is_file():
         return {}
     with open(path, encoding="utf-8") as handle:
@@ -675,15 +690,19 @@ def filter_rois(
     return result
 
 
-def sort_rois(rois: list[dict], sort: str, metrics: dict[str, dict] | None = None) -> list[dict]:
+def sort_rois(rois: list[dict], sort: str, metrics: dict[str, dict] | None = None,
+              problems: dict[str, dict] | None = None) -> list[dict]:
     """Sortuje kolejke.
 
     * ``suspicious``: najpierw ROI z kamieniem, rosnaco po % wokseli HU>130,
       potem rosnaco po liczbie wokseli; na koncu ROI bez kamienia.
     * ``smallest``: od najmniejszej niezerowej liczby wokseli; puste na koncu.
     * ``patient``: alfabetycznie po ``patient_id`` (+ strona, split).
+    * ``problems``: najpierw ROI z ``review_problems.json`` wg priorytetu (1 -> 5,
+      potem wpisy bez priorytetu), w obrebie priorytetu po pacjencie; reszta na koncu.
     """
     metrics = metrics or {}
+    problems = problems or {}
 
     def voxels(roi):
         return int(roi.get("stone_voxels_in_roi", 0))
@@ -693,6 +712,16 @@ def sort_rois(rois: list[dict], sort: str, metrics: dict[str, dict] | None = Non
 
     if sort == "patient":
         return sorted(rois, key=patient_key)
+    if sort == "problems":
+
+        def problem_key(roi):
+            entry = problems.get(roi_key(roi))
+            if entry is None:
+                return (2, 0, patient_key(roi))
+            priority = entry.get("priority")
+            return (0, priority, patient_key(roi)) if priority else (1, 0, patient_key(roi))
+
+        return sorted(rois, key=problem_key)
     if sort == "smallest":
         return sorted(rois, key=lambda r: (voxels(r) == 0, voxels(r), patient_key(r)))
     if sort == "suspicious":

@@ -331,8 +331,8 @@ datasets/barlicki/
 ├── 03_segmentacja_nerek_totalseg/    maski nerek TotalSegmentatora
 ├── 04_wycinanie_roi_nerek/           ROI nerek .npy (0,75×0,75×1,25 mm) + notatki do masek
 ├── podzial_wstepny/                  tymczasowy podział pacjentów
-├── 05_maski_kamieni/                 (plan) kopia ROI z maskami kamieni
-└── 06_zbior_koncowy/                 (plan) train/val/test dla modeli
+├── 05_maski_kamieni/                 kopia ROI z maskami kamieni + decyzje walidacji
+└── 06_zbior_koncowy/                 podział + train/val/test dla modeli (main, scanner_lightspeed, test_extra)
 ```
 
 ```powershell
@@ -345,6 +345,8 @@ python tools\view_totalseg_barlicki.py 31             # maski nerek + ramki ROI 
 python preprocessing\preprocess_barlicki_roi.py         # ROI nerek (jak chinese) -> 04_wycinanie_roi_nerek/unassigned
 python tools\barlicki_roi_review.py                    # kandydaci na złogi vs opis -> review_summary.md, roi_notes.json
 python tools\barlicki_patient_summary.py               # PACJENCI_PODSUMOWANIE.md/.xlsx, PROBLEMY_PRZED_MASKAMI.md
+python preprocessing\export_barlicki_final.py --overwrite # 05 + decyzje -> 06_zbior_koncowy (podział + eksport + weryfikacja)
+python tools\view_final_barlicki.py 105L                # podgląd 06: CT + nerka + maska kamieni (tylko odczyt)
 python tools\view_roi_barlicki.py --review              # przegląd ROI (kandydaci, kontur nerki, MIP, opis)
 ```
 

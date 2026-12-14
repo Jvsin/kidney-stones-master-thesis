@@ -23,6 +23,9 @@ Jesli w ``--root`` jest ``roi_notes.json`` (Barlicki: ``tools/barlicki_roi_revie
 panel "Opis i podpowiedzi" pokazuje pelny opis badania, podpowiedz, gdzie szukac
 kamieni, i przyciski skoku do podpowiedzi; warstwa ``Podpowiedzi`` zaznacza je
 numerami na obrazie (tylko do odczytu, nie trafia do maski).
+Jesli jest ``review_problems.json`` (Barlicki: ``tools/barlicki_patient_summary.py``),
+ROI z problemem dostaje baner z priorytetem i konkretna czynnoscia, a ``--sort problems``
+ustawia je na poczatku kolejki (P1 -> P5).
 
 Skroty klawiszowe
 -----------------
@@ -79,7 +82,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--split", choices=("train", "val", "test", "all"), default="train")
     parser.add_argument("--status", choices=("all",) + mio.STATUSES, default="all")
     parser.add_argument("--stone", choices=("all", "only_stone", "only_empty"), default="all")
-    parser.add_argument("--sort", choices=("suspicious", "smallest", "patient"), default="suspicious")
+    parser.add_argument("--sort", choices=SORTS, default="suspicious")
     parser.add_argument("--patient", help="otworz od razu ROI tego pacjenta (np. wd0000_ps)")
     parser.add_argument("--side", choices=("L", "R"), help="strona dla --patient")
     parser.add_argument("--threshold", type=float, default=mio.DEFAULT_HU_THRESHOLD, help="prog HU (domyslnie 130)")
@@ -192,6 +195,9 @@ def _fmt_num(value, digits=1, suffix="") -> str:
 # --------------------------------------------------------------------------
 
 
+SORTS = ("suspicious", "smallest", "patient", "problems")
+
+
 def note_to_html(text: str) -> str:
     """Tekst podpowiedzi (linie, ``**pogrubienie**``) -> prosty HTML dla QLabel."""
     import html
@@ -268,6 +274,7 @@ def run_gui(args: argparse.Namespace) -> int:
             self.by_key = {mio.roi_key(r): r for r in self.rois}
             self.state = mio.ReviewState(self.root)
             self.notes = mio.load_roi_notes(self.root)
+            self.problems = mio.load_review_problems(self.root)
             self.hint_index = -1
             self.metrics: dict[str, dict] = {}
             self.queue: list[dict] = []
@@ -379,7 +386,7 @@ def run_gui(args: argparse.Namespace) -> int:
             self.cmb_split = self._combo(("train", "val", "test", "all"), args.split)
             self.cmb_status = self._combo(("all",) + mio.STATUSES, args.status)
             self.cmb_stone = self._combo(("all", "only_stone", "only_empty"), args.stone)
-            self.cmb_sort = self._combo(("suspicious", "smallest", "patient"), args.sort)
+            self.cmb_sort = self._combo(SORTS, args.sort)
             for label, combo in (("Split", self.cmb_split), ("Status", self.cmb_status),
                                  ("Kamień", self.cmb_stone), ("Sortowanie", self.cmb_sort)):
                 form.addRow(label, combo)
@@ -388,7 +395,9 @@ def run_gui(args: argparse.Namespace) -> int:
             self.cmb_search.setEditable(True)
             self.cmb_search.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
             for roi in sorted(self.rois, key=lambda r: (r["patient_id"], r["side"])):
-                self.cmb_search.addItem(f"{roi['patient_id']} {roi['side']}  ({roi['split']})", mio.roi_key(roi))
+                problem = self.problems.get(mio.roi_key(roi))
+                tag = "" if problem is None else f"  ⚠ P{problem.get('priority') or '?'}"
+                self.cmb_search.addItem(f"{roi['patient_id']} {roi['side']}  ({roi['split']}){tag}", mio.roi_key(roi))
             completer = self.cmb_search.completer()
             completer.setFilterMode(Qt.MatchFlag.MatchContains)
             completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
@@ -408,6 +417,12 @@ def run_gui(args: argparse.Namespace) -> int:
             self.lbl_info.setWordWrap(True)
             self.lbl_info.setTextFormat(Qt.TextFormat.RichText)
             v.addWidget(self.lbl_info)
+            self.lbl_problem = QLabel()
+            self.lbl_problem.setWordWrap(True)
+            self.lbl_problem.setTextFormat(Qt.TextFormat.RichText)
+            self.lbl_problem.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            self.lbl_problem.setVisible(False)
+            v.addWidget(self.lbl_problem)
             self.lbl_stats = QLabel()
             self.lbl_stats.setTextFormat(Qt.TextFormat.RichText)
             v.addWidget(self.lbl_stats)
@@ -573,7 +588,7 @@ def run_gui(args: argparse.Namespace) -> int:
             rois = mio.filter_rois(self.rois, self.state, split, status, stone)
             if sort == "suspicious":
                 self.ensure_metrics([r for r in rois if int(r.get("stone_voxels_in_roi", 0)) > 0])
-            self.queue = mio.sort_rois(rois, sort, self.metrics)
+            self.queue = mio.sort_rois(rois, sort, self.metrics, self.problems)
             current = mio.roi_key(self.loaded.roi) if (keep_current and self.loaded) else None
             keys = [mio.roi_key(r) for r in self.queue]
             self.index = keys.index(current) if current in keys else -1
@@ -641,6 +656,7 @@ def run_gui(args: argparse.Namespace) -> int:
             self.warning.setVisible(roi["split"] in ("val", "test"))
             self.viewer.title = f"Mask editor — {roi['split']} / {roi['patient_id']} {roi['side']}"
             self.refresh_info()
+            self.refresh_problem()
             self.refresh_notes()
             self.refresh_stats()
             self.refresh_progress()
@@ -663,6 +679,26 @@ def run_gui(args: argparse.Namespace) -> int:
                 + (f" · %HU&gt;130 (kolejka): {_fmt_num(metrics.get('pct_hu_gt_130'))}" if metrics else "")
                 + (f"<br><i>Notatka: {note}</i>" if note else "")
             )
+
+        def refresh_problem(self):
+            entry = self.problems.get(mio.roi_key(self.loaded.roi)) if self.loaded else None
+            if not entry:
+                ok = bool(self.problems) and self.loaded is not None
+                self.lbl_problem.setText("<span style='color:#81c784'>✔ brak problemów z listy przeglądu</span>")
+                self.lbl_problem.setStyleSheet("")
+                self.lbl_problem.setVisible(ok)
+                return
+            import html
+
+            priority = entry.get("priority")
+            color = {1: "#c62828", 2: "#ef6c00", 3: "#f9a825"}.get(priority, "#546e7a")
+            title = (f"⚠ PROBLEM P{priority} – do przejrzenia" if priority else "ℹ UWAGA – znane ustalenia")
+            parts = [f"<b>{title}</b>"]
+            parts += [f"✔ {html.escape(text)}" for text in entry.get("known", [])]
+            parts += [f"• {html.escape(text)}" for text in entry.get("items", [])]
+            self.lbl_problem.setText("<br>".join(parts))
+            self.lbl_problem.setStyleSheet(f"background:{color}; color:white; padding:6px; border-radius:4px;")
+            self.lbl_problem.setVisible(True)
 
         # ------------------------------------------------------------- notes
         def current_note(self) -> dict:
