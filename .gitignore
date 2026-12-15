@@ -11,6 +11,10 @@
 /datasets/iczmp/original_dicoms/Pac*/
 # /datasets/iczmp/info.txt
 # /datasets/iczmp/descriptions.md
+# Barlicki: cały folder zawiera dane pacjentów (Excel szpitala „tylko do użytku
+# wewnętrznego”, opisy badań, UID badań) – nic z niego nie trafia do repozytorium.
+# Opis zbioru i kroków jest w kodzie (preprocessing/barlicki_paths.py) i README.md.
+/datasets/barlicki/*
 
 # DICOM
 *.[dD][cC][mM]
@@ -31,3 +35,6 @@ __pycache__/
 .venv/
 .venv-totalseg/
 .cache/
+
+# training runs (checkpoints, logs)
+runs/

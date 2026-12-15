@@ -313,6 +313,54 @@ strony do `debug_nifti/` i zapisuje deterministyczną listę w
 Raport CSV zawiera średnie i maksymalne HU kamienia oraz procent wokseli
 kamienia z `HU > 130` przed i po resamplingu.
 
+## Zbiór Barlicki
+
+Surowe badania TK (DICOM, JPEG Lossless – wymaga `pylibjpeg` i
+`pylibjpeg-libjpeg`) i eksport opisów z RIS, bez masek. Cały folder
+`datasets/barlicki/` jest ignorowany przez Git (dane pacjentów); postęp i
+decyzje są w lokalnym `datasets/barlicki/PLAN.md`. Każdy etap zapisuje wynik do
+osobnego, numerowanego folderu z `README.md` (układ:
+`preprocessing/barlicki_paths.py`):
+
+```
+datasets/barlicki/
+├── PLAN.md, PACJENCI_PODSUMOWANIE.md/.xlsx, PROBLEMY_PRZED_MASKAMI.md
+├── 00_dane_zrodlowe/                 dicom_pacs/ (PACS), Excel szpitala, raport zgodności
+├── 01_wybor_serii_natywnej/          jedna natywna seria na pacjenta + pacjenci.xlsx
+├── 02_konwersja_nifti_ras/           NIfTI RAS, HU int16
+├── 03_segmentacja_nerek_totalseg/    maski nerek TotalSegmentatora
+├── 04_wycinanie_roi_nerek/           ROI nerek .npy (0,75×0,75×1,25 mm) + notatki do masek
+├── podzial_wstepny/                  tymczasowy podział pacjentów
+├── 05_maski_kamieni/                 kopia ROI z maskami kamieni + decyzje walidacji
+└── 06_zbior_koncowy/                 podział + train/val/test dla modeli (main, scanner_lightspeed, test_extra)
+```
+
+```powershell
+python preprocessing\build_barlicki_selection.py       # jedna natywna seria na pacjenta -> 01_wybor_serii_natywnej/
+python tools\view_barlicki.py 105                       # ręczna walidacja: obraz, MIP, opis i liczba złogów
+python preprocessing\preprocess_barlicki_orientation.py # NIfTI RAS (HU int16) -> 02_konwersja_nifti_ras/
+python tools\split_barlicki.py                          # podzial_wstepny/patient_splits.json (tymczasowy)
+.\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py --split test   # maski nerek -> 03_segmentacja_nerek_totalseg/
+python tools\view_totalseg_barlicki.py 31             # maski nerek + ramki ROI kroku 4, ręczne ROI
+python preprocessing\preprocess_barlicki_roi.py         # ROI nerek (jak chinese) -> 04_wycinanie_roi_nerek/unassigned
+python tools\barlicki_roi_review.py                    # kandydaci na złogi vs opis -> review_summary.md, roi_notes.json
+python tools\barlicki_patient_summary.py               # PACJENCI_PODSUMOWANIE.md/.xlsx, PROBLEMY_PRZED_MASKAMI.md
+python preprocessing\export_barlicki_final.py --overwrite # 05 + decyzje -> 06_zbior_koncowy (podział + eksport + weryfikacja)
+python tools\view_final_barlicki.py 105L                # podgląd 06: CT + nerka + maska kamieni (tylko odczyt)
+python tools\view_roi_barlicki.py --review              # przegląd ROI (kandydaci, kontur nerki, MIP, opis)
+```
+
+- Seria: osiowa ORIGINAL/PRIMARY, bez kontrastu (pusty `ContrastBolusAgent`),
+  filtr miękkotkankowy, najcieńsze warstwy.
+- Wolumen jest składany tym samym kodem co ICZMP (z od stóp do głowy); krok
+  warstw to mediana odstępów, bo pozycje w nagłówkach są zaokrąglone do 0,001 mm.
+  Każdy wolumen jest porównywany z losowymi pikselami DICOM (różnica HU = 0).
+- Podział według pacjenta, stratyfikacja wielkość złogu (z RIS) × tomograf:
+  `main` 70/15/15 oraz `scanner_lightspeed` (trening na Revolution CT +
+  Optima CT540, test na LightSpeed VCT). Pacjenci z serią natywną tylko 5 mm
+  trafiają do `test_extra`, a z niepewnym opisem do `test`. Pacjent 134 jest
+  wykluczony (`EXCLUDED_PATIENTS`), bo w jego serii nie ma nerek.
+
 ## Ścieżki w manifestach
 
 Manifesty zbioru Chinese (`patient_splits.json`, `preprocessed_ras/manifest.json`,

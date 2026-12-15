@@ -1,0 +1,12 @@
+{
+  "norm_mode": "zscore_global",
+  "split": "train",
+  "hu_window": [
+    -200.0,
+    1000.0
+  ],
+  "n_rois": 346,
+  "train_fingerprint": "aff4eb33dcb2e2c524ac7a5a85f6363514de77e18c73c99db5f936e252389e5a",
+  "mean": 3.578060938502215,
+  "std": 108.77804437133322
+}

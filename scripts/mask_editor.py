@@ -19,6 +19,14 @@ Warstwy w napari (osie danych ``(Z, Y, X)``, ``scale=(1.25, 0.75, 0.75)`` mm):
 Przy zapisie: ``final = where(stone == 1, 1, where(kidney, 2, 0))`` i powrot do
 ``(X, Y, Z)``, dlatego wymazanie kamienia odslania oryginalna nerke.
 
+Jesli w ``--root`` jest ``roi_notes.json`` (Barlicki: ``tools/barlicki_roi_review.py``),
+panel "Opis i podpowiedzi" pokazuje pelny opis badania, podpowiedz, gdzie szukac
+kamieni, i przyciski skoku do podpowiedzi; warstwa ``Podpowiedzi`` zaznacza je
+numerami na obrazie (tylko do odczytu, nie trafia do maski).
+Jesli jest ``review_problems.json`` (Barlicki: ``tools/barlicki_patient_summary.py``),
+ROI z problemem dostaje baner z priorytetem i konkretna czynnoscia, a ``--sort problems``
+ustawia je na poczatku kolejki (P1 -> P5).
+
 Skroty klawiszowe
 -----------------
 Ctrl+S        zapisz maske (jesli zmieniona) -> status ``edited``
@@ -27,6 +35,7 @@ Shift+A       OK bez zmian -> ``approved`` i nastepny
 Shift+F       oznacz ``flagged`` (+ notatka)
 N / P         nastepne / poprzednie ROI
 J             skok do najwiekszego przekroju kamienia / kolejnego komponentu 3D
+G             skok do nastepnej podpowiedzi z ``roi_notes.json`` (jesli plik jest w --root)
 W             cykl presetow okna CT
 K / M         pokaz/ukryj nerke / maske kamienia
 Ctrl+Z        cofnij (rowniez progowanie i Smart Seed), Ctrl+Shift+Z - ponow
@@ -73,7 +82,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--split", choices=("train", "val", "test", "all"), default="train")
     parser.add_argument("--status", choices=("all",) + mio.STATUSES, default="all")
     parser.add_argument("--stone", choices=("all", "only_stone", "only_empty"), default="all")
-    parser.add_argument("--sort", choices=("suspicious", "smallest", "patient"), default="suspicious")
+    parser.add_argument("--sort", choices=SORTS, default="suspicious")
     parser.add_argument("--patient", help="otworz od razu ROI tego pacjenta (np. wd0000_ps)")
     parser.add_argument("--side", choices=("L", "R"), help="strona dla --patient")
     parser.add_argument("--threshold", type=float, default=mio.DEFAULT_HU_THRESHOLD, help="prog HU (domyslnie 130)")
@@ -186,6 +195,29 @@ def _fmt_num(value, digits=1, suffix="") -> str:
 # --------------------------------------------------------------------------
 
 
+SORTS = ("suspicious", "smallest", "patient", "problems")
+
+
+def note_to_html(text: str) -> str:
+    """Tekst podpowiedzi (linie, ``**pogrubienie**``) -> prosty HTML dla QLabel."""
+    import html
+    import re
+
+    lines = []
+    for line in str(text or "").splitlines():
+        escaped = html.escape(line)
+        escaped = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
+        lines.append(escaped)
+    return "<br>".join(lines)
+
+
+def _points_border_kwargs_supported(viewer) -> bool:
+    """napari >= 0.5 uzywa ``border_*`` zamiast ``edge_*`` w warstwie punktow."""
+    import inspect
+
+    return "border_color" in inspect.signature(viewer.add_points).parameters
+
+
 def run_gui(args: argparse.Namespace) -> int:
     import napari
     from qtpy.QtCore import QEvent, QObject, Qt, QTimer
@@ -207,6 +239,7 @@ def run_gui(args: argparse.Namespace) -> int:
         QScrollArea,
         QShortcut,
         QSizePolicy,
+        QTextBrowser,
         QVBoxLayout,
         QWidget,
     )
@@ -240,6 +273,9 @@ def run_gui(args: argparse.Namespace) -> int:
             self.rois = self.manifest["rois"]
             self.by_key = {mio.roi_key(r): r for r in self.rois}
             self.state = mio.ReviewState(self.root)
+            self.notes = mio.load_roi_notes(self.root)
+            self.problems = mio.load_review_problems(self.root)
+            self.hint_index = -1
             self.metrics: dict[str, dict] = {}
             self.queue: list[dict] = []
             self.index = -1
@@ -297,6 +333,22 @@ def run_gui(args: argparse.Namespace) -> int:
                 opacity=0.60, **labels_colormap_kwargs({mio.LABEL_STONE: STONE_RGBA}),
             )
             self.stone_layer.brush_size = 3
+            self.hint_layer = None
+            if self.notes:
+                self.hint_layer = self.viewer.add_points(
+                    np.zeros((0, 3)), name="Podpowiedzi", scale=mio.SPACING_ZYX, size=14,
+                    face_color="transparent", border_color="yellow", border_width=0.12,
+                    out_of_slice_display=True, text={"string": "{label}", "color": "yellow", "size": 11,
+                                                    "anchor": "upper_left"},
+                    properties={"label": np.array([], dtype=str)},
+                ) if _points_border_kwargs_supported(self.viewer) else self.viewer.add_points(
+                    np.zeros((0, 3)), name="Podpowiedzi", scale=mio.SPACING_ZYX, size=14,
+                    face_color="transparent", edge_color="yellow", edge_width=0.12,
+                    out_of_slice_display=True, text={"string": "{label}", "color": "yellow", "size": 11,
+                                                    "anchor": "upper_left"},
+                    properties={"label": np.array([], dtype=str)},
+                )
+                self.hint_layer.editable = False
             self._activate_stone_layer()
 
         def _activate_stone_layer(self):
@@ -313,6 +365,8 @@ def run_gui(args: argparse.Namespace) -> int:
             outer.setContentsMargins(0, 0, 0, 0)
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
+            # Tekst ma sie zawijac do szerokosci panelu zamiast przewijac w poziomie.
+            scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             outer.addWidget(scroll)
             body = QWidget()
             scroll.setWidget(body)
@@ -332,7 +386,7 @@ def run_gui(args: argparse.Namespace) -> int:
             self.cmb_split = self._combo(("train", "val", "test", "all"), args.split)
             self.cmb_status = self._combo(("all",) + mio.STATUSES, args.status)
             self.cmb_stone = self._combo(("all", "only_stone", "only_empty"), args.stone)
-            self.cmb_sort = self._combo(("suspicious", "smallest", "patient"), args.sort)
+            self.cmb_sort = self._combo(SORTS, args.sort)
             for label, combo in (("Split", self.cmb_split), ("Status", self.cmb_status),
                                  ("Kamień", self.cmb_stone), ("Sortowanie", self.cmb_sort)):
                 form.addRow(label, combo)
@@ -341,7 +395,9 @@ def run_gui(args: argparse.Namespace) -> int:
             self.cmb_search.setEditable(True)
             self.cmb_search.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
             for roi in sorted(self.rois, key=lambda r: (r["patient_id"], r["side"])):
-                self.cmb_search.addItem(f"{roi['patient_id']} {roi['side']}  ({roi['split']})", mio.roi_key(roi))
+                problem = self.problems.get(mio.roi_key(roi))
+                tag = "" if problem is None else f"  ⚠ P{problem.get('priority') or '?'}"
+                self.cmb_search.addItem(f"{roi['patient_id']} {roi['side']}  ({roi['split']}){tag}", mio.roi_key(roi))
             completer = self.cmb_search.completer()
             completer.setFilterMode(Qt.MatchFlag.MatchContains)
             completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
@@ -361,12 +417,37 @@ def run_gui(args: argparse.Namespace) -> int:
             self.lbl_info.setWordWrap(True)
             self.lbl_info.setTextFormat(Qt.TextFormat.RichText)
             v.addWidget(self.lbl_info)
+            self.lbl_problem = QLabel()
+            self.lbl_problem.setWordWrap(True)
+            self.lbl_problem.setTextFormat(Qt.TextFormat.RichText)
+            self.lbl_problem.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            self.lbl_problem.setVisible(False)
+            v.addWidget(self.lbl_problem)
             self.lbl_stats = QLabel()
             self.lbl_stats.setTextFormat(Qt.TextFormat.RichText)
             v.addWidget(self.lbl_stats)
             self.lbl_cursor = QLabel("HU pod kursorem: -")
             v.addWidget(self.lbl_cursor)
             layout.addWidget(box)
+
+            # Opis badania i podpowiedzi (roi_notes.json)
+            self.notes_box = QGroupBox("Opis i podpowiedzi (G = następna podpowiedź)")
+            v = QVBoxLayout(self.notes_box)
+            self.lbl_suggestion = QLabel()
+            self.lbl_suggestion.setWordWrap(True)
+            self.lbl_suggestion.setTextFormat(Qt.TextFormat.RichText)
+            self.lbl_suggestion.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            v.addWidget(self.lbl_suggestion)
+            self.hint_buttons = QWidget()
+            self.hint_grid = QGridLayout(self.hint_buttons)
+            self.hint_grid.setContentsMargins(0, 0, 0, 0)
+            v.addWidget(self.hint_buttons)
+            self.txt_report = QTextBrowser()
+            self.txt_report.setMinimumHeight(220)
+            v.addWidget(QLabel("<b>Pełny opis badania</b>"))
+            v.addWidget(self.txt_report)
+            layout.addWidget(self.notes_box)
+            self.notes_box.setVisible(bool(self.notes))
 
             # Akcje
             box = QGroupBox("Akcje")
@@ -440,7 +521,7 @@ def run_gui(args: argparse.Namespace) -> int:
             help_label.setWordWrap(True)
             layout.addWidget(help_label)
             layout.addStretch(1)
-            self.setMinimumWidth(360)
+            self.setMinimumWidth(440 if self.notes else 360)
             self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
 
         def _combo(self, items, current):
@@ -466,6 +547,7 @@ def run_gui(args: argparse.Namespace) -> int:
                 "N": self.action_next,
                 "P": self.action_prev,
                 "J": self.action_jump,
+                "G": self.action_next_hint,
                 "W": self.action_cycle_window,
                 "K": self.action_toggle_kidney,
                 "M": self.action_toggle_stone,
@@ -506,7 +588,7 @@ def run_gui(args: argparse.Namespace) -> int:
             rois = mio.filter_rois(self.rois, self.state, split, status, stone)
             if sort == "suspicious":
                 self.ensure_metrics([r for r in rois if int(r.get("stone_voxels_in_roi", 0)) > 0])
-            self.queue = mio.sort_rois(rois, sort, self.metrics)
+            self.queue = mio.sort_rois(rois, sort, self.metrics, self.problems)
             current = mio.roi_key(self.loaded.roi) if (keep_current and self.loaded) else None
             keys = [mio.roi_key(r) for r in self.queue]
             self.index = keys.index(current) if current in keys else -1
@@ -574,6 +656,8 @@ def run_gui(args: argparse.Namespace) -> int:
             self.warning.setVisible(roi["split"] in ("val", "test"))
             self.viewer.title = f"Mask editor — {roi['split']} / {roi['patient_id']} {roi['side']}"
             self.refresh_info()
+            self.refresh_problem()
+            self.refresh_notes()
             self.refresh_stats()
             self.refresh_progress()
             self.message(f"Wczytano {mio.roi_key(roi)} ({len(components)} komponent(ów) kamienia).")
@@ -595,6 +679,72 @@ def run_gui(args: argparse.Namespace) -> int:
                 + (f" · %HU&gt;130 (kolejka): {_fmt_num(metrics.get('pct_hu_gt_130'))}" if metrics else "")
                 + (f"<br><i>Notatka: {note}</i>" if note else "")
             )
+
+        def refresh_problem(self):
+            entry = self.problems.get(mio.roi_key(self.loaded.roi)) if self.loaded else None
+            if not entry:
+                ok = bool(self.problems) and self.loaded is not None
+                self.lbl_problem.setText("<span style='color:#81c784'>✔ brak problemów z listy przeglądu</span>")
+                self.lbl_problem.setStyleSheet("")
+                self.lbl_problem.setVisible(ok)
+                return
+            import html
+
+            priority = entry.get("priority")
+            color = {1: "#c62828", 2: "#ef6c00", 3: "#f9a825"}.get(priority, "#546e7a")
+            title = (f"⚠ PROBLEM P{priority} – do przejrzenia" if priority else "ℹ UWAGA – znane ustalenia")
+            parts = [f"<b>{title}</b>"]
+            parts += [f"✔ {html.escape(text)}" for text in entry.get("known", [])]
+            parts += [f"• {html.escape(text)}" for text in entry.get("items", [])]
+            self.lbl_problem.setText("<br>".join(parts))
+            self.lbl_problem.setStyleSheet(f"background:{color}; color:white; padding:6px; border-radius:4px;")
+            self.lbl_problem.setVisible(True)
+
+        # ------------------------------------------------------------- notes
+        def current_note(self) -> dict:
+            if not self.loaded:
+                return {}
+            return self.notes.get(mio.roi_key(self.loaded.roi), {})
+
+        def refresh_notes(self):
+            if not self.notes:
+                return
+            note = self.current_note()
+            hints = note.get("hints", [])
+            self.hint_index = -1
+            self.lbl_suggestion.setText(note_to_html(note.get("suggestion", "")) or "<i>Brak notatki dla tego ROI.</i>")
+            self.txt_report.setPlainText(note.get("report", ""))
+            while self.hint_grid.count():
+                item = self.hint_grid.takeAt(0)
+                if item.widget():
+                    item.widget().deleteLater()
+            for i, hint in enumerate(hints):
+                button = self._button(f"{hint['label']}: Z {hint['z']}  ({hint.get('text', '')})",
+                                      lambda *_, i=i: self.goto_hint(i))
+                button.setStyleSheet("QPushButton {text-align:left;}")
+                self.hint_grid.addWidget(button, i, 0)
+            if self.hint_layer is not None:
+                coords = np.array([[h["z"], h["y"], h["x"]] for h in hints], dtype=float).reshape(-1, 3)
+                self.hint_layer.data = coords
+                self.hint_layer.properties = {"label": np.array([h["label"] for h in hints], dtype=str)}
+                self.hint_layer.refresh_text() if hasattr(self.hint_layer, "refresh_text") else None
+                self._activate_stone_layer()
+
+        def goto_hint(self, index: int):
+            hints = self.current_note().get("hints", [])
+            if not hints:
+                self.message("Brak podpowiedzi dla tego ROI.")
+                return
+            self.hint_index = index % len(hints)
+            hint = hints[self.hint_index]
+            self.viewer.dims.set_current_step(0, int(hint["z"]))
+            self.viewer.camera.center = tuple(float(c) * s for c, s in
+                                              zip((hint["z"], hint["y"], hint["x"]), mio.SPACING_ZYX))[1:]
+            self.message(f"Podpowiedź {hint['label']}: z={hint['z']}, y={hint['y']}, x={hint['x']} · "
+                         f"{hint.get('text', '')}")
+
+        def action_next_hint(self):
+            self.goto_hint(self.hint_index + 1)
 
         # ------------------------------------------------------------- stats
         def _on_stone_changed(self, *_):
