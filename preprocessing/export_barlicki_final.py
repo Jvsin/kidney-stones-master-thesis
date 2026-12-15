@@ -343,7 +343,31 @@ def write_report(rois: list[dict], splits_json: dict, path: Path) -> None:
                         r["stone_voxels_in_roi"], r["removed_specks"], r["note"]])
 
 
-def write_readme(splits_json: dict, rois: list[dict], path: Path) -> None:
+def problem_rows(rois: list[dict], splits_json: dict, masks: Path, kidney_ref: Path) -> tuple[list[str], list[str]]:
+    """Markdown rows of the kept kidneys that needed a decision: weak ones and the other validated ones."""
+    split_of = {scheme: {e["patient_id"]: split for split, items in splits_json["schemes"][scheme]["splits"].items()
+                         for e in items} for scheme in SCHEMES}
+    weak, other = [], []
+    for r in sorted(rois, key=lambda r: (sb.patient_number(r["patient_id"]), r["side"])):
+        if "exclusion" in r or not r["decision_reason"]:
+            continue
+        cleaned, _ = clean_mask(np.load(masks / r["mask_npy"]), np.load(kidney_ref / r["mask_npy"]))
+        hu = np.load(masks / r["image_npy"], mmap_mode="r")[cleaned == STONE]
+        stones = (f"{r['stone_components']} / {r['stone_voxels_in_roi']} / {int(hu.min())}–{int(hu.max())}"
+                  if hu.size else "– (pusta)")
+        why = r["decision_reason"].replace("|", "/")
+        for prefix in ("Propozycja Claude, zaakceptowana 2026-12-14: ", "Twoja decyzja 2026-12-14: ",
+                       "Twoja decyzja 2026-12-14. ", "Twoja decyzja; "):
+            why = why.replace(prefix, "")
+        row = (f"| {r['patient_id'].rsplit('_', 1)[1]} {r['side']} | {split_of['main'].get(r['patient_id'], '–')} | "
+               f"{split_of['scanner_lightspeed'].get(r['patient_id'], '–')} | {r['decision']} | {stones} | "
+               f"{(r['note'] or '–').replace('|', '/')} | {why} |")
+        (weak if r["decision"] == "TRENING (słaby)" else other).append(row)
+    return weak, other
+
+
+def write_readme(splits_json: dict, rois: list[dict], path: Path, masks: Path = paths.STONE_MASKS,
+                 kidney_ref: Path = paths.ROI) -> None:
     excluded = [r for r in rois if "exclusion" in r]
     auto = [r for r in excluded if r["exclusion"].startswith("automatycznie")]
     lines = [
@@ -405,6 +429,19 @@ def write_readme(splits_json: dict, rois: list[dict], path: Path) -> None:
         "Podgląd: `python tools\\view_final_barlicki.py` (opcje `--scheme`, `--split`, `--only stone|empty|weak`, np. `105L`).",
         "",
     ]
+    weak, other = problem_rows(rois, splits_json, masks, kidney_ref)
+    header = ["| ROI | main | scanner | Decyzja | Kamienie: składowe / woksele / HU | Notatka z przeglądu | Uzasadnienie |",
+              "|---|---|---|---|---|---|---|"]
+    lines += [f"## Nerki problematyczne w zbiorze", "",
+              f"### Słabe (`weak: true`) – {len(weak)}", "",
+              "Złóg potwierdzony opisem (strona, miejsce, wielkość), ale ledwo widoczny w obrazie: mało wokseli i niski "
+              "szczyt HU (małe albo słabo zwapniałe złogi, rozmyte w warstwach 2,5–5 mm). Zostają w treningu jako "
+              "trudne przykłady; w ewaluacji raportować wyniki z nimi i bez nich.", "", *header, *weak, "",
+              f"### Pozostałe nerki rozstrzygnięte w walidacji – {len(other)}", "",
+              "Nerki, przy których w przeglądzie była wątpliwość (flaga albo notatka), a po walidacji zostały w zbiorze "
+              "z pewną etykietą: złóg potwierdzony albo pewny negatyw (zwapnienia naczyń, torbiele – bez maski). "
+              "Warto je pamiętać przy analizie błędów modelu (np. fałszywe alarmy na zwapnieniach).", "",
+              *header, *other, ""]
     lines += ["## Wykluczone nerki", "", "| ROI | Powód |", "|---|---|"]
     lines += [f"| {r['patient_id'].rsplit('_', 1)[1]} {r['side']} | {r['exclusion']} |"
               for r in sorted(excluded, key=lambda r: (sb.patient_number(r["patient_id"]), r["side"]))]
@@ -493,7 +530,7 @@ def main() -> int:
     (out / "patient_splits.json").write_text(json.dumps(splits_json, indent=2, ensure_ascii=False) + "\n",
                                              encoding="utf-8")
     write_report(rois, splits_json, out / "eksport_raport.csv")
-    write_readme(splits_json, rois, out / "README.md")
+    write_readme(splits_json, rois, out / "README.md", args.masks, args.kidney_ref)
     print("\n".join(verify(out)))
     print(f"Saved: {out}")
     return 0
