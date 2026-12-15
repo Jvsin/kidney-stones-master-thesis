@@ -1,4 +1,4 @@
-﻿"""Training loop for both models (Variant A = baseline without augmentation).
+"""Training loop for both models and the augmentation variants A-D.
 
 * Optimiser: AdamW (Art. 8 Sec. III-D-1; Art. 3 Sec. 3.4 as given in the specification),
   default lr 1e-4 (Art. 8); scheduler: CosineAnnealingLR (default), MultiStepLR or
@@ -10,11 +10,16 @@
   healthy kidney is undefined, see ``metrics.py``). ``best.pt`` + ``last.pt``,
   ``history.csv``, ``config.json`` in the run directory.
 
-Variants B/C/D plug in through ``VARIANTS`` (``register_variant``): a variant supplies
-the training ``transform`` (applied by the train dataset - never to val/test) and an
-optional consistency weight. For a consistency variant (Art. 15 Eq. 3), the transform
-must add ``sample["image_view2"]`` - a second view voxel-aligned with ``sample["image"]``;
-the trainer then adds ``consistency_weight * consistency_kl_loss(logits1, logits2)``.
+Augmentation variants (``VARIANTS``, ``src/training/augmentations.py``, ``docs/augmentacje.md``)
+run on the GPU on the training batch only (never on val/test):
+
+* ``A`` - no augmentation (baseline);
+* ``B`` - classical random spatial + intensity augmentation;
+* ``C`` - GIN + IPA (Art. 15), by default on top of B; two views per image and the loss of
+  Art. 15 Eq. 3: ``Lseg(T1) + Lseg(T2) + consistency_weight * KL`` (``consistency_weight = 10``,
+  Art. 15 Sec. III-D);
+* ``D`` - BucketAugment (Art. 8): the bucket is switched after validation rounds based on
+  the full-ROI validation loss (``val_loss``).
 """
 
 from __future__ import annotations
@@ -38,11 +43,20 @@ from src.data.dataset_25d import KidneyStone25DEvalDataset, KidneyStone25DTrainD
 from src.data.dataset_3d import KidneyStone3DEvalDataset, KidneyStone3DTrainDataset
 from src.data.preprocessing import DEFAULT_MANIFEST
 from src.models import build_model
-from src.training.inference import evaluate_model
+from src.training.augmentations import (
+    BucketAugmenter,
+    ClassicAugConfig,
+    ClassicAugmenter,
+    GinIpaAugmenter,
+    GinIpaConfig,
+    describe,
+)
+from src.training.inference import evaluate_model, validation_loss
 from src.training.losses import SegmentationLoss, consistency_kl_loss
 from src.training.metrics import aggregate_metrics
 
 Transform = Callable[[dict[str, Any]], dict[str, Any]]
+Augmenter = Any  # ClassicAugmenter | GinIpaAugmenter | BucketAugmenter
 
 
 # --------------------------------------------------------------------------- config
@@ -71,7 +85,7 @@ class TrainConfig:
     grad_accum_steps: int = 1
     grad_clip: float = 0.0  # 0 = off
     amp: bool = True
-    early_stopping_patience: int = 0  # in validation rounds; 0 = off
+    early_stopping_patience: int = 15  # in validation rounds (15 x val_every 2 = 30 epochs); 0 = off (D12)
     # data
     norm_mode: str = "minmax"
     num_workers: int = 4
@@ -92,9 +106,21 @@ class TrainConfig:
     # loss
     ce_weight: float = 1.0
     dice_weight: float = 1.0
-    consistency_weight: float | None = None  # None -> variant default
+    consistency_weight: float | None = None  # None -> variant default (C: 10, Art. 15 Sec. III-D)
+    # augmentation (variants B/C/D)
+    aug_seed: int | None = None  # None -> seed
+    lowres_prob: float = 0.0  # B/C: thick-slice simulation (own addition, off by default)
+    c_with_classic: bool = True  # C = B + GIN/IPA (as in Art. 15 Sec. IV-A); False -> GIN/IPA only
+    gin_layers: int = 4  # Art. 15 Tab. III
+    gin_channels: int = 2  # Art. 15 Tab. III
+    gin_kernels: list[int] = field(default_factory=lambda: [1])  # own choice; [1, 3] = original setting (ablation)
+    ipa: bool = True  # False -> GIN only
+    ipa_spacing: float = 0.25  # Art. 15 Sec. III-C-5
+    bucket_count: int = 10  # Art. 8 Sec. III
+    bucket_ops: int = 5  # Art. 8 Sec. III
+    bucket_intensity_scale: float = 1.0  # multiplies additive intensity magnitudes of Art. 8 Tab. I
     # validation
-    val_every: int = 1
+    val_every: int = 2  # also K of BucketAugment (variant D)
     sw_overlap: float = 0.5
     threshold: float = 0.5
     max_val_rois: int | None = None
@@ -114,7 +140,14 @@ class TrainConfig:
         return self.model == "resunet3d"
 
     def resolved_batch_size(self) -> int:
-        return self.batch_size or (2 if self.is_3d else 16)
+        """Default 2 (3D) / 8 (2.5D), the same for ALL variants so that A/B/C/D differ only in
+        augmentation (same optimizer steps per epoch, same number of distinct images per step).
+        2.5D uses 8 instead of 16 (Art. 2) because variant C doubles the forward batch (2 views)
+        and 32 slabs of 3x192x192 exceed 8 GB VRAM; epoch time of A is unchanged (6.3 vs 6.2 min).
+        Decision D11, docs/problemy_trening.md."""
+        if self.batch_size:
+            return self.batch_size
+        return 2 if self.is_3d else 8
 
 
 # --------------------------------------------------------------------------- variants
@@ -122,19 +155,42 @@ class TrainConfig:
 
 @dataclass(frozen=True)
 class VariantSpec:
+    """``build_augmenter`` returns a GPU batch augmenter (``None`` = no augmentation);
+    ``build_transform`` is an optional per-sample CPU transform for the train dataset."""
+
     name: str
     description: str
-    build_transform: Callable[[TrainConfig], Transform | None] = lambda cfg: None
+    build_augmenter: Callable[[TrainConfig], Augmenter | None] = lambda cfg: None
     consistency_weight: float = 0.0
+    build_transform: Callable[[TrainConfig], Transform | None] = lambda cfg: None
+
+
+def _classic(cfg: TrainConfig) -> ClassicAugmenter:
+    return ClassicAugmenter(ClassicAugConfig(p_lowres=cfg.lowres_prob))
+
+
+def _gin_ipa(cfg: TrainConfig) -> GinIpaAugmenter:
+    gin = GinIpaConfig(n_layers=cfg.gin_layers, hidden_channels=cfg.gin_channels,
+                       kernel_sizes=tuple(int(k) for k in cfg.gin_kernels), ipa_spacing=cfg.ipa_spacing,
+                       use_ipa=cfg.ipa)
+    return GinIpaAugmenter(gin, _classic(cfg) if cfg.c_with_classic else None)
+
+
+def _bucket(cfg: TrainConfig) -> BucketAugmenter:
+    seed = cfg.aug_seed if cfg.aug_seed is not None else cfg.seed
+    return BucketAugmenter(cfg.bucket_count, cfg.bucket_ops, seed=seed, intensity_scale=cfg.bucket_intensity_scale)
 
 
 VARIANTS: dict[str, VariantSpec] = {
     "A": VariantSpec("A", "baseline: no augmentation, Dice + CE"),
+    "B": VariantSpec("B", "classical random spatial + intensity augmentation", _classic),
+    "C": VariantSpec("C", "GIN + IPA (Art. 15), two views, Lseg(T1) + Lseg(T2) + 10 * KL", _gin_ipa, 10.0),
+    "D": VariantSpec("D", "BucketAugment (Art. 8): 10 buckets x 5 ops, switched by validation loss", _bucket),
 }
 
 
 def register_variant(spec: VariantSpec) -> None:
-    """Add Variant B/C/D (e.g. from a future ``src/training/augmentations.py``)."""
+    """Add a further variant (e.g. an ablation)."""
     VARIANTS[spec.name] = spec
 
 
@@ -212,10 +268,19 @@ def hard_dice(logits: torch.Tensor, target: torch.Tensor) -> float:
     return 2 * inter / den if den else 1.0
 
 
+def split_views(out: torch.Tensor | list[torch.Tensor]) -> tuple[Any, Any]:
+    """Split the output of a forward pass on ``cat([T1, T2])`` into the two views."""
+    if isinstance(out, torch.Tensor):
+        return tuple(out.chunk(2, dim=0))  # type: ignore[return-value]
+    halves = [o.chunk(2, dim=0) for o in out]
+    return [h[0] for h in halves], [h[1] for h in halves]
+
+
 HISTORY_FIELDS = [
     "epoch", "lr", "train_loss", "train_ce", "train_dice_loss", "train_consistency",
-    "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
-    "val_fp_per_roi", "val_healthy_specificity", "overfit_dice", "val_time_s", "epoch_time_s",
+    "val_loss", "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
+    "val_fp_per_roi", "val_healthy_specificity", "aug_bucket", "aug_reward", "overfit_dice",
+    "val_time_s", "epoch_time_s",
 ]
 
 
@@ -242,6 +307,11 @@ class Trainer:
 
         transform = self.variant.build_transform(cfg)
         self.train_ds, self.val_ds = build_datasets(cfg, transform)
+        self.augmenter = self.variant.build_augmenter(cfg)
+        if self.consistency_weight > 0 and not getattr(self.augmenter, "dual_view", False):
+            raise ValueError(f"consistency_weight > 0 needs a two-view variant (C), got {cfg.variant!r}")
+        self.aug_gen = torch.Generator(device=self.device)
+        self.aug_gen.manual_seed(cfg.aug_seed if cfg.aug_seed is not None else cfg.seed)
         self.model: nn.Module = build_model(cfg.model, **model_kwargs(cfg)).to(self.device)
         self.loss_fn = SegmentationLoss(cfg.ce_weight, cfg.dice_weight)
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
@@ -258,6 +328,7 @@ class Trainer:
                         "resolved_jitter": _default_jitter(cfg), "device": str(self.device),
                         "variant_description": self.variant.description,
                         "consistency_weight_used": self.consistency_weight,
+                        "augmentation": describe(self.augmenter),
                         "n_parameters": sum(p.numel() for p in self.model.parameters())}, indent=2),
             encoding="utf-8",
         )
@@ -309,19 +380,33 @@ class Trainer:
     # ------------------------------------------------------------------ steps
     def _train_step(self, batch: dict[str, Any], step: int, n_steps: int) -> dict[str, float]:
         cfg = self.cfg
-        images = batch["image"].to(self.device, non_blocking=True)
+        images = batch["image"].to(self.device, non_blocking=True).float()
         masks = batch["mask"].to(self.device, non_blocking=True)
+        views = None
+        if self.augmenter is not None:
+            with torch.no_grad():
+                out, masks = self.augmenter(images, masks, self.aug_gen)
+            if getattr(self.augmenter, "dual_view", False):
+                views = out
+            else:
+                images = out
+        consistency = 0.0
         with torch.autocast(self.device.type, enabled=self.amp):
-            logits = self.model(images)
-            loss, parts = self.loss_fn(logits, masks)
-            consistency = 0.0
-            if self.consistency_weight > 0:
-                if "image_view2" not in batch:
-                    raise KeyError("consistency_weight > 0 needs the variant transform to provide 'image_view2'")
-                logits2 = self.model(batch["image_view2"].to(self.device, non_blocking=True))
-                kl = consistency_kl_loss(_main(logits), _main(logits2))
-                loss = loss + self.consistency_weight * kl
-                consistency = float(kl.detach())
+            if views is None:
+                logits = self.model(images)
+                loss, parts = self.loss_fn(logits, masks)
+            else:
+                # Art. 15 Eq. 3: Lseg(f(T1 x), y) + Lseg(f(T2 x), y) + lambda * KL(p1 || p2);
+                # one forward pass on [T1; T2] (InstanceNorm: samples do not interact).
+                logits1, logits2 = split_views(self.model(torch.cat(views, dim=0)))
+                loss1, parts1 = self.loss_fn(logits1, masks)
+                loss2, parts2 = self.loss_fn(logits2, masks)
+                loss = loss1 + loss2
+                parts = {k: (parts1[k] + parts2[k]) / 2.0 for k in parts1}  # logged per view
+                if self.consistency_weight > 0:
+                    kl = consistency_kl_loss(_main(logits1), _main(logits2))
+                    loss = loss + self.consistency_weight * kl
+                    consistency = float(kl.detach())
         self.scaler.scale(loss / cfg.grad_accum_steps).backward()
         if (step + 1) % cfg.grad_accum_steps == 0 or step + 1 == n_steps:
             if cfg.grad_clip > 0:
@@ -359,9 +444,11 @@ class Trainer:
     def validate(self) -> dict[str, Any]:
         rows = evaluate_model(
             self.model, self.val_ds, self.cfg.model, tuple(self.cfg.patch_size), self.cfg.sw_overlap,
-            self.cfg.threshold, self.amp, self.cfg.max_val_rois,
+            self.cfg.threshold, self.amp, self.cfg.max_val_rois, with_loss=True,
         )
-        return aggregate_metrics(rows, ci=False)
+        summary = aggregate_metrics(rows, ci=False)
+        summary["val_loss"] = validation_loss(rows, self.cfg.ce_weight, self.cfg.dice_weight)["loss"]
+        return summary
 
     # ------------------------------------------------------------------ checkpoints
     def _checkpoint(self, epoch: int) -> dict[str, Any]:
@@ -374,6 +461,7 @@ class Trainer:
             "best_metric": self.best_metric,
             "best_epoch": self.best_epoch,
             "config": asdict(self.cfg),
+            "augmenter": self.augmenter.state_dict() if hasattr(self.augmenter, "state_dict") else None,
         }
 
     def _load_checkpoint(self, path: Path) -> None:
@@ -386,6 +474,8 @@ class Trainer:
         self.start_epoch = int(ckpt["epoch"]) + 1
         self.best_metric = float(ckpt["best_metric"])
         self.best_epoch = int(ckpt["best_epoch"])
+        if ckpt.get("augmenter") is not None and hasattr(self.augmenter, "load_state_dict"):
+            self.augmenter.load_state_dict(ckpt["augmenter"])
         print(f"Resumed from {path} at epoch {self.start_epoch}")
 
     def _log(self, row: dict[str, Any]) -> None:
@@ -431,7 +521,13 @@ class Trainer:
                 s = self.validate()
                 row["val_time_s"] = time.time() - t_val
                 metric = s["voxel_positive_mean"]["dice"]["mean"]
+                if hasattr(self.augmenter, "update"):  # Variant D: BucketAugment reward (Art. 8 Alg. 1)
+                    step = self.augmenter.update(s["val_loss"], epoch)
+                    row.update(aug_bucket=step["bucket"], aug_reward=step["reward"])
+                    (self.run_dir / "bucket_augment.json").write_text(
+                        json.dumps(self.augmenter.state_dict(), indent=2), encoding="utf-8")
                 row.update(
+                    val_loss=s["val_loss"],
                     val_dice=metric,
                     val_dice_global=s["voxel_global"]["dice"]["value"],
                     val_recall=s["voxel_positive_mean"]["recall"]["mean"],

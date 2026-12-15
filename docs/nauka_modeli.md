@@ -39,8 +39,9 @@ Po dziesiątkach tysięcy poprawek wagi układają się tak, że sieć rozpoznaj
 ## 1. Jeden krok nauki (iteracja), wspólny dla obu modeli
 
 1. **Batch:** DataLoader podaje paczkę przykładów.
-2. **Augmentacja** (tylko `train`): obroty, zmiany kontrastu, szum. Ten sam kamień za każdym razem
-   wygląda trochę inaczej, więc sieć nie uczy się na pamięć.
+2. **Augmentacja** (tylko `train`, Warianty B/C/D, na GPU): obroty, zmiany kontrastu, szum, GIN/IPA,
+   koszyki BucketAugment. Ten sam kamień za każdym razem wygląda trochę inaczej, więc sieć nie uczy
+   się na pamięć. Wariant A – bez augmentacji. Szczegóły: `docs/augmentacje.md`.
 3. **Forward:** dla każdego woksela sieć zwraca dwie liczby (tło, kamień), które softmax zamienia na
    prawdopodobieństwa, np. 0,93 / 0,07.
 4. **Funkcja straty** mierzy błąd jedną liczbą. Proponowana: **Dice + Cross-Entropy**
@@ -131,7 +132,7 @@ for epoch in range(num_epochs):
 1. **`train_ds.resample_epoch(seed=epoch)`**: wszystkie 5 076 warstw z kamieniem
    i 1,5 × 5 076 = 7 614 nowo wylosowanych warstw bez kamienia, razem **12 690** przykładów.
 2. `shuffle=True` miesza pacjentów oraz warstwy z kamieniem i bez.
-3. Przy batchu 16 to ok. **793 kroki**: forward (maska środkowej warstwy), loss, backward, krok.
+3. Przy batchu 8 (domyślny dla wszystkich wariantów, decyzja D11) to ok. **1586 kroków**: forward (maska środkowej warstwy), loss, backward, krok.
 4. Warstwy bez kamienia rotują się między epokami. W jednej epoce losowane jest 21,8% z nich, więc po
    5 epokach sieć zobaczy ok. 71%, po 10 epokach ok. 91%, a po 20 epokach ok. 99% wszystkich warstw bez kamienia.
 
@@ -174,7 +175,7 @@ for epoch in range(num_epochs):
 | Wejście | `(1, 96, 96, 96)` | `(3, 192, 192)` |
 | Etykieta | `(96, 96, 96)` | `(192, 192)`, środkowa warstwa |
 | Epoka | 1000 losowych patchy | 12 690 warstw, rotowana pula bez kamienia |
-| Kroki / epoka (przykład) | ~500 (batch 2) | ~793 (batch 16) |
+| Kroki / epoka (przykład) | ~500 (batch 2) | ~1586 (batch 8) |
 | Przed epoką | nic | `resample_epoch(epoch)` |
 | Walidacja | sliding window 3D | warstwa po warstwie, złożenie w 3D |
 | Miara | Dice 3D na całym ROI (identyczna dla obu, co pozwala uczciwie porównać modele) | |
@@ -201,7 +202,8 @@ for epoch in range(num_epochs):
 2. AdamW, lr 1e-4, weight decay 1e-2, CosineAnnealingLR do 1e-6 (opcjonalnie MultiStepLR
    lub ReduceLROnPlateau), AMP, seed 42.
 3. Zmierzone na RTX 5070: 3D (batch 2) ok. 100 s treningu i 33 s walidacji na epokę;
-   2.5D (batch 16) ok. 410 s treningu i 95 s walidacji na epokę. Liczba epok: **[do ustalenia]**.
+   2.5D (batch 16) ok. 410 s treningu i 95 s walidacji na epokę (przy batchu 8 czas epoki praktycznie ten sam).
+   Liczba epok: ta sama dla wszystkich wariantów + early stopping (walidacja co 2 epoki, cierpliwość 15 rund = 30 epok; D12).
 4. `val_dice` (wybór `best.pt`) = średni Dice po ROI z kamieniem. Zdrowe nerki oceniane są
    przez `fp_per_healthy_roi` i `healthy_roi_specificity`.
 

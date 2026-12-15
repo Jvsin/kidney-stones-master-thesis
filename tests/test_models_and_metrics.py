@@ -279,7 +279,7 @@ class TrainerSmokeTests(unittest.TestCase):
         from src.training.trainer import get_variant
 
         with self.assertRaises(ValueError):
-            get_variant("B")
+            get_variant("Z")
 
 
 if __name__ == "__main__":

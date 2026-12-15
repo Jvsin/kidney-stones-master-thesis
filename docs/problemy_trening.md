@@ -1,0 +1,106 @@
+# Problemy i decyzje przed nauką modeli
+
+Lista problemów z analizy z 2026-12-15 (kod `src/`, `scripts/`, artykuły w `articles/`).
+Odhaczamy po kolei. Przy każdym punkcie: źródło (artykuł albo własna uwaga), decyzja, stan.
+
+**Stany:** `[ ]` otwarte · `[~]` w trakcie · `[x]` zrobione · `[-]` odrzucone (z powodem)
+
+---
+
+## A. Decyzje do podjęcia (blokują implementację)
+
+| # | Pytanie | Opcje / rekomendacja | Źródło | Decyzja | Stan |
+|---|---|---|---|---|---|
+| D1 | Protokół eksperymentu | Trening tylko na Chinese, Barlicki (+ ICZMP) jako test domeny docelowej, wybór modelu na `val` Chinese; czy dodatkowo treningi na Barlicki `main` / `scanner_lightspeed`? | Art. 15 Sec. IV-A (single-source DG) | Odłożone – użytkownik jeszcze decyduje (2026-12-15) | [ ] |
+| D2 | Wariant C = B + GIN/IPA czy sam GIN/IPA? | Rekomendacja: B + GIN/IPA (w Art. 15 klasyczne augmentacje były zawsze włączone) | Art. 15 Sec. IV-A | **C = B + GIN/IPA** (decyzja 2026-12-15: dodatkowe przykłady, zgodnie z Art. 15 Sec. IV-A); `--no-c-classic` tylko jako ablacja | [x] |
+| D3 | Normalizacja dla wszystkich wariantów | `minmax` (obecnie) albo `zscore_global` (Art. 15); nie zmieniać tylko dla C | Art. 3 Sec. 3.2.1, Art. 15 Sec. IV-A | **`minmax` dla wszystkich wariantów** (2026-12-15). `zscore_global` – opcja ablacyjna (`--norm-mode zscore_global`); przed jej użyciem przy ocenie na innym zbiorze naprawić P3 | [x] |
+| D4 | Zakres Wariantu B | Propozycja: odbicie X, obrót ±10°, skala 0,9–1,1, opcjonalnie elastyczna, jasność/kontrast/gamma/szum/rozmycie; zakresy przeskalowane do okna [-200, 1000] | Art. 15 Sec. IV-A, Art. 8 Tab. I, Art. 3 Sec. 3.1.5, Art. 4, Art. 2 Sec. III-E | Przyjęte tymczasowo (do potwierdzenia): zakresy z `docs/augmentacje.md` pkt 5 | [~] |
+| D5 | Symulacja grubej warstwy (rozmycie / obniżenie rozdzielczości w Z) w B | Nie z artykułów (pomysł z nnU-Net); celuje w główną różnicę zbiorów (Barlicki: 87% warstw 2,5 mm) | własna | Przyjęte tymczasowo (do potwierdzenia): zaimplementowane, domyślnie wyłączone (`--lowres-prob 0`) | [~] |
+| D6 | Sposób implementacji augmentacji | Własny kod torch na GPU (cały batch) albo MONAI (nowa zależność) | Art. 15 Sec. III-B (GIN na GPU); Art. 8 (MONAI) | Własny kod torch na GPU (bez MONAI) | [x] |
+| D7 | GIN w 3D i 2.5D | 3D: własne rozszerzenie na Conv3d + siatka IPA 3D. 2.5D: ta sama 1-kanałowa transformacja na każdą warstwę (rekomendacja) albo mieszanie kanałów 3→3 | Art. 15 (tylko 2D); rozszerzenie własne | **Zatwierdzone** (2026-12-15): 3D – Conv3d + mapa IPA 3D; 2.5D – jedna sieć GIN na 3 warstwy, wspólna mapa IPA. Zagrożenia do opisu w pracy: `docs/augmentacje.md` 6.4 | [x] |
+| D8 | Wariant D (BucketAugment): kiedy i jakie K | Po B i C; K (co ile epok walidacja) do ustalenia – artykuł go nie podaje | Art. 8 Alg. 1 | Przyjęte tymczasowo (do potwierdzenia): zaimplementowane; K = `--val-every` | [~] |
+| D9 | Ensembling model zwykły + model GIN/IPA | Opcja ewaluacji albo pominąć | Art. 15 Sec. IV-E | | [ ] |
+| D10 | Rozmiar jąder GIN (Wariant C) | Wybrano **1**. Odłożone opcje: {1, 3} tylko w 2.5D; {1, 3} wszędzie (ablacja); strażnik kontrastu; jądra 1×3×3 w 3D – szczegóły i liczby w `docs/augmentacje.md` 6.5 | Art. 15 Sec. III-B („małe pola recepcyjne”); pomiar własny | Jądro 1 (decyzja użytkownika 2026-12-15) | [x] |
+| D11 | Batch Wariantu C w 2.5D (8 obrazów × 2 widoki) vs batch 16 w A/B/D | Rekomendacja: C z akumulacją gradientu × 2 (`--grad-accum-steps 2`) → tyle samo aktualizacji wag i różnych obrazów na aktualizację co A/B; alternatywa: batch 8 dla wszystkich wariantów 2.5D. W 3D problem nie występuje (batch 2 = 2 różne patche we wszystkich wariantach) | własna analiza 2026-12-15 | **Batch 8 w 2.5D dla wszystkich wariantów** (2026-12-15): warianty mają się różnić tylko augmentacją; akumulacja gradientu odrzucona. Czas epoki A: 6,3 vs 6,2 min. 3D: batch 2 wszędzie | [x] |
+| D12 | Liczba epok | **Ta sama liczba epok dla wszystkich wariantów + early stopping** (decyzja wstępna 2026-12-15). Do ustalenia: patience (propozycja: walidacja co 2 epoki, patience 15 rund = 30 epok) i metryka (zależy od P5) | własna | **Te same epoki (domyślnie 200) + early stopping: walidacja co 2 epoki, cierpliwość 15 rund = 30 epok** (2026-12-15). Artykuły nie podają cierpliwości dla segmentacji (Art. 7: patience 5 przy limicie 25 epok, klasyfikacja – ok. 20% budżetu; u nas 30/200 = 15%). Metryka early stoppingu = metryka `best.pt` (obecnie Dice, P5 otwarte). K BucketAugment = 2 epoki | [x] |
+| D13 | Waga KL w Wariancie C (λ) | Propozycja: **10** (Art. 15). Pomiar 2026-12-15 (3D, 6 krótkich epok): 10·KL to 1–3% całej straty → KL nie dominuje i nie ściąga sieci do „samego tła”; ryzyko odwrotne – człon może być za słaby przy małych kamieniach. Monitorować `train_consistency`; alternatywy w `docs/augmentacje.md` 6.3 | Art. 15 Sec. III-D; pomiar własny | **λ = 10** (Art. 15), monitorować `train_consistency` (2026-12-15) | [x] |
+
+---
+
+### Proponowane ablacje (na później, decyzja 2026-12-15: na razie bez ablacji)
+
+| # | Ablacja | Pytanie | Jak uruchomić | Źródło |
+|---|---|---|---|---|
+| AB1 | GIN z jądrami {1, 3} | czy adaptacja do małych obiektów (jądro 1) pomaga | `--variant C --gin-kernels 1 3` | `docs/augmentacje.md` 6.5, 6.7 |
+| AB2 | C bez IPA | czy IPA daje coś ponad GIN | `--variant C --no-ipa` | Art. 15 Tab. V |
+| AB3 | C bez KL | czy człon zgodności pomaga | `--variant C --consistency-weight 0` | Art. 15 Sec. IV-D-3 |
+| AB4 | C bez B | efekt samego GIN/IPA wobec A | `--variant C --no-c-classic` | Art. 15 Sec. IV-A |
+| AB5 | GIN bez odwracania kontrastu | czy odwrócenia pomagają w CT → CT | wymaga implementacji | analiza torbieli 41 R, `docs/augmentacje.md` 6.6 |
+| AB6 | `zscore_global` zamiast `minmax` (wszystkie warianty) | wpływ normalizacji | `--norm-mode zscore_global` (najpierw P3) | Art. 15 Sec. IV-A, Art. 4 |
+| AB7 | Pokrętła różnorodności GIN (α ~ U(0,5; 1), nachylenie Leaky ReLU, przesunięcie załamania) | czy więcej różnorodności GIN pomaga | wymaga drobnej implementacji | `docs/augmentacje.md` 6.6 |
+| AB8 | λ (KL) = 1 lub inna normalizacja KL | czy siła członu zgodności ma znaczenie dla małych kamieni | `--consistency-weight 1` / implementacja | `docs/augmentacje.md` 6.3 |
+
+Uwaga: przy jednym ziarnie różnice między ablacjami mogą być mniejsze niż szum między powtórzeniami treningu (propozycja: główne warianty z 3 ziarnami).
+
+---
+
+## B. Błędy w kodzie
+
+| # | Problem | Gdzie | Źródło | Poprawka | Stan |
+|---|---|---|---|---|---|
+| P1 | Strata Wariantu C liczy Dice + CE tylko dla 1. widoku; Eq. 3 wymaga Lseg(T1) + Lseg(T2) + λ·KL | `src/training/trainer.py` (`_train_step`) | Art. 15 Eq. 3 | Lseg na obu widokach | [x] |
+| P2 | Brak domyślnej wagi KL dla Wariantu C (λ_div = 10) | `src/training/trainer.py` (`VARIANTS`) | Art. 15 Sec. III-D | λ = 10 w `VariantSpec` C | [x] |
+| P3 | `zscore_global` przy ocenie na innym zbiorze liczy statystyki z treningowej części **zbioru docelowego** (wyciek + niezgodność z treningiem) | `src/data/common.py` (`resolve_norm_stats`), `scripts/evaluate.py` | własna | Zapisywać mean/std w checkpoincie i używać ich w ewaluacji | [ ] |
+| P4 | Bootstrap losuje nerki, a nie pacjentów (dwie nerki pacjenta są skorelowane) | `src/training/metrics.py` (`bootstrap_ci`, `aggregate_metrics`) | Art. 7 (bootstrap po pacjentach) | Bootstrap klastrowy po `patient_id` | [ ] |
+| P5 | `best.pt` wybierany tylko po Dice nerek z kamieniem, ignoruje FP na zdrowych nerkach (~40% ROI) | `src/training/trainer.py` (`fit`) | Art. 3 Sec. 3.4, Art. 8 (wybór po stracie walidacyjnej) | Do decyzji: strata walidacyjna albo Dice z karą za FP | [ ] |
+
+---
+
+## C. Braki funkcjonalne
+
+| # | Problem | Gdzie | Źródło | Poprawka | Stan |
+|---|---|---|---|---|---|
+| F1 | Brak Wariantu B (klasyczne augmentacje 3D) | nowy `src/training/augmentations.py` | patrz D4–D6 | | [x] |
+| F2 | Brak Wariantu C (GIN + IPA) | jw. + hook batchowy na GPU w trainerze | Art. 15 Sec. III-B, III-C, Eq. 4, Eq. 6 | | [x] |
+| F3 | Brak Wariantu D (BucketAugment) | jw. + logika koszyków w trainerze | Art. 8 Alg. 1, Tab. I | | [x] |
+| F4 | Walidacja nie liczy straty (potrzebne dla D i ew. P5) | `src/training/inference.py`, `trainer.py` | Art. 8 (nagroda z val loss) | Dice + CE na pełnych ROI | [x] |
+| F5 | `evaluate.py` nie rozbija wyników na `weak`, tomograf, grubość warstwy | `scripts/evaluate.py`, `metrics.py` | README etapu 06 Barlicki (raport z `weak` i bez) | | [ ] |
+| F6 | Augmentacje przestrzenne mogą usunąć małe kamienie (4–10 wokseli) | przyszły `augmentations.py` | własna | Maska metodą najbliższego sąsiada + kontrola utraty kamienia | [x] |
+| F7 | Zakresy z Art. 8 Tab. I nie pasują do naszej skali (Art. 8: min–max pełnego HU badania; my: okno [-200, 1000]) | przyszły `augmentations.py` | Art. 8 Sec. III-D-1 | Przeskalować zakresy intensywności / szumu | [~] |
+
+---
+
+## D. Niespójności i dokumentacja
+
+| # | Problem | Gdzie | Poprawka | Stan |
+|---|---|---|---|---|
+| N1 | Metryki liczą kamienie 6-spójnie, eksport Barlicki 26-spójnie (Chinese: 1289 vs 1223 kamieni) | `src/training/metrics.py`, `preprocessing/export_barlicki_final.py` | Ujednolicić i opisać | [ ] |
+| N2 | `requirements.txt` bez `torch` (i ew. `monai`) | `requirements.txt` | Dopisać | [ ] |
+| N3 | `docs/nauka_modeli.md` krok 2 opisuje augmentacje, których nie ma | `docs/nauka_modeli.md` | Zaktualizować po F1–F3 | [~] |
+| N4 | Sekcja „Struktura projektu” w README nieaktualna (`datasets/raw/` itd.) | `README.md` | Zaktualizować | [ ] |
+| N5 | Docstring powołuje się na „Art. 3 Table 1” jako źródło układu sieci; Table 1 to wyniki, układ (24–320, InstanceNorm, LeakyReLU) jest własny | `src/models/resunet3d.py` | Poprawić cytowanie | [ ] |
+| N6 | Okno [-200, 1000] w Art. 4 dotyczy klasyfikatora FP, nie segmentacji; Art. 3 używa [-135, 215] | `src/data/preprocessing.py` (docstring) | Doprecyzować cytowanie | [ ] |
+| N7 | Hiperparametry nie z artykułów: weight decay 1e-2, cosine LR, wagi Gaussa w sliding window, Dice tylko dla kamienia liczony na batchu | `trainer.py`, `inference.py`, `losses.py` | Oznaczyć w pracy jako własne wybory (albo zmienić na wartości z artykułów) | [ ] |
+
+---
+
+## E. Uwagi do opisania w pracy (bez zmian w kodzie)
+
+- Główna różnica Chinese ↔ Barlicki to rozmiar kamieni i grubość warstw, nie jasność tkanek: HU miąższu 26,3 vs 27,7; maks. HU kamienia 1380 vs 707; 2,5 mm: 46% vs 87% badań. GIN tego nie symuluje (zmienia tylko intensywność/teksturę).
+- Niezrównoważenie klas w Barlickim 4× silniejsze (0,153% vs 0,038% wokseli); mediana 137 vs 1548 wokseli kamienia na nerkę z kamieniem.
+- Różny sposób rysowania masek (Chinese: 3D Slicer + radiolodzy, Art. 3 Sec. 3.1.3; Barlicki: próg ≥ 130 HU na siatce po resamplingu) obniża Dice niezależnie od modelu.
+- Wariant C: ok. 2× dłuższy trening i 2,5× więcej pamięci (Art. 15 Sec. V); możliwy lekki spadek na domenie źródłowej (Art. 15 Sec. IV-E).
+
+---
+
+## Dziennik zmian
+
+| Data | Punkt | Co zrobiono |
+|---|---|---|
+| 2026-12-15 | — | Utworzenie listy na podstawie analizy |
+| 2026-12-15 | F1–F4, F6, P1, P2, D6 | Warianty B, C, D w `src/training/augmentations.py`; strata C wg Art. 15 Eq. 3 (Lseg na obu widokach, KL × 10); `val_loss` na pełnych ROI; ochrona małych kamieni. Opis: `docs/augmentacje.md`. D2–D5, D7, D8 przyjęte tymczasowo |
+| 2026-12-15 | D10 | Jądra GIN = 1 (`--gin-kernels`, domyślnie 1); naprawiona degeneracja GIN na danych ≥ 0 (standaryzacja próbki, Art. 15 Sec. IV-A); pomiar `scripts/measure_gin_contrast.py`; stary rysunek zachowany jako `figures/aug_variant_C_stara_wersja_art15_jadra_1_3.png` |
+| 2026-12-15 | D10 | Analiza rodziny przekształceń GIN (jądro 1) i test torbieli (41 R): odwrócenia kontrastu zostają, jądro 1 bez zmian do wyników; pokrętła zapisane w `docs/augmentacje.md` 6.6 |
+| 2026-12-15 | D1–D3, D7, D11–D13 | Decyzje: C = B + GIN/IPA; minmax (zscore jako ablacja); D7 zatwierdzone z opisem zagrożeń; te same epoki + early stopping (wstępnie); D11 i D13 – propozycje; lista ablacji AB1–AB8 |
+| 2026-12-15 | D11–D13 | Batch 8 w 2.5D dla wszystkich wariantów; `val_every` 2, early stopping 15 rund (30 epok); λ = 10 |
+| 2026-12-15 | F7 | Zakresy Art. 8 Tab. I wzięte dosłownie + `--bucket-intensity-scale`; szum 0,3 zakrywa kamień – do decyzji |

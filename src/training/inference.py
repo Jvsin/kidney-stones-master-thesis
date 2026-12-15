@@ -169,6 +169,33 @@ def predict_sample(
     raise ValueError(f"Unknown model kind {kind!r}")
 
 
+def roi_loss_terms(prob: np.ndarray, gt: np.ndarray, eps: float = 1e-7) -> dict[str, float]:
+    """Sums for the full-ROI validation loss: binary CE over voxels and soft-Dice terms."""
+    p = np.clip(prob.astype(np.float64), eps, 1.0 - eps)
+    g = np.asarray(gt).astype(bool)
+    ce = -(np.log(p[g]).sum() + np.log1p(-p[~g]).sum())
+    return {
+        "loss_ce_sum": float(ce),
+        "loss_n_voxels": int(p.size),
+        "loss_intersection": float(p[g].sum()),
+        "loss_prob_sum": float(p.sum()),
+        "loss_gt_sum": float(g.sum()),
+    }
+
+
+def validation_loss(rows: Sequence[dict[str, Any]], ce_weight: float = 1.0, dice_weight: float = 1.0,
+                    smooth: float = 1e-5) -> dict[str, float]:
+    """``ce_weight * CE + dice_weight * (1 - softDice)`` over the whole split, the same form as the
+    training loss (CE averaged over voxels, Dice of the stone class pooled over all ROIs as
+    ``batch_dice``). Used as the BucketAugment reward signal (Art. 8 Alg. 1)."""
+    n = sum(r["loss_n_voxels"] for r in rows)
+    ce = sum(r["loss_ce_sum"] for r in rows) / max(1, n)
+    inter = sum(r["loss_intersection"] for r in rows)
+    den = sum(r["loss_prob_sum"] + r["loss_gt_sum"] for r in rows)
+    dice = 1.0 - (2.0 * inter + smooth) / (den + smooth)
+    return {"loss": ce_weight * ce + dice_weight * dice, "ce": ce, "dice": dice}
+
+
 def evaluate_model(
     model: nn.Module,
     dataset: Iterable[dict[str, Any]] | Any,
@@ -179,8 +206,12 @@ def evaluate_model(
     amp: bool = True,
     max_rois: int | None = None,
     verbose: bool = False,
+    with_loss: bool = False,
 ) -> list[dict[str, Any]]:
-    """Run full-ROI 3D inference on an eval dataset and return per-ROI metric dicts."""
+    """Run full-ROI 3D inference on an eval dataset and return per-ROI metric dicts.
+
+    ``with_loss=True`` adds the sums needed for the validation loss (``loss_*`` keys,
+    see ``roi_loss_terms`` / ``validation_loss``)."""
     was_training = model.training
     model.eval()
     rows: list[dict[str, Any]] = []
@@ -192,6 +223,8 @@ def evaluate_model(
             gt = sample["pad_info"].crop(sample["mask"].numpy())
             row = {"patient_id": sample["patient_id"], "side": sample["side"]}
             row.update(compute_roi_metrics(prob >= threshold, gt))
+            if with_loss:
+                row.update(roi_loss_terms(prob, gt))
             rows.append(row)
             if verbose:
                 print(f"  [{idx + 1}/{n}] {row['patient_id']}_{row['side']} dice={row['dice']:.4f}", flush=True)
