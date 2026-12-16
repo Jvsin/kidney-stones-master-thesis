@@ -86,6 +86,12 @@ Kroki:
   # d) kontrola (musi wyjść 1756)
   find datasets -name "*.npy" | wc -l
 
+  # d2) zbiór łączony Chinese + Barlicki (biegi 9-12 planu): buduje datasets/combined/
+  #     z twardych dowiązań do skopiowanych plików - bez dodatkowego miejsca na dysku
+  python tools/build_combined.py
+  #     (po zbudowaniu "find datasets -name '*.npy' | wc -l" pokaże więcej plików - to te same
+  #      dane widziane drugi raz przez dowiązania; do sprawdzenia: python tools/build_combined.py --check)
+
   # e) pełna kontrola danych, GPU i Comet (po instalacji środowiska, docs/plan_nauki.md)
   python scripts/run_plan.py --check-data
 
@@ -93,8 +99,9 @@ UWAGI
   * Dane muszą leżeć na dysku komputera - NIE uruchamiać nauki bezpośrednio z pendrive'a
     (trening czyta pliki losowo przez wiele godzin; pendrive byłby za wolny).
   * Manifest Chinese jest też w Gicie - kopia z pendrive'a jest identyczna, nadpisanie nie szkodzi.
+  * Zbioru łączonego (datasets/combined/) NIE kopiuje się na pendrive - powstaje na miejscu (krok d2).
   * Klucz Comet: w katalogu repozytorium  cp comet.config.example .comet.config
     i wkleić klucz w miejsce WKLEJ_TUTAJ_KLUCZ_API (pierwsza linia pliku musi zostać: [comet]).
   * DANE BARLICKIEGO TO DANE PACJENTÓW: pendrive przechowywać bezpiecznie (najlepiej
     zaszyfrowany), po skopiowaniu usunąć dane z pendrive'a, po zakończeniu nauki usunąć je
-    z komputera na uczelni (rm -rf datasets/barlicki). Nigdy nie dodawać ich do Gita.
+    z komputera na uczelni (rm -rf datasets/barlicki datasets/combined). Nigdy nie dodawać ich do Gita.
