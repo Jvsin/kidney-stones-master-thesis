@@ -196,8 +196,8 @@ def fig_d(batches, dev, out: Path, seed: int) -> None:
             xa, ma = apply_bucket_ops(x, m, aug.buckets[k], g)
             show(axes[row, len(ops) + k], *axial(xa, ma), f"koszyk {k}")
     lines = [f"koszyk {k}: " + ", ".join(f"{n} {v:g}" for n, v in aug.buckets[k]) for k in range(n_buckets)]
-    fig.suptitle("Wariant D – BucketAugment (Art. 8): każda operacja osobno przy maksymalnej sile z Tab. I "
-                 "i trzy przykładowe koszyki (5 operacji, p = 1). Skala szarości stała [0, 1].\n" + "\n".join(lines),
+    fig.suptitle(f"Wariant D – BucketAugment (Art. 8), profil zakresów: {aug.ranges} (szum i wygładzanie złagodzone; reszta jak Tab. I): "
+                 "każda operacja osobno przy maksymalnej sile i trzy przykładowe koszyki (5 operacji, p = 1). Skala szarości stała [0, 1].\n" + "\n".join(lines),
                  fontsize=8)
     fig.savefig(out, dpi=130)
     plt.close(fig)

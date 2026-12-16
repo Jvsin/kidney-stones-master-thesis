@@ -8,12 +8,17 @@ so the 3D and 2.5D models are compared with the same measure.
   - ``global``: TP/FP/FN summed over all ROIs of the split (one big volume),
   - ``positive_mean``: mean over ROIs that contain a stone (per-ROI Dice is undefined
     (0/0) for a healthy kidney, so healthy ROIs are judged by object-level FP instead).
-* Size strata (Art. 3 Sec. 3.1.4 / Table 3): volume of the largest 6-connected GT
+* Size strata (Art. 3 Sec. 3.1.4 / Table 3): volume of the largest 26-connected GT
   component in the ROI: ``small <= 28 mm^3``, ``medium 28-315 mm^3``, ``large > 315 mm^3``.
   Dice is stratified per ROI (largest component); object detection per GT object (its own size).
-* Object metrics (``scipy.ndimage.label``, 6-connectivity; Art. 2 Sec. III-F, Art. 4
+* Object metrics (``scipy.ndimage.label``, **26-connectivity**; Art. 2 Sec. III-F, Art. 4
   Sec. 4 Fig. 4-5): a GT stone is detected if >= 1 predicted voxel overlaps it; a
   predicted component is a false positive if it overlaps no GT voxel.
+  26-connectivity (voxels touching by a face, edge or corner form one object) - decision N1
+  2026-12-16: the articles do not specify it; 6-connectivity split stones into diagonal
+  fragments (Chinese +5.4% objects, Barlicki +4.3%, fragments median 8 voxels) that counted as
+  separate, easily "missed" stones; the Barlicki export, mask editor and viewers use 26 too.
+  The Chinese split (tools/split_chinese.py) stays 6-connected (size class differs for 1 ROI).
 * ``bootstrap_ci``: percentile bootstrap over ROIs, 95% CI (Art. 7 Sec. 2.10).
 """
 
@@ -31,7 +36,7 @@ VOXEL_VOLUME_MM3 = float(np.prod(SPACING_ZYX_MM))  # 0.703125
 SIZE_CATEGORIES = ("small", "medium", "large")
 SMALL_MAX_MM3 = 28.0
 LARGE_MIN_MM3 = 315.0
-CONNECTIVITY_6 = ndimage.generate_binary_structure(3, 1)
+CONNECTIVITY_26 = ndimage.generate_binary_structure(3, 3)  # 3x3x3 neighbourhood
 VOXEL_METRICS = ("dice", "iou", "precision", "recall")
 
 
@@ -81,8 +86,8 @@ def compute_roi_metrics(
         "recall": _ratio(tp, n_gt) if has_stone else math.nan,
     }
 
-    gt_lab, n_gt_obj = ndimage.label(gt, structure=CONNECTIVITY_6)
-    pred_lab, n_pred_obj = ndimage.label(pred, structure=CONNECTIVITY_6)
+    gt_lab, n_gt_obj = ndimage.label(gt, structure=CONNECTIVITY_26)
+    pred_lab, n_pred_obj = ndimage.label(pred, structure=CONNECTIVITY_26)
     detected = set(np.unique(gt_lab[pred & (gt_lab > 0)]).tolist())
     tp_pred = set(np.unique(pred_lab[gt & (pred_lab > 0)]).tolist())
     gt_sizes_mm3 = np.bincount(gt_lab.ravel(), minlength=n_gt_obj + 1)[1:] * voxel_volume_mm3

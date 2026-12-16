@@ -89,6 +89,8 @@ def parse_args(argv: list[str] | None = None) -> TrainConfig:
     p.add_argument("--bucket-count", type=int, default=d.bucket_count)
     p.add_argument("--bucket-ops", type=int, default=d.bucket_ops)
     p.add_argument("--bucket-intensity-scale", type=float, default=d.bucket_intensity_scale)
+    p.add_argument("--bucket-ranges", choices=["small_objects", "art8"], default=d.bucket_ranges,
+                   help="D: ranges softened for small objects (default) or literal Art. 8 Tab. I (ablation)")
     # validation / misc
     p.add_argument("--val-every", type=int, default=d.val_every)
     p.add_argument("--sw-overlap", type=float, default=d.sw_overlap)

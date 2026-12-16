@@ -170,10 +170,22 @@ class MetricTests(unittest.TestCase):
         self.assertEqual((r["gt_objects_small"], r["detected_objects_small"]), (1, 0))
         self.assertEqual((r["gt_objects_large"], r["detected_objects_large"]), (1, 1))
 
-    def test_six_connectivity(self):
-        gt = np.zeros((3, 3, 3), bool)
-        gt[0, 0, 0] = gt[1, 1, 1] = True  # touch only by a corner -> 2 objects
-        self.assertEqual(compute_roi_metrics(gt, gt)["n_gt_objects"], 2)
+    def test_26_connectivity(self):
+        # decision N1: voxels touching by a corner or an edge belong to ONE stone
+        gt = np.zeros((5, 5, 5), bool)
+        gt[0, 0, 0] = gt[1, 1, 1] = True  # corner contact
+        gt[3, 3, 3] = gt[4, 4, 3] = True  # edge contact
+        r = compute_roi_metrics(gt, gt)
+        self.assertEqual(r["n_gt_objects"], 2)
+        # a prediction that hits only the main part still detects the whole (diagonally joined) stone
+        pred = np.zeros_like(gt)
+        pred[1, 1, 1] = pred[4, 4, 3] = True
+        r = compute_roi_metrics(pred, gt)
+        self.assertEqual((r["n_detected_objects"], r["n_fp_objects"]), (2, 0))
+        # separated by one empty voxel -> two objects
+        far = np.zeros((5, 5, 5), bool)
+        far[0, 0, 0] = far[2, 2, 2] = True
+        self.assertEqual(compute_roi_metrics(far, far)["n_gt_objects"], 2)
 
     def test_size_category_boundaries(self):
         self.assertEqual(VOXEL_VOLUME_MM3, 0.703125)

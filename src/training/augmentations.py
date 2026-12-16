@@ -245,11 +245,16 @@ def per_sample_blur(x: Tensor, sigma: Tensor, apply: Tensor) -> Tensor:
     return out
 
 
-def per_sample_sharpen(x: Tensor, alpha: Tensor, apply: Tensor, sigma1: float, sigma2: float) -> Tensor:
-    """MONAI ``GaussianSharpen``: ``b1 = G(x, s1); b2 = G(b1, s2); out = b1 + alpha * (b1 - b2)``."""
+def per_sample_sharpen(x: Tensor, alpha: Tensor, apply: Tensor, sigma1: float | Sequence[float] | Tensor,
+                       sigma2: float) -> Tensor:
+    """MONAI ``GaussianSharpen`` formula: ``b1 = G(x, s1); b2 = G(b1, s2); out = b1 + alpha * (b1 - b2)``.
+
+    ``sigma1``: one value, one value per spatial axis, or a per-sample tensor ``(B, n_axes)``.
+    """
     out = x.clone()
     for i in torch.nonzero(apply).flatten().tolist():
-        b1 = gaussian_blur(x[i : i + 1], sigma1)
+        s1 = sigma1[i].tolist() if isinstance(sigma1, Tensor) else sigma1
+        b1 = gaussian_blur(x[i : i + 1], s1)
         b2 = gaussian_blur(b1, sigma2)
         out[i : i + 1] = b1 + float(alpha[i]) * (b1 - b2)
     return out
@@ -518,7 +523,7 @@ class GinIpaAugmenter:
 
 
 # Art. 8 Tab. I: (minimum, maximum) magnitude; each range split into 15 bins (Sec. II-B-1).
-BUCKET_OP_RANGES: dict[str, tuple[float, float] | None] = {
+BUCKET_OP_RANGES_ART8: dict[str, tuple[float, float] | None] = {
     "identity": None,
     "translation": (0.0, 10.0),  # voxels, shift ~ U(-m, m) per axis
     "elastic": (50.0, 150.0),  # MONAI-style magnitude (see elastic_displacement)
@@ -526,14 +531,33 @@ BUCKET_OP_RANGES: dict[str, tuple[float, float] | None] = {
     "rotation": (0.0, 0.52),  # rad, ~ U(-m, m) per axis
     "intensity": (0.1, 1.0),  # additive offset ~ U(-m, m)
     "contrast": (1.0, 5.0),  # gamma ~ U(1, m)
-    "sharpening": (10.0, 30.0),  # alpha of GaussianSharpen
+    "sharpening": (10.0, 30.0),  # alpha of RandGaussianSharpen (its default range)
     "smoothing": (0.1, 2.0),  # Gaussian sigma (voxels)
     "gaussian_noise": (0.1, 0.3),  # noise std
 }
-BUCKET_OPS: tuple[str, ...] = tuple(BUCKET_OP_RANGES)
+# Softened for small objects (decision 2026-12-15, docs/augmentacje.md 7.4): only the operations that
+# measurably erase stones are changed - noise (Tab. I max 0.3 = 360 HU: 82% of 3D draws lose > 75% of
+# the stone contrast -> 0.05 = 60 HU: 1%) and smoothing (sigma 2: 20% -> sigma 1: 0%). Real noise in the
+# kidney is ~18 HU (0.015). The other ranges keep Tab. I (measured: no stone loss).
+BUCKET_OP_RANGES_SMALL: dict[str, tuple[float, float] | None] = {
+    **BUCKET_OP_RANGES_ART8,
+    "smoothing": (0.1, 1.0),
+    "gaussian_noise": (0.01, 0.05),
+}
+BUCKET_RANGE_PROFILES: dict[str, dict[str, tuple[float, float] | None]] = {
+    "small_objects": BUCKET_OP_RANGES_SMALL,  # default
+    "art8": BUCKET_OP_RANGES_ART8,  # literal Tab. I (ablation)
+}
+BUCKET_OP_RANGES = BUCKET_OP_RANGES_SMALL  # default profile
+BUCKET_OPS: tuple[str, ...] = tuple(BUCKET_OP_RANGES_ART8)
 SPATIAL_OPS = {"translation", "elastic", "zoom", "rotation"}
 N_BINS = 15
-SHARPEN_SIGMAS = (3.0, 1.0)  # MONAI GaussianSharpen defaults (sigma1, sigma2) - not given in Art. 8
+# "sharpening" = MONAI RandGaussianSharpen (decision D14, 2026-12-15): its default alpha range (10, 30) is
+# exactly Art. 8 Tab. I; defaults sigma1 ~ U(0.5, 1.0) per axis, sigma2 = 0.5. The deterministic
+# GaussianSharpen (sigma1 = 3, sigma2 = 1) used before first blurred ~5-voxel stones away (17% of 3D draws
+# lost > 75% of the stone contrast vs 0%; docs/augmentacje.md 7.4). Alpha = the bucket's fixed magnitude.
+SHARPEN_SIGMA1_RANGE = (0.5, 1.0)
+SHARPEN_SIGMA2 = 0.5
 BUCKET_ELASTIC_SIGMA = 7.0  # not given in Art. 8 - own
 
 
@@ -578,7 +602,8 @@ def apply_bucket_ops(images: Tensor, masks: Tensor, ops: Sequence[tuple[str, flo
         elif name == "contrast":
             images = adjust_gamma(images, _uniform(b, 1.0, mag, gen, dev))
         elif name == "sharpening":
-            images = per_sample_sharpen(images, torch.full((b,), mag, device=dev), all_samples, *SHARPEN_SIGMAS)
+            sigma1 = _uniform(b * nd, *SHARPEN_SIGMA1_RANGE, gen, dev).view(b, nd)
+            images = per_sample_sharpen(images, torch.full((b,), mag, device=dev), all_samples, sigma1, SHARPEN_SIGMA2)
         elif name == "smoothing":
             images = per_sample_blur(images, torch.full((b,), mag, device=dev), all_samples)
         elif name == "gaussian_noise":
@@ -591,17 +616,23 @@ class BucketAugmenter:
 
     * ``n_buckets`` buckets of ``n_ops`` operations drawn at start (without repetition inside
       a bucket - own choice); every operation gets a fixed magnitude drawn from 15 bins of its
-      Tab. I range; application probability 1. Default ``n_buckets=10, n_ops=5`` (Sec. III).
+      range; application probability 1. Default ``n_buckets=10, n_ops=5`` (Sec. III).
+      ``ranges``: ``"small_objects"`` (default, noise and smoothing softened) or ``"art8"`` (Tab. I).
     * After every validation (every K epochs): if ``L_new > L_prev`` -> ``Q[c] -= 1`` and switch to
       the next bucket in order; otherwise ``Q[c] += 1`` (Alg. 1 lines 9-13); ``L_prev = L_new``.
     """
 
     dual_view = False
 
-    def __init__(self, n_buckets: int = 10, n_ops: int = 5, seed: int = 0, intensity_scale: float = 1.0) -> None:
+    def __init__(self, n_buckets: int = 10, n_ops: int = 5, seed: int = 0, intensity_scale: float = 1.0,
+                 ranges: str = "small_objects") -> None:
         if n_buckets < 1 or not 1 <= n_ops <= len(BUCKET_OPS):
             raise ValueError("n_buckets must be >= 1 and 1 <= n_ops <= 10")
+        if ranges not in BUCKET_RANGE_PROFILES:
+            raise ValueError(f"ranges must be one of {sorted(BUCKET_RANGE_PROFILES)}, got {ranges!r}")
         rng = np.random.default_rng(seed)
+        self.ranges = ranges
+        op_ranges = BUCKET_RANGE_PROFILES[ranges]
         self.intensity_scale = float(intensity_scale)
         self.buckets: list[list[tuple[str, float]]] = []
         for _ in range(n_buckets):
@@ -609,7 +640,7 @@ class BucketAugmenter:
             bucket = []
             for idx in chosen:
                 name = BUCKET_OPS[int(idx)]
-                rng_range = BUCKET_OP_RANGES[name]
+                rng_range = op_ranges[name]
                 mag = 0.0 if rng_range is None else float(np.linspace(*rng_range, N_BINS)[rng.integers(N_BINS)])
                 bucket.append((name, round(mag, 6)))
             self.buckets.append(bucket)
@@ -639,7 +670,8 @@ class BucketAugmenter:
 
     def state_dict(self) -> dict[str, Any]:
         return {"buckets": [[list(op) for op in b] for b in self.buckets], "q": list(self.q), "current": self.current,
-                "l_prev": self.l_prev, "history": list(self.history), "intensity_scale": self.intensity_scale}
+                "l_prev": self.l_prev, "history": list(self.history), "intensity_scale": self.intensity_scale,
+                "ranges": self.ranges}
 
     def load_state_dict(self, state: dict[str, Any]) -> None:
         self.buckets = [[(str(n), float(m)) for n, m in b] for b in state["buckets"]]
@@ -648,6 +680,7 @@ class BucketAugmenter:
         self.l_prev = float(state["l_prev"])
         self.history = list(state.get("history", []))
         self.intensity_scale = float(state.get("intensity_scale", self.intensity_scale))
+        self.ranges = str(state.get("ranges", self.ranges))
 
 
 def describe(obj: Any) -> dict[str, Any]:
@@ -657,5 +690,6 @@ def describe(obj: Any) -> dict[str, Any]:
     if isinstance(obj, GinIpaAugmenter):
         return {"type": "gin_ipa", **asdict(obj.cfg), "classic": describe(obj.classic) if obj.classic else None}
     if isinstance(obj, BucketAugmenter):
-        return {"type": "bucket", "buckets": obj.buckets, "intensity_scale": obj.intensity_scale}
+        return {"type": "bucket", "ranges": obj.ranges, "op_ranges": BUCKET_RANGE_PROFILES[obj.ranges],
+                "buckets": obj.buckets, "intensity_scale": obj.intensity_scale}
     return {"type": None}

@@ -1,11 +1,8 @@
 # Jak przebiega nauka modeli: 3D Res U-Net i 2.5D U-Net3+
 
 Dokument opisuje krok po kroku, co dzieje się podczas treningu obu modeli segmentacji kamieni
-nerkowych na oczyszczonym zbiorze Guangzhou (`datasets/chinese/preprocessed_roi_sdt/manifest.json`).
-Liczby pochodzą z zaimplementowanych datasetów (`src/data/`).
-
-Elementy oznaczone **[do ustalenia]** nie są jeszcze zaimplementowane. Podane wartości to propozycje
-oparte na artykułach.
+nerkowych – **stan kodu z 2026-12-16** (`src/training/`, `scripts/train.py`). Szczegóły augmentacji:
+[augmentacje.md](augmentacje.md); otwarte decyzje: [problemy_trening.md](problemy_trening.md).
 
 ---
 
@@ -22,37 +19,48 @@ Po dziesiątkach tysięcy poprawek wagi układają się tak, że sieć rozpoznaj
 
 ### Dane
 
+Trening domyślnie na zbiorze Guangzhou (`datasets/chinese/preprocessed_roi_sdt/manifest.json`;
+inny zbiór: `--manifest`). Jednostką jest **ROI jednej nerki** (0,75 × 0,75 × 1,25 mm).
+
 | Split | ROI (nerki) | w tym z kamieniem | Rola |
 |---|---|---|---|
 | `train` | 346 | 205 | sieć zmienia na nich wagi |
-| `val` | 74 | 46 | wybór najlepszej epoki i hiperparametrów |
+| `val` | 74 | 46 | wybór najlepszej epoki, early stopping, nagroda BucketAugment (Wariant D) |
 | `test` | 75 | 46 | ocena końcowa, **uruchamiana raz** |
 
-- Podział jest rozłączny na poziomie pacjenta: obie nerki pacjenta są zawsze w tym samym splicie
-  (Art. 9 Sec. 4.3, Art. 13 *Data preparation*). Sprawdza to `load_manifest()`.
-- Augmentacja działa wyłącznie na `train`. Datasety ewaluacyjne nie mają losowości.
-- Normalizacja: okno HU [-200, 1000], potem `minmax` do [0, 1] (szczegóły w `src/data/preprocessing.py`).
+- Podział jest rozłączny na poziomie pacjenta: obie nerki pacjenta są zawsze w tym samym splicie.
+  Sprawdza to `load_manifest()`.
+- Rola zbiorów Barlicki i ICZMP (tylko test czy także trening) – decyzja D1, otwarta.
+- Augmentacja działa wyłącznie na batchu treningowym. Walidacja i test widzą zwykłe obrazy.
+- Normalizacja: okno HU [−200, 1000], potem `minmax` do [0, 1] (`src/data/preprocessing.py`).
 - Maska: `1` = kamień, `0` = tło i nerka.
 
 ---
 
 ## 1. Jeden krok nauki (iteracja), wspólny dla obu modeli
 
-1. **Batch:** DataLoader podaje paczkę przykładów.
-2. **Augmentacja** (tylko `train`, Warianty B/C/D, na GPU): obroty, zmiany kontrastu, szum, GIN/IPA,
-   koszyki BucketAugment. Ten sam kamień za każdym razem wygląda trochę inaczej, więc sieć nie uczy
-   się na pamięć. Wariant A – bez augmentacji. Szczegóły: `docs/augmentacje.md`.
+1. **Batch:** DataLoader podaje paczkę przykładów (3D: 2 patche, 2.5D: 8 slabów – tak samo we
+   wszystkich wariantach, decyzja D11).
+2. **Augmentacja na GPU** (`src/training/augmentations.py`), zależnie od wariantu:
+
+   | Wariant | Co się dzieje z batchem |
+   |---|---|
+   | **A** | nic |
+   | **B** | klasyczne: odbicie L–P, obrót ±10° + skala, deformacja elastyczna, jasność, kontrast, gamma, szum, rozmycie |
+   | **C** | B, potem GIN + IPA → **dwa widoki** T1 i T2 każdego obrazu (sieć dostaje 2× więcej obrazów) |
+   | **D** | bieżący koszyk BucketAugment (5 operacji, zawsze wszystkie) |
+
 3. **Forward:** dla każdego woksela sieć zwraca dwie liczby (tło, kamień), które softmax zamienia na
    prawdopodobieństwa, np. 0,93 / 0,07.
-4. **Funkcja straty** mierzy błąd jedną liczbą. Proponowana: **Dice + Cross-Entropy**
-   (Art. 8 Sec. III-D-1, Art. 11 Sec. 4.2, Art. 15 Sec. III-D). **[do ustalenia]**
-   - Cross-Entropy ocenia każdy woksel osobno i uczy precyzyjnych krawędzi.
-   - Dice loss ocenia nakładanie się całej plamy na prawdziwą i nie daje się oszukać tłem
-     (kamień to ok. 0,05% wokseli ROI).
-5. **Backward:** gradient, czyli dla każdej wagi kierunek, w którym zmniejsza się błąd.
-6. **Krok optymalizatora:** każda waga przesuwa się o krok wielkości *learning rate*.
-   Przykłady z artykułów: AdamW, lr 1e-4 (Art. 8); Adam, lr 3e-4 (Art. 15); SGD, lr 1e-2 (Art. 11).
-   **[do ustalenia]**
+4. **Funkcja straty** – **Dice + Cross-Entropy**, wagi 1 : 1 (Art. 8, Art. 11, Art. 15):
+   - Cross-Entropy ocenia każdy woksel osobno i uczy precyzyjnych krawędzi;
+   - Dice ocenia nakładanie się całej plamy na prawdziwą i nie daje się oszukać tłem (kamień to
+     ok. 0,05% wokseli ROI). Liczony tylko dla klasy „kamień”, łącznie dla całego batcha (*batch Dice*);
+   - **Wariant C:** `Lseg(T1) + Lseg(T2) + 10 · KL(T1 ‖ T2)` (Art. 15 Eq. 3) – oba widoki mają trafić
+     w maskę i dać zgodne predykcje.
+5. **Backward:** gradient, czyli dla każdej wagi kierunek, w którym zmniejsza się błąd. Obliczenia w
+   mieszanej precyzji (AMP) ze skalowaniem gradientu.
+6. **Krok optymalizatora:** **AdamW**, lr 1e-4 (Art. 8), weight decay 1e-2.
 
 ---
 
@@ -60,54 +68,64 @@ Po dziesiątkach tysięcy poprawek wagi układają się tak, że sieć rozpoznaj
 
 ### Przykład treningowy
 
-- Kostka `96 × 96 × 96` (Art. 8 Sec. III-D-1), tensor `(1, 96, 96, 96)`, i maska `(96, 96, 96)`.
+- Kostka `96 × 96 × 96` (Art. 8), tensor `(1, 96, 96, 96)`, maska `(96, 96, 96)`.
 - Źródło: `KidneyStone3DTrainDataset`.
 - Sposób losowania:
   - z prawdopodobieństwem `fg_prob = 0.65`: nerka z kamieniem, patch wokół losowego woksela kamienia
     przesunięty o ±32 woksele (*jitter*), przy czym kamień zawsze zostaje w patchu;
   - w pozostałych przypadkach: dowolna nerka (również zdrowa) i losowy patch;
-  - ROI mniejsze niż 96 (minimalne Z = 77) są dopełniane symetrycznie wartością -1024 HU, czyli 0 po normalizacji.
+  - ROI mniejsze niż 96 (minimalne Z = 77) są dopełniane symetrycznie wartością −1024 HU, czyli 0
+    po normalizacji.
 - Obserwacja: losowe patche zawierają kamień w ok. 54% przypadków, bo ROI są ciasne. Łącznie ok. 84%
-  patchy ma kamień. Wartość `fg_prob` można później obniżyć.
+  patchy ma kamień.
 
 ### Epoka
 
 Patche są losowane, więc epoka to umowna liczba losowań: `samples_per_epoch = 1000`.
 
-**Część treningowa** (przy batchu 2 to ok. 500 kroków):
+**Część treningowa** (batch 2 → **500 kroków**):
 
 1. `model.train()`.
-2. 500 razy: wylosuj 2 patche `(2, 1, 96, 96, 96)`, augmentacja, forward, loss, backward, krok optymalizatora.
-3. Zapisz średnią stratę treningową.
+2. 500 razy: wylosuj 2 patche `(2, 1, 96, 96, 96)` → augmentacja wariantu → forward → strata →
+   backward → krok AdamW. W Wariancie C do sieci trafiają 4 obrazy (T1 i T2 obu patchy).
+3. Zapisz średnią stratę treningową (`train_loss`, `train_ce`, `train_dice_loss`, `train_consistency`).
 
-**Część walidacyjna** (`model.eval()`, `torch.no_grad()`, wagi się nie zmieniają):
+**Część walidacyjna – co 2 epoki** (`model.eval()`, bez gradientu, bez augmentacji):
 
 1. Dla każdego z 74 ROI z `KidneyStone3DEvalDataset`:
-   - **sliding window:** okno 96³ przesuwane po całym wolumenie z zakładką (np. 50%), w miejscach
-     zakładek wyniki się uśrednia (Art. 8: okno 128³);
-   - próg 0,5 daje binarną predykcję;
-   - `pad_info.crop(pred)` usuwa padding, wynik ma kształt `orig_shape`;
-   - Dice dla tego ROI.
-2. Średni Dice z `val` to wynik epoki. Jeśli jest najlepszy dotąd, zapisujemy `best.pt`.
-3. Scheduler learning rate, np. spadek ×0,1 w połowie treningu (Art. 8). **[do ustalenia]**
+   - **sliding window:** okno 96³ przesuwane po całym wolumenie z zakładką 50%; w miejscach zakładek
+     wyniki są uśredniane z wagami Gaussa (środek okna ważniejszy niż brzegi);
+   - próg 0,5 daje binarną predykcję; `pad_info.crop(...)` usuwa dopełnienie;
+   - metryki ROI: Dice, IoU, precyzja, czułość, wykrycia kamieni, fałszywe alarmy oraz składniki
+     straty walidacyjnej. Kamienie (obiekty) liczone są **26-spójnie** – woksele stykające się ścianą,
+     krawędzią albo rogiem to jeden kamień (decyzja N1).
+2. `val_dice` = średni Dice po ROI **z kamieniem** (Dice zdrowej nerki jest nieokreślony); jeśli
+   najlepszy dotąd → `best.pt`. Dodatkowo: `val_loss` (Dice + CE na pełnych ROI – nagroda dla
+   Wariantu D), Dice globalny, czułość, precyzja, czułość obiektowa, fałszywe alarmy na ROI,
+   swoistość dla zdrowych nerek.
+3. **Wariant D:** po walidacji aktualizacja koszyka (pogorszenie `val_loss` → następny koszyk).
+4. Scheduler: **cosine** od 1e-4 do 1e-6 w ciągu 200 epok (krok po każdej epoce).
 
 ### Szkic pętli
 
 ```python
-for epoch in range(num_epochs):
+for epoch in range(200):
     model.train()
-    for batch in train_loader:                 # 1000 patchy / batch_size
-        logits = model(batch["image"].cuda())  # (B, 2, 96, 96, 96)
-        loss = dice_ce(logits, batch["mask"].cuda())
-        optimizer.zero_grad(); loss.backward(); optimizer.step()
+    for batch in train_loader:                          # 1000 patchy / batch 2 = 500 kroków
+        x, y = batch["image"].cuda(), batch["mask"].cuda()
+        x, y = augmenter(x, y)                          # A: brak; C: zwraca (T1, T2)
+        with autocast():
+            loss = dice_ce(model(x), y)                 # C: Lseg(T1) + Lseg(T2) + 10 * KL
+        scaler.scale(loss).backward(); scaler.step(optimizer); scaler.update()
     scheduler.step()
 
-    model.eval()
-    with torch.no_grad():
-        for sample in val_loader:              # batch_size=1, collate_eval
-            prob = sliding_window(model, sample["image"], roi=(96, 96, 96), overlap=0.5)
-            pred = sample["pad_info"][0].crop(prob.argmax(1))
-            ...                                # Dice na orig_shape
+    if (epoch + 1) % 2 == 0:                            # walidacja co 2 epoki
+        rows = evaluate_model(model, val_ds, ...)       # sliding window, metryki na pełnych ROI
+        val_dice, val_loss = ...
+        augmenter.update(val_loss)                      # tylko Wariant D
+        if val_dice > best: save("best.pt")
+        if 15 walidacji bez poprawy: break               # early stopping (30 epok)
+    save("last.pt")
 ```
 
 ---
@@ -118,7 +136,7 @@ for epoch in range(num_epochs):
 
 - Trzy kolejne warstwy osiowe `[z-1, z, z+1]` jako 3 kanały: tensor `(3, 192, 192)`.
 - Etykieta: maska **tylko środkowej** warstwy `z`, kształt `(192, 192)`.
-- Ciągłość w osi Z: Art. 11 Sec. 3.1 / Fig. 3. Rozmiar 192×192: Art. 15 Sec. IV-A.
+- Ciągłość w osi Z: Art. 11. Rozmiar 192 × 192: Art. 15.
 - Na brzegach wolumenu powtarzamy warstwę brzegową: `[0, 0, 1]`.
 - Źródło: `KidneyStone25DTrainDataset`.
 - Indeks warstw w `train`: **5 076** z kamieniem (`positive_slices`) i **34 870** bez (`negative_slices`).
@@ -129,83 +147,119 @@ for epoch in range(num_epochs):
 
 **Część treningowa:**
 
-1. **`train_ds.resample_epoch(seed=epoch)`**: wszystkie 5 076 warstw z kamieniem
+1. **`train_ds.resample_epoch(seed + epoch)`**: wszystkie 5 076 warstw z kamieniem
    i 1,5 × 5 076 = 7 614 nowo wylosowanych warstw bez kamienia, razem **12 690** przykładów.
 2. `shuffle=True` miesza pacjentów oraz warstwy z kamieniem i bez.
-3. Przy batchu 8 (domyślny dla wszystkich wariantów, decyzja D11) to ok. **1586 kroków**: forward (maska środkowej warstwy), loss, backward, krok.
+3. Batch 8 → **1586 kroków**: augmentacja wariantu → forward → strata (maska środkowej warstwy) →
+   backward → krok. W Wariancie C sieć dostaje 16 obrazów (T1 i T2 każdego slabu); GIN i mapa IPA są
+   wspólne dla trzech warstw slabu.
 4. Warstwy bez kamienia rotują się między epokami. W jednej epoce losowane jest 21,8% z nich, więc po
-   5 epokach sieć zobaczy ok. 71%, po 10 epokach ok. 91%, a po 20 epokach ok. 99% wszystkich warstw bez kamienia.
+   5 epokach sieć zobaczy ok. 71%, po 10 epokach ok. 91%, a po 20 epokach ok. 99% wszystkich warstw
+   bez kamienia.
 
-**Część walidacyjna** (dla każdego z 74 ROI):
+**Część walidacyjna – co 2 epoki** (dla każdego z 74 ROI):
 
 1. `KidneyStone25DEvalDataset` zwraca cały wolumen `(Z, Y', X')`. XY jest dopełnione do wielokrotności
    16 (min. 192), bo U-Net czterokrotnie zmniejsza obraz o połowę (2⁴ = 16).
 2. `volume_to_slabs(image)` daje `(Z, 3, Y', X')`, czyli jeden wycinek na warstwę.
-3. Predykcja wszystkich warstw w paczkach i złożenie z powrotem w wolumen 3D (jak w Art. 11 Sec. 3.1).
-4. `pad_info.crop(...)`, potem **Dice 3D na całym ROI**, tak samo jak w modelu 3D.
+3. Predykcja wszystkich warstw w paczkach i złożenie z powrotem w wolumen 3D (Art. 11).
+4. `pad_info.crop(...)`, potem **te same metryki 3D na całym ROI** co w modelu 3D, `best.pt`,
+   aktualizacja koszyka (D), scheduler, early stopping – jak w punkcie 2.
 
 ### Szkic pętli
 
 ```python
-for epoch in range(num_epochs):
-    train_ds.resample_epoch(seed=epoch)        # obowiązkowo przed każdą epoką
+for epoch in range(200):
+    train_ds.resample_epoch(seed + epoch)               # obowiązkowo przed każdą epoką
     model.train()
-    for batch in train_loader:                 # shuffle=True
-        logits = model(batch["image"].cuda())  # (B, 2, 192, 192)
-        loss = dice_ce(logits, batch["mask"].cuda())
-        optimizer.zero_grad(); loss.backward(); optimizer.step()
+    for batch in train_loader:                          # 12 690 slabów / batch 8 = 1586 kroków
+        x, y = augmenter(batch["image"].cuda(), batch["mask"].cuda())
+        ...                                             # jak w 3D
     scheduler.step()
 
-    model.eval()
-    with torch.no_grad():
-        for sample in val_loader:              # batch_size=1, collate_eval
-            slabs = volume_to_slabs(sample["image"][0])            # (Z, 3, Y', X')
-            pred = torch.cat([model(c.cuda()).argmax(1).cpu()
-                              for c in slabs.split(32)])           # (Z, Y', X')
-            pred = sample["pad_info"][0].crop(pred)
-            ...                                                    # Dice 3D na orig_shape
+    if (epoch + 1) % 2 == 0:
+        for sample in val_ds:
+            slabs = volume_to_slabs(sample["image"])    # (Z, 3, Y', X')
+            prob = cat([softmax(model(c))[:, 1] for c in slabs.split(16)])   # (Z, Y', X')
+            ...                                         # metryki 3D na orig_shape, jak w 3D
 ```
 
 ---
 
-## 4. Porównanie
+## 4. Porównanie modeli
 
 | | 3D Res U-Net | 2.5D U-Net3+ |
 |---|---|---|
 | Wejście | `(1, 96, 96, 96)` | `(3, 192, 192)` |
 | Etykieta | `(96, 96, 96)` | `(192, 192)`, środkowa warstwa |
+| Batch (wszystkie warianty) | 2 | 8 |
 | Epoka | 1000 losowych patchy | 12 690 warstw, rotowana pula bez kamienia |
-| Kroki / epoka (przykład) | ~500 (batch 2) | ~1586 (batch 8) |
-| Przed epoką | nic | `resample_epoch(epoch)` |
+| Kroki / epoka | 500 | 1586 |
+| Przed epoką | nic | `resample_epoch` |
 | Walidacja | sliding window 3D | warstwa po warstwie, złożenie w 3D |
-| Miara | Dice 3D na całym ROI (identyczna dla obu, co pozwala uczciwie porównać modele) | |
+| Miara | metryki 3D na całym ROI – identyczne dla obu, co pozwala uczciwie porównać modele | |
+
+### Czas (RTX 5070 Laptop, 8 GB, AMP; pomiary 2026-12-15)
+
+| | 3D, trening / epoka | 2.5D, trening / epoka |
+|---|---:|---:|
+| A, B, D | ok. 1,6 min | ok. 6,3 min |
+| C (2 widoki) | ok. 3,1 min | ok. 13 min |
+| walidacja (co 2 epoki) | ok. 0,6 min | ok. 1,6 min |
+
+Pełne 200 epok to w 3D ok. 6 h (A/B/D) i 11 h (C), w 2.5D ok. 24 h (A/B/D) i 46 h (C);
+early stopping zwykle to skraca.
 
 ---
 
 ## 5. Przebieg wielu epok
 
-- Liczba epok w artykułach: 100 (Art. 11), 500 (Art. 8), 1000 (Art. 10), 2000 (Art. 15).
-  **[do ustalenia]**
-- Śledzimy dwie krzywe:
+- **Limit 200 epok, ten sam dla wszystkich wariantów** (decyzja D12). Dla porównania w artykułach:
+  100 (Art. 11), 150 (Art. 2), 200 (Art. 3), 500 (Art. 8), 1000 (Art. 10), 2000 (Art. 15).
+- **Early stopping:** walidacja co 2 epoki; trening kończy się po **15 walidacjach (30 epokach) bez
+  poprawy** `val_dice`. Artykuły nie podają cierpliwości dla segmentacji (Art. 7: 5 epok przy limicie
+  25, klasyfikacja).
+- Scheduler cosine jest rozpisany na pełne 200 epok – przy wcześniejszym zatrzymaniu learning rate nie
+  zdąży spaść do minimum.
+- Śledzimy krzywe w `runs/<bieg>/history.csv`:
   - **strata treningowa:** zwykle spada przez cały czas;
-  - **Dice walidacyjny:** rośnie, potem się wypłaszcza. Spadek przy dalej malejącej stracie
-    treningowej oznacza **przeuczenie**.
-- Używamy wag z **najlepszej epoki na walidacji** (`best.pt`), a nie z ostatniej.
-  Opcjonalnie early stopping.
-- `test` uruchamiamy raz, na końcu, dla ostatecznie wybranych modeli.
+  - **`val_dice` i `val_loss`:** rosną / spadają, potem się wypłaszczają. Spadek `val_dice` przy dalej
+    malejącej stracie treningowej oznacza **przeuczenie**;
+  - Wariant C: `train_consistency` (człon KL); Wariant D: `aug_bucket`, `aug_reward`
+    (+ `bucket_augment.json`).
+- Używamy wag z **najlepszej epoki na walidacji** (`best.pt`), a nie z ostatniej (`last.pt` służy do
+  wznawiania: `--resume runs/<bieg>/last.pt`).
+- `test` uruchamiamy raz, na końcu, dla ostatecznie wybranych modeli:
+  `python scripts\evaluate.py --checkpoint runs\<bieg>\best.pt --split test` (metryki z 95% przedziałami
+  bootstrap, podział na małe / średnie / duże kamienie).
 
 ---
 
-## 6. Stan implementacji (Wariant A, `src/training/`, `scripts/train.py`)
+## 6. Ustawienia treningu i ich pochodzenie
 
-1. Funkcja straty: Dice (tylko kamień, batch Dice, smooth 1e-5) + Cross-Entropy, wagi 1:1.
-2. AdamW, lr 1e-4, weight decay 1e-2, CosineAnnealingLR do 1e-6 (opcjonalnie MultiStepLR
-   lub ReduceLROnPlateau), AMP, seed 42.
-3. Zmierzone na RTX 5070: 3D (batch 2) ok. 100 s treningu i 33 s walidacji na epokę;
-   2.5D (batch 16) ok. 410 s treningu i 95 s walidacji na epokę (przy batchu 8 czas epoki praktycznie ten sam).
-   Liczba epok: ta sama dla wszystkich wariantów + early stopping (walidacja co 2 epoki, cierpliwość 15 rund = 30 epok; D12).
-4. `val_dice` (wybór `best.pt`) = średni Dice po ROI z kamieniem. Zdrowe nerki oceniane są
-   przez `fp_per_healthy_roi` i `healthy_roi_specificity`.
+| Ustawienie | Wartość | Źródło |
+|---|---|---|
+| Strata | Dice (tylko kamień, batch Dice, smooth 1e-5) + CE, 1 : 1 | Dice + CE: Art. 8, 11, 15; szczegóły Dice – własne |
+| Strata Wariantu C | `Lseg(T1) + Lseg(T2) + 10·KL` | Art. 15 Eq. 3, Sec. III-D |
+| Optymalizator | AdamW, lr 1e-4 | Art. 8 |
+| Weight decay | 1e-2 | własne (domyślne PyTorch) |
+| Scheduler | cosine 1e-4 → 1e-6 | własne (Art. 8: MultiStep, Art. 3: ReduceLROnPlateau – dostępne opcją `--scheduler`) |
+| Batch | 3D: 2, 2.5D: 8 – wszystkie warianty | 3D: Art. 8; 2.5D: własne (D11; Art. 2 ma 16) |
+| Epoki / early stopping | 200 / 15 walidacji co 2 epoki | własne (D12) |
+| Patch / wejście | 96³ / 3 × 192 × 192 | Art. 8 / Art. 11 + Art. 15 |
+| `fg_prob`, `neg_to_pos_ratio`, jitter | 0,65 / 1,5 / ±32 i ±24 | własne |
+| Sliding window | okno 96³, zakładka 50%, wagi Gaussa | własne (Art. 8: okno 128³) |
+| Próg predykcji | 0,5 | – |
+| Mieszana precyzja (AMP), ziarno | tak, 42 | – |
+| Wybór `best.pt` / early stopping | `val_dice` (średni Dice ROI z kamieniem) | do decyzji – P5 (alternatywa: `val_loss`) |
+
+---
+
+## 7. Otwarte kwestie wpływające na trening
+
+- **D1** – na czym trenujemy i walidujemy (Chinese / Barlicki / ICZMP).
+- **P5** – kryterium wyboru `best.pt` i early stoppingu (`val_dice` pomija fałszywe alarmy na zdrowych
+  nerkach).
 
 ---
 

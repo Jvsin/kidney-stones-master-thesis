@@ -1,0 +1,10 @@
+# Osobne środowisko dla TotalSegmentatora (.venv-totalseg; sprawdzone na Pythonie 3.12).
+# Używane tylko przez preprocessing/run_totalseg_barlicki.py i preprocessing/run_totalseg_iczmp.py:
+#   .\.venv-totalseg\Scripts\python preprocessing\run_totalseg_barlicki.py
+#
+# PyTorch z obsługą GPU instaluj najpierw z indeksu PyTorch, np.:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu130
+# Używane wersje: TotalSegmentator 2.18.0, nnunetv2 2.8.1, torch 2.14.1+cu130.
+TotalSegmentator>=2.4
+nibabel>=5.3,<6
+numpy>=2,<3

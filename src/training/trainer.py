@@ -74,7 +74,7 @@ class TrainConfig:
     deterministic: bool = False  # True: deterministic cuDNN kernels (slower)
     # optimisation
     epochs: int = 200
-    batch_size: int | None = None  # None -> 2 (3D) / 16 (2.5D)
+    batch_size: int | None = None  # None -> 2 (3D) / 8 (2.5D), the same for all variants (D11)
     lr: float = 1e-4
     weight_decay: float = 1e-2
     scheduler: str = "cosine"  # "cosine" | "multistep" | "plateau" | "none"
@@ -119,6 +119,7 @@ class TrainConfig:
     bucket_count: int = 10  # Art. 8 Sec. III
     bucket_ops: int = 5  # Art. 8 Sec. III
     bucket_intensity_scale: float = 1.0  # multiplies additive intensity magnitudes of Art. 8 Tab. I
+    bucket_ranges: str = "small_objects"  # "small_objects" (noise/smoothing softened) | "art8" (Tab. I)
     # validation
     val_every: int = 2  # also K of BucketAugment (variant D)
     sw_overlap: float = 0.5
@@ -178,7 +179,8 @@ def _gin_ipa(cfg: TrainConfig) -> GinIpaAugmenter:
 
 def _bucket(cfg: TrainConfig) -> BucketAugmenter:
     seed = cfg.aug_seed if cfg.aug_seed is not None else cfg.seed
-    return BucketAugmenter(cfg.bucket_count, cfg.bucket_ops, seed=seed, intensity_scale=cfg.bucket_intensity_scale)
+    return BucketAugmenter(cfg.bucket_count, cfg.bucket_ops, seed=seed, intensity_scale=cfg.bucket_intensity_scale,
+                           ranges=cfg.bucket_ranges)
 
 
 VARIANTS: dict[str, VariantSpec] = {

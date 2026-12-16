@@ -153,6 +153,29 @@ class GinIpaTests(unittest.TestCase):
 
 
 class BucketTests(unittest.TestCase):
+    def test_bucket_range_profiles(self):
+        from src.training.augmentations import BUCKET_RANGE_PROFILES
+        small, art8 = BUCKET_RANGE_PROFILES["small_objects"], BUCKET_RANGE_PROFILES["art8"]
+        self.assertEqual(art8["gaussian_noise"], (0.1, 0.3))  # Art. 8 Tab. I
+        changed = {k for k in art8 if small[k] != art8[k]}
+        self.assertEqual(changed, {"gaussian_noise", "smoothing"})
+        for name, mag in BucketAugmenter(10, 5, seed=3, ranges="art8").buckets[0]:
+            rng = art8[name]
+            self.assertTrue(rng is None or rng[0] - 1e-6 <= mag <= rng[1] + 1e-6)
+        with self.assertRaises(ValueError):
+            BucketAugmenter(ranges="nope")
+
+    def test_sharpening_does_not_blur_small_stone(self):
+        # RandGaussianSharpen (sigma1 0.5-1): a 3-voxel-wide stone stays the brightest structure (D14)
+        images = torch.full((2, 1, 16, 16, 16), 0.2)
+        masks = torch.zeros(2, 16, 16, 16, dtype=torch.long)
+        masks[:, 7:10, 7:10, 7:10] = 1
+        images[masks.unsqueeze(1).bool()] = 0.8
+        out, _ = apply_bucket_ops(images, masks, [("sharpening", 30.0)], _gen())
+        stone = masks.unsqueeze(1).bool()
+        for i in range(2):
+            self.assertGreater(float(out[i][stone[i]].mean() - out[i][~stone[i]].mean()), 0.5)
+
     def test_bucket_initialisation(self):
         aug = BucketAugmenter(10, 5, seed=1)
         self.assertEqual(len(aug.buckets), 10)

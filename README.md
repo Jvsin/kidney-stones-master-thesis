@@ -6,12 +6,56 @@ nerkowych.
 
 ## Struktura projektu
 
-- `datasets/raw/` – oryginalne dane wejściowe.
-- `datasets/interim/` – dane pośrednie powstające podczas przetwarzania.
-- `datasets/processed/` – dane przygotowane do treningu i ewaluacji.
-- `preprocessing/` – kod wstępnego przetwarzania obrazów i masek.
-- `models/` – implementacje modeli bazowych i proponowanej metody.
-- `tools/` – pomocnicze skrypty do pracy z danymi i eksperymentami.
+```
+articles/                 artykuły źródłowe (PDF); numeracja „Art. 1–15” używana w kodzie i dokumentacji
+datasets/                 dane lokalne – obrazy nie trafiają do Gita (patrz „Dane medyczne i Git”)
+├── chinese/              zbiór Guangzhou (Art. 3): part1–5 (NIfTI), preprocessed_ras/,
+│                         preprocessed_roi_sdt/ (ROI nerek używane w treningu), patient_splits.json
+├── barlicki/             zbiór szpitalny – cały folder poza Gitem; etapy 00–06,
+│                         zbiór dla modeli: 06_zbior_koncowy/
+└── iczmp/                zbiór testowy ICZMP: DICOM, RAS, ROI nerek (bez masek kamieni)
+docs/                     nauka_modeli.md (przebieg treningu), augmentacje.md (warianty A–D),
+                          problemy_trening.md (lista problemów i decyzji)
+figures/                  rysunki: przykłady zbiorów, normalizacja, augmentacje
+preprocessing/            przygotowanie danych: orientacja RAS, TotalSegmentator, ROI nerek,
+                          eksport zbioru Barlicki
+src/
+├── data/                 wczytywanie ROI, okno HU i normalizacja, datasety 3D i 2.5D
+├── models/               3D Res U-Net, 2.5D U-Net3+
+└── training/             pętla treningu, augmentacje (warianty B, C, D), funkcje straty,
+                          inferencja na pełnym ROI, metryki
+scripts/                  train.py, evaluate.py, edytor masek, wizualizacje, pomiar augmentacji
+tools/                    podziały zbiorów, weryfikacja, przeglądarki DICOM / NIfTI / ROI
+tests/                    testy (pytest)
+runs/                     wyniki treningów: checkpointy, history.csv, config.json (poza Gitem)
+models/                   pusty katalog (pozostałość; kod modeli jest w src/models/)
+```
+
+## Instalacja
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu132
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pytest -q tests
+```
+
+PyTorch z obsługą GPU trzeba zainstalować z indeksu PyTorch dla posiadanej wersji CUDA
+(sam `requirements.txt` na Windows instaluje wersję tylko na CPU). TotalSegmentator
+działa w osobnym środowisku `.venv-totalseg` (`requirements-totalseg.txt`).
+
+## Trening i ewaluacja modeli
+
+```powershell
+python scripts\train.py --model resunet3d --variant A        # 3D Res U-Net, bez augmentacji
+python scripts\train.py --model unet3plus25d --variant C     # 2.5D U-Net3+, B + GIN/IPA
+python scripts\evaluate.py --checkpoint runs\<bieg>\best.pt --split val
+python scripts\visualize_augmentations.py                    # rysunki augmentacji w figures/
+```
+
+Warianty augmentacji: A – bez augmentacji, B – klasyczne, C – GIN + IPA (Art. 15),
+D – BucketAugment (Art. 8). Opis, źródła i nasze adaptacje: `docs/augmentacje.md`;
+przebieg treningu: `docs/nauka_modeli.md`; otwarte decyzje: `docs/problemy_trening.md`.
 
 ## Weryfikacja zbioru Chinese
 
@@ -39,7 +83,8 @@ Wynikowy raport jest lokalny i ignorowany przez Git.
 
 Stały podział 70% / 15% / 15% jest tworzony wyłącznie na poziomie pacjenta.
 Stratyfikacja obejmuje brak kamienia oraz wielkość największego pojedynczego
-kamienia, mierzoną jako objętość największej składowej 6-spójnej w masce:
+kamienia, mierzoną jako objętość największej składowej 6-spójnej w masce (podział zostaje
+6-spójny; metryki obiektowe w ewaluacji liczą kamienie 26-spójnie – `docs/problemy_trening.md`, N1):
 
 - mały: $0 < V \leq 28\ \mathrm{mm}^3$
 - średni: $28 < V \leq 315\ \mathrm{mm}^3$

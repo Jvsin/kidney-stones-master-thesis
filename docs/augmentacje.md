@@ -440,9 +440,9 @@ Wymiar 3D: operacje we wszystkich osiach; 2.5D: w płaszczyźnie.
 | rotation | 0–0,52 rad | kąt ~ U(−m, m) wokół każdej osi (do 30°) |
 | intensity | 0,1–1 | przesunięcie intensywności ~ U(−m, m) |
 | contrast | 1–5 | gamma ~ U(1, m) (jak MONAI `AdjustContrast`) |
-| sharpening | 10–30 | jak MONAI `GaussianSharpen`: `b1 = G(x, 3); b2 = G(b1, 1); b1 + m · (b1 − b2)` (σ domyślne MONAI) |
-| smoothing | 0,1–2 | filtr Gaussa σ = m wokseli |
-| gaussian_noise | 0,1–0,3 | szum N(0, m) |
+| sharpening | 10–30 | jak MONAI **`RandGaussianSharpen`** (decyzja D14, 7.4): `b1 = G(x, σ1); b2 = G(b1, 0,5); b1 + m · (b1 − b2)`, σ1 ~ U(0,5; 1) osobno w każdej osi, m = α koszyka |
+| smoothing | 0,1–2 (**u nas 0,1–1**, 7.4) | filtr Gaussa σ = m wokseli |
+| gaussian_noise | 0,1–0,3 (**u nas 0,01–0,05**, 7.4) | szum N(0, m) |
 
 Operacje przestrzenne koszyka są składane w jedno próbkowanie, potem intensywnościowe w kolejności
 z koszyka [własne]. Kontrola znikających kamieni (punkt 3.5) działa także tutaj.
@@ -457,13 +457,81 @@ Zakresy z Tab. I wzięte **dosłownie** dają na naszych danych bardzo silne zmi
 * **intensity ±1** – cały obraz wychodzi poza okno wyświetlania (czarny kafelek), ale dla sieci
   z InstanceNorm stałe przesunięcie jest prawie bez znaczenia (normalizacja je usuwa).
 * **contrast 5** – obraz bardzo ciemny, zostaje tylko kamień.
-* **sharpening** – przez σ1 = 3 w praktyce **rozmywa** obraz (patrz 2.5D na rysunku).
+* **sharpening** – w pierwszej wersji (σ1 = 3, MONAI `GaussianSharpen`) w praktyce **rozmywał** obraz; od
+  2026-12-15 jest `RandGaussianSharpen` (σ1 0,5–1) – patrz 7.4.
 * **elastic 150 w 2D** – pole przesunięć MONAI w 2D jest silniejsze niż w 3D (falujące brzegi).
 
 Do zmniejszenia addytywnych operacji (intensity, gaussian_noise) służy
 `--bucket-intensity-scale` (np. 0,1). Domyślnie 1,0 = wierne Tab. I.
 
 ---
+
+### 7.4 Dostosowanie Wariantu D do małych obiektów (decyzje 2026-12-15)
+
+**Zastosowane w kodzie (stan domyślny Wariantu D):**
+
+1. **Złagodzone zakresy dwóch operacji** (profil `small_objects`): szum 0,01–0,05 zamiast 0,1–0,3, wygładzanie
+   σ 0,1–1 zamiast 0,1–2. Pozostałe 8 operacji – zakresy dosłownie z Tab. I. Dosłowne Tab. I:
+   `--bucket-ranges art8` (ablacja).
+2. **Sharpening jako MONAI `RandGaussianSharpen`** (σ1 ~ U(0,5; 1) w każdej osi, σ2 = 0,5, α = siła koszyka
+   10–30) zamiast `GaussianSharpen` (σ1 = 3, σ2 = 1). To zmiana **interpretacji** (Tab. I nie podaje σ), nie
+   zakresu – obowiązuje w obu profilach.
+3. **Jeden zestaw koszyków** (ziarno 42) na razie; inne zestawy / ziarna – ewentualnie w ablacjach (D16).
+4. **Przełączanie koszyków wiernie według Alg. 1** (następny koszyk po pogorszeniu `val_loss`); lepszy
+   wybór w duchu Q-learningu – do przemyślenia (D15).
+
+**Efekt na koszykach ziarna 42** (odsetek losowań, w których kamień traci > 75% kontrastu; średnio po
+10 koszykach / najgorszy koszyk):
+
+| Wersja | 3D | 2.5D |
+|---|---:|---:|
+| pierwsza implementacja: Tab. I + `GaussianSharpen` σ1 = 3 | 19,0% / 37% | 7,5% / 18% |
+| Tab. I + `RandGaussianSharpen` (`--bucket-ranges art8`) | 7,1% / 31% | 1,7% / 6% |
+| **domyślnie: złagodzone + `RandGaussianSharpen`** | **0,1% / 0%** | **0,6% / 3%** |
+
+Dla porównania Wariant C (GIN z jądrem 1): 3,9% (3D) / 2,7% (2.5D).
+
+#### Szczegóły pomiaru i uzasadnienie
+
+**Pomiar** (`scripts/measure_gin_contrast.py` – ta sama miara: odsetek losowań, w których kamień traci > 75%
+kontrastu; 30 próbek z kamieniem, Chinese train; każda operacja przy maksymalnej sile z Tab. I):
+
+| Operacja (maks. Tab. I) | 3D | 2.5D | Decyzja |
+|---|---:|---:|---|
+| gaussian_noise 0,3 (≈ 360 HU) | **82%** | 8% | złagodzone do **0,01–0,05** (12–60 HU; 0,05 → 1% / 1%). Rzeczywisty szum w nerce ≈ 18 HU (0,015) |
+| smoothing σ = 2 | **20%** | 17% | złagodzone do **σ 0,1–1** (σ = 1 → 0% / 0%) |
+| sharpening α = 30 (σ1 = 3, σ2 = 1) | **17%** | 10% | **`RandGaussianSharpen`** (σ1 0,5–1, σ2 0,5): α = 30 → 0% / 0% (D14) |
+| rotation 0,52 rad (30°) | 0% | 0% | bez zmian |
+| contrast γ = 5 | 2% | 3% | bez zmian |
+| elastic 150, zoom 2, translation 10, intensity 1 | 0% | 0% | bez zmian (intensity: stałe przesunięcie i tak usuwa InstanceNorm) |
+
+Zasada: zmieniamy **tylko operacje, które zmierzalnie zacierają kamień**; reszta zostaje jak w Tab. I.
+Profil `small_objects` jest domyślny; dosłowne Tab. I – `--bucket-ranges art8` (ablacja). Liczba operacji,
+15 progów i p = 1 bez zmian.
+
+**Skutek na koszykach ziarna 42** (odsetek losowań z zatartym kamieniem, średnio po 10 koszykach):
+
+| Profil | 3D | 2.5D |
+|---|---:|---:|
+| Tab. I dosłownie (`art8`) | 19,0% | 7,5% |
+| złagodzone (`small_objects`, domyślne) | 11,7% | 6,3% |
+| złagodzone + sharpening jak MONAI `RandGaussianSharpen` (σ1 ≈ 0,75, σ2 = 0,5) – **podgląd D14** | **0,0%** | **0,5%** |
+
+**Interpretacja „sharpening” (D14 – zastosowane: `RandGaussianSharpen`).** Tab. I podaje dla sharpeningu α 10–30 – to dokładnie domyślny
+zakres α w MONAI `RandGaussianSharpen` (kod źródłowy MONAI, gałąź dev: `sigma1_x=(0.5, 1.0)`, `sigma2_x=0.5`,
+`alpha=(10.0, 30.0)`). Wersja deterministyczna `GaussianSharpen` ma `sigma1=3.0, sigma2=1.0, alpha=30.0`.
+Formuła obu: `b1 = G(x, σ1); b2 = G(b1, σ2); wynik = b1 + α·(b1 − b2)`. Pierwsza wersja kodu używała σ1 = 3
+(wersja deterministyczna), co przy kamieniach ~5 wokseli najpierw je rozmywało. Zakres α z Tab. I wskazuje raczej na
+wersję losową z σ1 ∈ [0,5; 1] – bardziej prawdopodobna interpretacja artykułu i zarazem nieszkodliwa dla
+kamieni. Inne zakresy Tab. I też są zbliżone do domyślnych MONAI (RandGaussianNoise `std=0.1`,
+RandGaussianSmooth `sigma=(0.25, 1.5)`, RandAdjustContrast `gamma=(0.5, 4.5)`), co wspiera hipotezę, że
+autorzy użyli transformacji MONAI z wartościami domyślnymi. To wniosek pośredni – artykuł nie wymienia MONAI.
+Odrzucone alternatywy: klasyczna maska wyostrzająca na oryginale (wymagałaby przeliczenia α z Tab. I – własna
+interpretacja), usunięcie operacji (odejście od 10 operacji Art. 8), pozostawienie σ1 = 3 (zaciera kamienie).
+
+**Do opisu w pracy:** zakresy szumu i wygładzania odbiegają od Art. 8 – uzasadnienie: kamienie (mediana
+4–5 mm) są wielokrotnie mniejsze niż nerki i wątroba z Art. 8; dosłowne zakresy zacierały je w 82% (szum) i
+20% (wygładzanie) losowań 3D. Sharpening to doprecyzowanie interpretacji, zgodne z zakresem α z Tab. I.
 
 ## 8. Wydajność (RTX 5070 Laptop, 8 GB, AMP)
 
