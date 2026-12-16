@@ -13,6 +13,7 @@ padding removed (``pad_info``), so metrics are computed on the original ROI only
 from __future__ import annotations
 
 import math
+import time
 from typing import Any, Iterable, Sequence
 
 import numpy as np
@@ -207,16 +208,19 @@ def evaluate_model(
     max_rois: int | None = None,
     verbose: bool = False,
     with_loss: bool = False,
+    progress: str | None = None,
 ) -> list[dict[str, Any]]:
     """Run full-ROI 3D inference on an eval dataset and return per-ROI metric dicts.
 
     ``with_loss=True`` adds the sums needed for the validation loss (``loss_*`` keys,
-    see ``roi_loss_terms`` / ``validation_loss``)."""
+    see ``roi_loss_terms`` / ``validation_loss``). ``progress="<label>"`` prints a short progress line
+    at 25 / 50 / 75 % of the ROIs (``verbose`` prints every ROI)."""
     was_training = model.training
     model.eval()
     rows: list[dict[str, Any]] = []
     n = len(dataset) if max_rois is None else min(max_rois, len(dataset))
     try:
+        t_start = time.time()
         for idx in range(n):
             sample = dataset[idx]
             prob = predict_sample(model, sample, kind, patch_size, overlap, amp)
@@ -228,6 +232,10 @@ def evaluate_model(
             rows.append(row)
             if verbose:
                 print(f"  [{idx + 1}/{n}] {row['patient_id']}_{row['side']} dice={row['dice']:.4f}", flush=True)
+            elif progress and n >= 8 and idx + 1 in {round(n * q) for q in (0.25, 0.5, 0.75)}:
+                elapsed = time.time() - t_start
+                print(f"  {progress} {idx + 1}/{n} ROI | {elapsed:.0f} s, ~{elapsed / (idx + 1) * (n - idx - 1):.0f} s left",
+                      flush=True)
     finally:
         model.train(was_training)
     return rows

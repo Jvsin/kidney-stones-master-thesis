@@ -7,12 +7,12 @@ final models only.
 
 Results go to ``<run dir>/eval/<dataset>_<split>_<checkpoint>/`` (e.g. ``eval/chinese_test_best``)
 for checkpoints in ``<run dir>/checkpoints/``. ``--comet`` adds the results to the run's Comet
-experiment (metrics prefixed ``<dataset>_<split>_<checkpoint>/`` + both files as assets).
+experiment (metrics ``<dataset>_<split>_<checkpoint>_<metric>`` + both files as assets).
 
 Example::
 
-    python scripts/evaluate.py --checkpoint runs/plan3d/chinese_resunet3d_varA/checkpoints/best.pt --split test
-    python scripts/evaluate.py --checkpoint .../checkpoints/best.pt --split test \
+    python scripts/evaluate.py --checkpoint runs/plan3d/chinese_resunet3d_varA/checkpoints/best_loss.pt --split test
+    python scripts/evaluate.py --checkpoint .../checkpoints/best_dicef1.pt --split test \
         --manifest datasets/barlicki/06_zbior_koncowy/main/manifest.json --comet
 """
 
@@ -25,7 +25,13 @@ import sys
 import time
 from pathlib import Path
 
-import torch
+if "--comet" in sys.argv:  # Comet wants to be imported before torch
+    try:
+        import comet_ml  # noqa: F401
+    except ImportError:
+        pass
+
+import torch  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -43,7 +49,7 @@ from src.training.trainer import dataset_name as dataset_tag  # noqa: E402
 
 def default_out_dir(ckpt_path: Path, tag: str, split: str) -> Path:
     name = f"{tag}_{split}_{ckpt_path.stem}"
-    if ckpt_path.parent.name == CHECKPOINT_DIR:  # <run>/checkpoints/best.pt -> <run>/eval/<name>
+    if ckpt_path.parent.name == CHECKPOINT_DIR:  # <run>/checkpoints/best_loss.pt -> <run>/eval/<name>
         return ckpt_path.parent.parent / "eval" / name
     return ckpt_path.parent / f"eval_{name}"
 
@@ -146,7 +152,7 @@ def main(argv: list[str] | None = None) -> dict:
             logger.log_asset(out_dir / "summary.json", file_name=f"eval/{prefix}/summary.json")
             logger.log_asset(out_dir / "per_roi_metrics.csv", file_name=f"eval/{prefix}/per_roi_metrics.csv")
             logger.end(verify=False, write_report=False)  # keep the training's comet_upload.json
-            print(f"Comet: results logged as {prefix}/* ({logger.url or logger.key})")
+            print(f"Comet: results logged as {prefix}_* ({logger.url or logger.key})")
         else:
             print("Comet: no (online) experiment for this run - results kept locally only")
 

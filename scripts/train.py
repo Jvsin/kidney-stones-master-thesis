@@ -60,9 +60,7 @@ def parse_args(argv: list[str] | None = None) -> TrainConfig:
     p.add_argument("--grad-clip", type=float, default=d.grad_clip)
     p.add_argument("--no-amp", action="store_true")
     p.add_argument("--early-stopping-patience", type=int, default=d.early_stopping_patience,
-                   help="validation rounds without improvement (default 15 = 30 epochs at --val-every 2); 0 = off")
-    p.add_argument("--select-metric", choices=["val_loss", "val_dice"], default=d.select_metric,
-                   help="metric for best.pt / early stopping (default val_loss, as in Art. 3)")
+                   help="validation rounds without improvement of val_loss AND val_dice_f1 (default 50 = 100 epochs); 0 = off")
     # data
     p.add_argument("--norm-mode", choices=["minmax", "zscore_global"], default=d.norm_mode)
     p.add_argument("--num-workers", type=int, default=d.num_workers)

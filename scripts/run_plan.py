@@ -2,22 +2,23 @@
 
 Default plan (decision 2026-12-16): **3D Res U-Net only**, 4 augmentation variants (A, B, C, D),
 first on the Chinese dataset, then on Barlicki (``main``) = 8 trainings. Every training uses only
-its own source dataset (train -> weights, val -> ``best.pt`` / early stopping). After a training,
-``best.pt`` AND ``last.pt`` are evaluated on:
+its own source dataset (train -> weights, val -> best checkpoints / early stopping). After a training,
+``best_loss.pt`` (lowest val_loss), ``best_dicef1.pt`` (highest (val_dice + object F1) / 2) AND
+``last.pt`` are evaluated on:
 
 1. the TEST split of the source dataset (in-domain result),
 2. the TEST split of the other dataset (external check),
 3. Barlicki ``test_extra`` (5 mm slices).
 
 Everything is logged to Comet (workspace ``jvsin``, project ``kidney-master-thesis``): training curves,
-the ``best`` model (weights only, overwritten after every new best epoch), the ``last`` model (full,
-after the training, verified through the Comet API -> ``comet_upload.json``) and all evaluation
-results. The 2.5D model can be added with ``--models resunet3d unet3plus25d``.
+the ``best_loss`` and ``best_dicef1`` models (uploaded after every new best epoch, overwriting the previous
+version), the ``last`` model (after the training; all verified through the Comet API by SHA-256 ->
+``comet_upload.json``) and all evaluation results. The 2.5D model can be added with ``--models resunet3d unet3plus25d``.
 
 Run directory layout (``runs/plan3d/<source>_<model>_var<V>/``)::
 
-    checkpoints/best.pt, last.pt, best_model.pt    history.csv, config.json, env.txt
-    eval/<dataset>_test_<best|last>/summary.json, per_roi_metrics.csv
+    checkpoints/best_loss.pt, best_dicef1.pt, last.pt   history.csv, config.json, env.txt
+    eval/<dataset>_test_<best_loss|best_dicef1|last>/summary.json, per_roi_metrics.csv
     logs/train.log, logs/eval.log                    comet_experiment.json, comet_upload.json
     plan_done.json                                   (+ bucket_augment.json for variant D)
 
@@ -59,7 +60,7 @@ SOURCES = ("chinese", "barlicki")  # order of the plan: Chinese first
 MODELS = ("resunet3d", "unet3plus25d")
 DEFAULT_MODELS = ("resunet3d",)  # first plan: 3D only
 VARIANTS = ("A", "B", "C", "D")
-CHECKPOINTS = ("best", "last")
+CHECKPOINTS = ("best_loss", "best_dicef1", "last")  # two best criteria (P5) + the last epoch
 PLAN_TAG = "plan3d"
 
 # Worst-case hours for 200 epochs (RTX 5070 Laptop 8 GB, measured 2026-12-15/16); early stopping
@@ -70,6 +71,21 @@ HOURS_200_EPOCHS = {
     ("chinese", "unet3plus25d"): {"A": 24, "B": 24, "C": 46, "D": 24},
     ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 17, "D": 9},
 }
+
+
+EVAL_HOURS_PER_RUN = 0.15  # 9 evaluations of the 3D model (measured ~9 min)
+
+
+def eta_hours(plan: list[tuple[str, str, str]], start: int, done: list[tuple[float, float]]) -> tuple[float, float]:
+    """Estimated hours left for ``plan[start:]``: table hours (200 epochs) scaled by the observed
+    speed of the runs finished in this session (``done`` = [(actual h, table h), ...])."""
+    ratio = sum(a for a, _ in done) / sum(t for _, t in done) if done and sum(t for _, t in done) else 1.0
+    left = sum(HOURS_200_EPOCHS[(s, m)][v] * ratio + EVAL_HOURS_PER_RUN for s, m, v in plan[start:])
+    return left, ratio
+
+
+def fmt_hours(hours: float) -> str:
+    return f"{hours:.1f} h" if hours < 48 else f"{hours:.0f} h ({hours / 24:.1f} doby)"
 
 
 def other(source: str) -> str:
@@ -129,7 +145,8 @@ def check_gpu() -> bool:
 
 
 def check_comet() -> bool:
-    """comet_ml installed and an API key available (env COMET_API_KEY or .comet.config) - without sending anything."""
+    """comet_ml installed, API key set (env COMET_API_KEY or .comet.config) AND accepted by the server, project
+    reachable - checked BEFORE the plan starts, because the training machine runs unattended."""
     try:
         import comet_ml  # noqa: F401
         from comet_ml.config import get_config
@@ -139,11 +156,27 @@ def check_comet() -> bool:
     os.chdir(ROOT)  # .comet.config is looked up in the working directory
     key = get_config("comet.api_key")
     if not key or "WKLEJ" in str(key):
+        hint = ""
+        if (ROOT / ".comet.config").exists() and not (ROOT / ".comet.config").read_text(encoding="utf-8").lstrip().startswith("["):
+            hint = " – w .comet.config brakuje pierwszej linii [comet]"
         print("[BRAK] klucz API Comet: skopiuj comet.config.example -> .comet.config i wklej klucz "
-              "(albo ustaw zmienną COMET_API_KEY)")
+              f"(albo ustaw zmienną COMET_API_KEY){hint}")
         return False
-    print(f"[OK ] Comet: klucz API ustawiony (...{str(key)[-4:]}), workspace={get_config('comet.workspace')}, "
-          f"project={get_config('comet.project_name')}")
+    from src.training.comet_logger import DEFAULT_PROJECT, DEFAULT_WORKSPACE
+
+    workspace = get_config("comet.workspace") or DEFAULT_WORKSPACE
+    project = get_config("comet.project_name") or DEFAULT_PROJECT
+    try:
+        api = comet_ml.API()
+        if workspace not in api.get_workspaces():
+            print(f"[BRAK] Comet: klucz działa, ale nie ma dostępu do workspace '{workspace}'")
+            return False
+        exists = project in api.get_projects(workspace)
+    except Exception as exc:  # noqa: BLE001 - network / invalid key
+        print(f"[BRAK] Comet: nie można połączyć się z serwerem albo klucz jest błędny ({type(exc).__name__}: {exc})")
+        return False
+    print(f"[OK ] Comet: klucz przyjęty przez serwer (...{str(key)[-4:]}), workspace={workspace}, "
+          f"project={project}{'' if exists else ' (zostanie utworzony)'}")
     return True
 
 
@@ -169,7 +202,41 @@ def stream(cmd: list[str], log_path: Path) -> int:
 def comet_args(a: argparse.Namespace) -> list[str]:
     if a.no_comet:
         return []
-    return ["--comet", "--comet-tags", PLAN_TAG] + (["--comet-offline"] if a.comet_offline else [])
+    return ["--comet", "--comet-tags", PLAN_TAG, *a.comet_tags] + (["--comet-offline"] if a.comet_offline else [])
+
+
+RUN_FILES = ("logs/train.log", "logs/eval.log", "env.txt", "results.csv", "plan_done.json", "comet_upload.json")
+
+
+def upload_run_files(run_dir: Path, a: argparse.Namespace) -> None:
+    """After the evaluations: logs, environment, upload report and the run's result table -> its Comet experiment."""
+    if a.no_comet or a.comet_offline:
+        return
+    from src.training.comet_logger import reopen
+
+    logger = reopen(run_dir)
+    if logger is None or not logger.active:
+        print(f"!!! {run_dir.name}: nie można otworzyć eksperymentu Comet - pliki zostają lokalnie")
+        return
+    for rel in RUN_FILES:
+        logger.log_asset(run_dir / rel, file_name=rel)
+    logger.end(verify=False, write_report=False)
+    print(f"--- {run_dir.name}: logi i wyniki wysłane do Comet ({', '.join(r for r in RUN_FILES if (run_dir / r).exists())})")
+
+
+def upload_summary(out_dir: Path, table: Path, a: argparse.Namespace) -> None:
+    """Whole-plan result table -> one dedicated Comet experiment ``<plan>_summary`` (tag ``summary``)."""
+    if a.no_comet or a.comet_offline or not table.exists():
+        return
+    from src.training.comet_logger import CometLogger
+
+    logger = CometLogger(out_dir, f"{out_dir.name}_summary", [PLAN_TAG, "summary", *a.comet_tags])
+    if logger.active:
+        logger.log_asset(table, file_name=table.name)
+        logger.log_others({"n_evaluations": sum(1 for _ in table.open(encoding="utf-8")) - 1,
+                           "updated": time.strftime("%Y-%m-%d %H:%M:%S")})
+        logger.end(verify=False, write_report=False)
+        print(f"--- tabela zbiorcza {table.name} wysłana do Comet ({out_dir.name}_summary)")
 
 
 def train(source: str, model: str, variant: str, a: argparse.Namespace) -> bool:
@@ -192,14 +259,32 @@ def train(source: str, model: str, variant: str, a: argparse.Namespace) -> bool:
     if model == "unet3plus25d" and a.preload_25d:
         cmd.append("--preload")
     cmd += a.train_args
-    print(f"\n=== TRENING {name} ({time.strftime('%Y-%m-%d %H:%M')})", flush=True)
     t0 = time.time()
-    code = stream(cmd, run_dir / "logs" / "train.log")
-    if code != 0:
+    for attempt in range(a.retries + 1):
+        if attempt:  # unattended machine: resume a crashed training automatically
+            print(f"--- {name}: ponowna próba {attempt}/{a.retries} (wznowienie z last.pt) za 60 s", flush=True)
+            time.sleep(60)
+            if "--resume" not in cmd and last.exists():
+                cmd += ["--resume", str(last)]
+        print(f"\n=== TRENING {name} ({time.strftime('%Y-%m-%d %H:%M')})", flush=True)
+        code = stream(cmd, run_dir / "logs" / "train.log")
+        if code == 0:
+            break
         print(f"!!! {name}: trening zakończony błędem (kod {code}) - log: {run_dir / 'logs' / 'train.log'}")
+    else:
         return False
     upload = run_dir / "comet_upload.json"
     status = json.loads(upload.read_text(encoding="utf-8")).get("status") if upload.exists() else "no_comet"
+    if not a.no_comet and status not in ("verified", "offline", "no_comet"):
+        # unattended machine: one automatic re-upload + verification of best_loss.pt / best_dicef1.pt / last.pt
+        print(f"--- {name}: weryfikacja modeli w Comet: {status} - ponawiam wysyłkę", flush=True)
+        try:
+            from scripts.comet_upload import process
+
+            status = process(run_dir, verify_only=False)
+        except Exception as exc:  # noqa: BLE001
+            print(f"!!! {name}: ponowna wysyłka nie powiodła się ({type(exc).__name__}: {exc})")
+        print(f"--- {name}: po ponownej wysyłce: {status}", flush=True)
     (run_dir / "plan_done.json").write_text(json.dumps(
         {"finished": time.strftime("%Y-%m-%d %H:%M:%S"), "hours": round((time.time() - t0) / 3600, 2),
          "source": source, "model": model, "variant": variant, "comet_upload": status}, indent=2), encoding="utf-8")
@@ -246,6 +331,7 @@ def _get(d: Any, *keys: str) -> Any:
 
 
 def collect(out_dir: Path) -> Path:
+    """Result table of every evaluation -> ``<out_dir>/plan_results.csv`` and per run ``<run>/results.csv``."""
     rows = []
     for summary_path in sorted(out_dir.glob("*/eval/*/summary.json")):
         s = json.loads(summary_path.read_text(encoding="utf-8"))
@@ -265,6 +351,7 @@ def collect(out_dir: Path) -> Path:
             "object_recall": _get(s, "objects", "object_recall"),
             "object_recall_small": _get(s, "size_strata", "small", "object_recall"),
             "object_precision": _get(s, "objects", "object_precision"),
+            "object_f1": _get(s, "objects", "object_f1"),
             "fp_per_healthy_roi": _get(s, "objects", "fp_per_healthy_roi"),
             "healthy_specificity": _get(s, "objects", "healthy_roi_specificity"),
             "comet_upload": json.loads(upload.read_text(encoding="utf-8")).get("status") if upload.exists() else None,
@@ -272,10 +359,14 @@ def collect(out_dir: Path) -> Path:
     path = out_dir / "plan_results.csv"
     if rows:
         out_dir.mkdir(parents=True, exist_ok=True)
-        with path.open("w", newline="", encoding="utf-8") as fh:
-            writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
+        tables = {path: rows}
+        for run in {r["run"] for r in rows}:
+            tables[out_dir / run / "results.csv"] = [r for r in rows if r["run"] == run]
+        for table, table_rows in tables.items():
+            with table.open("w", newline="", encoding="utf-8") as fh:
+                writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(table_rows)
         print(f"Wyniki ({len(rows)} ewaluacji) -> {path}")
     else:
         print("Brak wyników do zebrania")
@@ -292,8 +383,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
     p.add_argument("--out-dir", default=f"runs/{PLAN_TAG}")
     p.add_argument("--num-workers", type=int, default=4)
+    p.add_argument("--retries", type=int, default=1,
+                   help="automatic retries of a crashed training (resumed from last.pt; default 1)")
     p.add_argument("--preload-25d", action="store_true", help="2.5D: load the train split into RAM")
     p.add_argument("--no-comet", action="store_true", help="do not log to Comet")
+    p.add_argument("--comet-tags", nargs="*", default=[], help="extra Comet tags (e.g. test), added to 'plan3d'")
     p.add_argument("--comet-offline", action="store_true", help="Comet offline archives (upload later)")
     p.add_argument("--skip-eval", action="store_true")
     p.add_argument("--dry-run", action="store_true")
@@ -308,12 +402,15 @@ def main(argv: list[str] | None = None) -> int:
     plan = [(s, m, v) for m in a.models for s in a.sources for v in a.variants]
 
     if a.summary_only:
-        collect(out_dir)
+        table = collect(out_dir)
+        if not a.no_comet and not a.comet_offline and check_comet():
+            upload_summary(out_dir, table, a)
         return 0
+
 
     if a.dry_run:
         total = 0.0
-        print(f"{'nr':>3}  {'bieg':30s} {'h (maks.)':>9}  ewaluacje (best.pt i last.pt)")
+        print(f"{'nr':>3}  {'bieg':30s} {'h (maks.)':>9}  ewaluacje (best_loss, best_dicef1, last)")
         for i, (s, m, v) in enumerate(plan, 1):
             h = HOURS_200_EPOCHS[(s, m)][v]
             total += h
@@ -333,22 +430,36 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
     if a.eval_all_external:
+        done = [run_name(s, m, v) for s, m, v in plan if (out_dir / run_name(s, m, v) / "plan_done.json").exists()]
         for s, m, v in plan:
-            if (out_dir / run_name(s, m, v) / "plan_done.json").exists():
+            if run_name(s, m, v) in done:
                 evaluate(s, m, v, a, split_external="all", only_external=True)
-        collect(out_dir)
+        table = collect(out_dir)
+        for name in done:
+            upload_run_files(out_dir / name, a)
+        upload_summary(out_dir, table, a)
         return 0
 
     failed = []
+    done: list[tuple[float, float]] = []  # (actual hours, table hours) of runs trained in this session
     t_start = time.time()
     for i, (s, m, v) in enumerate(plan, 1):
-        print(f"\n######## {i}/{len(plan)}: {run_name(s, m, v)}  (od startu {(time.time() - t_start) / 3600:.1f} h)")
+        left, ratio = eta_hours(plan, i - 1, done)
+        speed = f", tempo {ratio:.2f}× tabeli" if done else " wg tabeli czasów, maks. 200 epok"
+        print(f"\n######## {i}/{len(plan)}: {run_name(s, m, v)}  (od startu {fmt_hours((time.time() - t_start) / 3600)}, "
+              f"do końca planu maks. ok. {fmt_hours(left)}{speed}; {time.strftime('%Y-%m-%d %H:%M')})", flush=True)
+        t_run = time.time()
+        already_done = (out_dir / run_name(s, m, v) / "plan_done.json").exists()
         if not train(s, m, v, a):
             failed.append(run_name(s, m, v))
             continue
+        if not already_done:
+            done.append(((time.time() - t_run) / 3600, HOURS_200_EPOCHS[(s, m)][v]))
         if not a.skip_eval and not evaluate(s, m, v, a):
             failed.append(run_name(s, m, v) + " (ewaluacja)")
-        collect(out_dir)
+        table = collect(out_dir)
+        upload_run_files(out_dir / run_name(s, m, v), a)
+        upload_summary(out_dir, table, a)
     print(f"\nKoniec planu po {(time.time() - t_start) / 3600:.1f} h. Nieudane: {failed or 'brak'}")
     return 1 if failed else 0
 

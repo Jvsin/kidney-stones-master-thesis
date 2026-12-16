@@ -168,6 +168,13 @@ def bootstrap_ci(
     }
 
 
+def _f1(recall: float, precision: float) -> float:
+    """Object-level F1 = harmonic mean of object recall and object precision (0 if both are 0)."""
+    if math.isnan(recall) or math.isnan(precision):
+        return math.nan
+    return 0.0 if recall + precision == 0 else 2 * recall * precision / (recall + precision)
+
+
 def _global_from_counts(counts: np.ndarray) -> dict[str, float]:
     tp, fp, fn = counts[:, 0].sum(), counts[:, 1].sum(), counts[:, 2].sum()
     return {
@@ -235,6 +242,8 @@ def aggregate_metrics(
         "n_pred_objects": int(n_pred_obj),
         "object_recall": _ratio(sum(r["n_detected_objects"] for r in rows), n_gt_obj),
         "object_precision": _ratio(sum(r["n_tp_pred_objects"] for r in rows), n_pred_obj),
+        "object_f1": _f1(_ratio(sum(r["n_detected_objects"] for r in rows), n_gt_obj),
+                         _ratio(sum(r["n_tp_pred_objects"] for r in rows), n_pred_obj)),
         "fp_per_roi": _ratio(sum(r["n_fp_objects"] for r in rows), len(rows)),
         "fp_on_healthy_rois": int(fp_healthy),
         "fp_per_healthy_roi": _ratio(fp_healthy, len(healthy)),

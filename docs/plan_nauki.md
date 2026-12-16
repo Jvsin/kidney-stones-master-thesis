@@ -13,7 +13,7 @@ pierwsze wyniki porównania wariantów. Model 2.5D zostaje w kodzie na później
 **8 treningów** = 3D Res U-Net × warianty A, B, C, D × 2 zbiory źródłowe. Kolejność: najpierw Chinese,
 potem Barlicki.
 
-| Nr | Bieg (katalog) | Trening + walidacja | Ewaluacja `best.pt` i `last.pt` | Maks. czas |
+| Nr | Bieg (katalog) | Trening + walidacja | Ewaluacja `best_loss`, `best_dicef1`, `last` | Maks. czas |
 |---:|---|---|---|---:|
 | 1 | `chinese_resunet3d_varA` | Chinese `train` / `val` | Chinese `test`, Barlicki `test`, `test_extra` | 6 h |
 | 2 | `chinese_resunet3d_varB` | jw. | jw. | 6 h |
@@ -23,16 +23,20 @@ potem Barlicki.
 | 6 | `barlicki_resunet3d_varB` | jw. | jw. | 6 h |
 | 7 | `barlicki_resunet3d_varC` | jw. | jw. | 11 h |
 | 8 | `barlicki_resunet3d_varD` | jw. | jw. | 6 h |
-| | **razem (najgorszy przypadek, 200 epok)** | | **48 ewaluacji** | **ok. 58 h** |
+| | **razem (najgorszy przypadek, 200 epok)** | | **72 ewaluacje** (ok. 9 min na bieg) | **ok. 60 h** |
 
 Czasy zmierzone na RTX 5070 Laptop (8 GB); early stopping zwykle je skraca, mocniejsze GPU też.
 
 Zasady (bez zmian względem ustaleń):
 
-* `best.pt` i early stopping wyłącznie na `val` **zbioru źródłowego** (najniższy `val_loss`); drugi zbiór
+* **dwa najlepsze modele z jednego treningu** (decyzja P5), oba wybierane wyłącznie na `val` **zbioru
+  źródłowego**: `best_loss.pt` – najniższy `val_loss` (Art. 3); `best_dicef1.pt` – najwyższe
+  `val_dice_f1 = ½ · (val_dice + F1 obiektowe)` (czułe na małe kamienie i fałszywe alarmy); drugi zbiór
   niczego nie wybiera ani nie stroi;
+* maks. 200 epok; **early stopping** tylko gdy **żadne** z dwóch kryteriów nie poprawi się przez
+  50 walidacji (100 epok) – bezpiecznik na wypadek naprawdę stojącego treningu (D12);
 * po treningu: test we własnej domenie, test drugiego zbioru (dodatkowe sprawdzenie), `test_extra`
-  (5 mm) – każdy dla `best.pt` i `last.pt`;
+  (5 mm) – każdy dla `best_loss.pt`, `best_dicef1.pt` i `last.pt`;
 * ocena na **całym** drugim zbiorze (opcja b) – dopiero po wszystkich treningach (punkt 7).
 
 ---
@@ -42,15 +46,19 @@ Zasady (bez zmian względem ustaleń):
 ```
 runs/plan3d/chinese_resunet3d_varA/
 ├── checkpoints/
-│   ├── best.pt          pełny checkpoint najlepszej epoki (wagi + optymalizator, ~135 MB)
-│   ├── best_model.pt    sam model najlepszej epoki (~43 MB) – ta wersja idzie do Comet jako „best”
-│   └── last.pt          pełny checkpoint ostatniej epoki – idzie do Comet jako „last”, służy do wznawiania
+│   ├── best_loss.pt     epoka z najniższym val_loss (wagi + optymalizator, ~135 MB)
+│   ├── best_dicef1.pt   epoka z najwyższym val_dice_f1 (~135 MB)
+│   │                    oba do Comet po każdej swojej poprawie, nadpisują poprzednią wersję
+│   └── last.pt          ostatnia epoka (~135 MB) – do Comet jako „last” po zakończeniu treningu;
+│                        służy też do wznawiania
 ├── eval/
-│   ├── chinese_test_best/          summary.json + per_roi_metrics.csv
+│   ├── chinese_test_best_loss/     summary.json + per_roi_metrics.csv
+│   ├── chinese_test_best_dicef1/
 │   ├── chinese_test_last/
-│   ├── barlicki-main_test_best/    (dodatkowe sprawdzenie na drugim zbiorze)
+│   ├── barlicki-main_test_best_loss/   (dodatkowe sprawdzenie na drugim zbiorze)
+│   ├── barlicki-main_test_best_dicef1/
 │   ├── barlicki-main_test_last/
-│   ├── barlicki-test_extra_test_best/
+│   ├── barlicki-test_extra_test_best_loss/, ..._best_dicef1/
 │   └── barlicki-test_extra_test_last/
 ├── logs/train.log, logs/eval.log   pełny zapis z konsoli
 ├── history.csv                     strata i metryki walidacji co epokę / co 2 epoki
@@ -67,7 +75,7 @@ runs/plan3d/plan_results.csv        wszystkie ewaluacje w jednej tabeli
 z 95% przedziałami bootstrap po pacjentach), podział na małe / średnie / duże kamienie, metryki
 obiektowe (wykrycie kamieni, fałszywe alarmy, swoistość dla zdrowych nerek; spójność 26).
 `per_roi_metrics.csv` – te same liczby dla każdej nerki (do późniejszych analiz, np. weak / tomograf /
-grubość warstwy).
+grubość warstwy). **Opis wszystkich metryk i jak je czytać: [metryki.md](metryki.md).**
 
 ---
 
@@ -82,9 +90,9 @@ Workspace `jvsin`, projekt `kidney-master-thesis`. Jeden trening = jeden ekspery
 | komputer, GPU, commit, liczba parametrów, `best_epoch`, `best_val_loss` | Other |
 | strata treningowa, `val_loss`, `val_dice`, czułości, fałszywe alarmy, lr, czas epoki (oś = epoka); C: `train_consistency`; D: `aug_bucket`, `aug_reward` | Charts / Metrics |
 | obciążenie GPU, pamięć (automatycznie) | System Metrics |
-| wyniki ewaluacji z prefiksem, np. `chinese_test_best/dice_pos_mean`, `barlicki-main_test_last/obj_object_recall` | Metrics (porównywanie biegów w tabeli projektu) |
-| `summary.json`, `per_roi_metrics.csv` każdej ewaluacji, `history.csv`, `config.json` | Assets (`eval/<prefiks>/...`) |
-| model **`best`** – `best_model.pt`, wysyłany po każdej nowej najlepszej epoce, **nadpisuje** poprzedni; metadane: epoka, `val_loss`, rozmiar, SHA-256 | Models |
+| wyniki ewaluacji z prefiksem `<zbiór>_test_<best_loss|best_dicef1|last>_`, np. `chinese_test_best_loss_dice_pos_mean`, `barlicki-main_test_best_dicef1_obj_object_f1`, `chinese_test_last_small_object_recall` (ok. 300 metryk na bieg) | Metrics (porównywanie biegów w tabeli projektu: dodać kolumny z tymi nazwami) |
+| `summary.json`, `per_roi_metrics.csv` każdej ewaluacji, `history.csv`, `config.json`, `bucket_augment.json` (D) | Assets (`eval/<prefiks>/...`) |
+| modele **`best_loss`** i **`best_dicef1`** – pełne pliki, każdy wysyłany po swojej nowej najlepszej epoce, **nadpisuje** poprzednią wersję; metadane: epoka, kryterium i jego wartość, rozmiar, SHA-256 | Models |
 | model **`last`** – pełny `last.pt`, wysyłany po zakończeniu treningu | Models |
 
 **Walidacja wysyłki:** na końcu treningu skrypt czeka na zakończenie wysyłania i przez API Comet sprawdza,
@@ -98,7 +106,7 @@ python scripts/comet_upload.py --all runs/plan3d                    # wszystkie
 ```
 
 **Pobranie modeli na swój komputer:** Comet → projekt → eksperyment → zakładka *Models* → `best` / `last`
-→ Download. `best_model.pt` i `last.pt` czyta `scripts/evaluate.py` bez żadnych zmian.
+→ Download (`best_loss`, `best_dicef1`, `last`). Pliki czyta `scripts/evaluate.py` bez żadnych zmian.
 
 **Klucz API** – tylko lokalnie, nigdy w Gicie (repozytorium jest publiczne):
 
@@ -112,6 +120,8 @@ nano .comet.config                        # wklej klucz w miejsce WKLEJ_TUTAJ_KL
 ---
 
 ## 4. Przygotowanie danych na pendrive (na tym komputerze)
+
+Skrócona instrukcja krok po kroku (Windows → pendrive → Linux): [INSTRUKCJA_DANYCH.txt](../INSTRUKCJA_DANYCH.txt).
 
 ### Co NIE jest w Gicie i trzeba skopiować
 
@@ -187,7 +197,7 @@ się nic z `datasets/barlicki/` ani `.comet.config`.
        --train-args --epochs 2 --samples-per-epoch 20 --max-val-rois 5
    ```
    Sprawdzić: w Comet eksperyment `chinese_resunet3d_varA` w projekcie `kidney-master-thesis` z wykresami,
-   modelami `best` i `last` oraz metrykami `*_test_best/*`; w `runs/test_plan/chinese_resunet3d_varA/comet_upload.json`
+   modelami `best_loss`, `best_dicef1` i `last` oraz metrykami `*_test_best_loss_*`; w `runs/test_plan/chinese_resunet3d_varA/comet_upload.json`
    `"status": "verified"`. Potem eksperyment próbny można usunąć w Comet (lub zostawić z tagiem).
 7. Cały plan – w sesji `tmux`, żeby rozłączenie terminala / SSH nie przerwało nauki:
    ```bash
@@ -201,7 +211,8 @@ się nic z `datasets/barlicki/` ani `.comet.config`.
 ewaluacje są pomijane, przerwany trening wznawia się z `checkpoints/last.pt` w **tym samym** eksperymencie
 Comet. Uwaga: po wznowieniu licznik early stoppingu startuje od zera.
 
-Przydatne opcje `run_plan.py`: `--sources chinese|barlicki`, `--variants A B ...`, `--num-workers N`
+Przydatne opcje `run_plan.py`: `--retries N` (domyślnie 1: trening, który padnie, jest automatycznie
+wznawiany z `last.pt` po 60 s), `--sources chinese|barlicki`, `--variants A B ...`, `--num-workers N`
 (na Linuksie można więcej, np. liczba rdzeni / 2), `--comet-offline` (bez internetu; archiwa w
 `comet_offline/` wysyła się później `comet upload <plik.zip>`), `--no-comet`, `--skip-eval`,
 `--summary-only`, `--train-args ...` (dodatkowe argumenty `train.py`).
@@ -211,7 +222,8 @@ Przydatne opcje `run_plan.py`: `--sources chinese|barlicki`, `--variants A B ...
 ## 6. Co obserwować w trakcie (Comet albo `history.csv`)
 
 * `val_loss` spada i się wypłaszcza; nagłe skoki – podejrzane (mała walidacja Barlicki, w D – zmiana koszyka);
-* `val_recall` i `val_object_recall` w epoce `best` – czy `val_loss` nie wybiera „ostrożnego” modelu (P5);
+* `val_loss` i `val_dice_f1` – w których epokach wypadają ich najlepsze wartości (Comet → Other:
+  `best_loss_epoch`, `best_dicef1_epoch`); duża różnica = kryteria wybierają różne modele;
 * C: `train_consistency` (zwykle 1–6% straty); D: `aug_bucket`, `aug_reward`;
 * „Non-finite loss” / „CUDA out of memory” – bieg kończy się błędem, plan idzie dalej (lista nieudanych na
   końcu); po poprawce ta sama komenda;
@@ -236,7 +248,7 @@ Na komputer główny: modele z Comet (zakładka Models) albo cały `runs/plan3d/
 | Ryzyko | Kierunek | Co zrobić |
 |---|---|---|
 | 4,5× mniej wokseli kamienia w Barlicki `train`, małe kamienie, hiperparametry próbkowania dobrane na Chinese | Barlicki → Chinese | obserwować krzywe; opisać w pracy |
-| mała walidacja Barlicki (52 ROI) – „przypadkowy” `best.pt` | Barlicki | porównanie `best` vs `last` (oba oceniane) |
+| mała walidacja Barlicki (52 ROI) – „przypadkowa” najlepsza epoka | Barlicki | porównanie `best_loss` / `best_dicef1` / `last` (wszystkie oceniane) |
 | mało dużych kamieni w Barlicki `train` (28% vs 63%) | Barlicki → Chinese | Dice dużych kamieni osobno |
 | małe, rozmyte kamienie (weak), zwapnienia naczyń | Chinese → Barlicki | czułość obiektowa małych kamieni, FP na zdrowych nerkach |
 | różny styl masek (SDT vs próg 130 HU) | oba | obok Dice metryki obiektowe |

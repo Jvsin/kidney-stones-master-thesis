@@ -50,18 +50,20 @@ działa w osobnym środowisku `.venv-totalseg` (`requirements-totalseg.txt`).
 ```powershell
 python scripts\train.py --model resunet3d --variant A        # 3D Res U-Net, bez augmentacji
 python scripts\train.py --model unet3plus25d --variant C     # 2.5D U-Net3+, B + GIN/IPA
-python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best.pt --split val
+python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best_loss.pt --split val
 python scripts\visualize_augmentations.py                    # rysunki augmentacji w figures/
 ```
 
-Pierwsza seria (8 treningów: model 3D × warianty A–D × Chinese, potem Barlicki; ewaluacja `best` i
-`last` na teście własnym, teście drugiego zbioru i `test_extra`; logowanie i modele w Comet):
-`python scripts\run_plan.py` – plan, przeniesienie danych i konfiguracja Comet w `docs/plan_nauki.md`.
+Pierwsza seria (8 treningów: model 3D × warianty A–D × Chinese, potem Barlicki; ewaluacja `best_loss`,
+`best_dicef1` i `last` na teście własnym, teście drugiego zbioru i `test_extra`; logowanie i modele w Comet):
+`python scripts\run_plan.py` – plan, przeniesienie danych i konfiguracja Comet w `docs/plan_nauki.md`;
+przeniesienie danych na pendrive i na komputer treningowy: `INSTRUKCJA_DANYCH.txt`.
 Klucz API Comet tylko w nieśledzonym `.comet.config` (szablon: `comet.config.example`).
 
 Warianty augmentacji: A – bez augmentacji, B – klasyczne, C – GIN + IPA (Art. 15),
 D – BucketAugment (Art. 8). Opis, źródła i nasze adaptacje: `docs/augmentacje.md`;
-przebieg treningu: `docs/nauka_modeli.md`; otwarte decyzje: `docs/problemy_trening.md`.
+przebieg treningu: `docs/nauka_modeli.md`; metryki i ich interpretacja: `docs/metryki.md`;
+otwarte decyzje: `docs/problemy_trening.md`.
 
 ## Weryfikacja zbioru Chinese
 

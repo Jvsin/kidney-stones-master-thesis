@@ -1,8 +1,8 @@
 """Re-upload and/or verify the models of finished runs in their Comet experiments.
 
 Use it when ``comet_upload.json`` of a run does not say ``"status": "verified"`` (e.g. no internet
-during training). Uploads (overwriting) ``best`` = ``checkpoints/best_model.pt`` and ``last`` =
-``checkpoints/last.pt`` into the run's existing experiment, waits for the upload and verifies it
+during training). Uploads (overwriting) ``best_loss``, ``best_dicef1`` and ``last`` =
+``checkpoints/<name>.pt`` into the run's existing experiment, waits for the upload and verifies it
 through the Comet REST API; the result is written to ``comet_upload.json``.
 
 Examples::
@@ -25,13 +25,14 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.training.comet_logger import EXPERIMENT_FILE, UPLOAD_REPORT, CometLogger, verify_models, sha256  # noqa: E402
-from src.training.trainer import CHECKPOINT_DIR  # noqa: E402
+from src.training.trainer import BEST_TRACKERS, CHECKPOINT_DIR  # noqa: E402
+
+MODEL_NAMES = (*BEST_TRACKERS, "last")
 
 
 def models_of(run_dir: Path) -> dict[str, Path]:
     ckpts = run_dir / CHECKPOINT_DIR
-    return {name: ckpts / file for name, file in (("best", "best_model.pt"), ("last", "last.pt"))
-            if (ckpts / file).exists()}
+    return {name: ckpts / f"{name}.pt" for name in MODEL_NAMES if (ckpts / f"{name}.pt").exists()}
 
 
 def process(run_dir: Path, verify_only: bool) -> str:
@@ -53,8 +54,9 @@ def process(run_dir: Path, verify_only: bool) -> str:
     for name, path in models.items():
         ckpt = torch.load(path, map_location="cpu", weights_only=True)
         meta = {"epoch": int(ckpt.get("epoch", -1)), "reuploaded": True}
-        if name == "best":
-            meta.update(select_metric=ckpt.get("select_metric"), value=ckpt.get("best_metric"))
+        best = (ckpt.get("best") or {}).get(name)
+        if best:
+            meta.update(epoch=int(best["epoch"]), criterion=BEST_TRACKERS[name][0], value=best["value"])
         logger.log_model(name, path, meta)
     return logger.end()["status"]
 

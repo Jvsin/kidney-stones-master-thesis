@@ -6,8 +6,11 @@
 * Mixed precision (``torch.amp.autocast("cuda")`` + GradScaler), gradient accumulation,
   deterministic seeding (``seed=42``).
 * Validation: full-ROI 3D inference on ``val`` after every ``val_every`` epochs; model
-  selection (``best.pt``, early stopping) by ``select_metric``: ``val_loss`` (default, decision P5,
-  as in Art. 3) or ``val_dice`` = mean Dice over val ROIs containing a stone. ``best.pt`` + ``last.pt``,
+  selection: TWO best checkpoints from one training (decision P5, 2026-12-16) -
+  ``best_loss.pt`` (lowest ``val_loss``, as in Art. 3) and ``best_dicef1.pt`` (highest
+  ``val_dice_f1 = (val_dice + val_object_f1) / 2``: mean Dice over ROIs with a stone + object-level
+  F1, sensitive to small stones and false alarms); early stopping only when NEITHER improves for
+  ``early_stopping_patience`` validation rounds. Checkpoints in ``checkpoints/``,
   ``history.csv``, ``config.json`` in the run directory.
 
 Augmentation variants (``VARIANTS``, ``src/training/augmentations.py``, ``docs/augmentacje.md``)
@@ -43,7 +46,7 @@ from src.data.dataset_25d import KidneyStone25DEvalDataset, KidneyStone25DTrainD
 from src.data.dataset_3d import KidneyStone3DEvalDataset, KidneyStone3DTrainDataset
 from src.data.preprocessing import DEFAULT_MANIFEST
 from src.models import build_model
-from src.training.comet_logger import CometLogger
+from src.training.comet_logger import CometLogger, sha256
 from src.training.augmentations import (
     BucketAugmenter,
     ClassicAugConfig,
@@ -86,11 +89,9 @@ class TrainConfig:
     grad_accum_steps: int = 1
     grad_clip: float = 0.0  # 0 = off
     amp: bool = True
-    early_stopping_patience: int = 15  # in validation rounds (15 x val_every 2 = 30 epochs); 0 = off (D12)
-    # metric for best.pt, early stopping and the "plateau" scheduler (decision P5, 2026-12-16):
-    # "val_loss" (default, lower = better; Art. 3: "best models were selected based on validation loss")
-    # or "val_dice" (mean Dice over val ROIs with a stone, higher = better)
-    select_metric: str = "val_loss"
+    # validation rounds without improvement of ANY best-checkpoint criterion (BEST_TRACKERS) before
+    # stopping; 50 x val_every 2 = 100 epochs -> only a really stalled training stops (D12); 0 = off
+    early_stopping_patience: int = 50
     # data
     norm_mode: str = "minmax"
     num_workers: int = 4
@@ -286,8 +287,9 @@ def split_views(out: torch.Tensor | list[torch.Tensor]) -> tuple[Any, Any]:
     return [h[0] for h in halves], [h[1] for h in halves]
 
 
-# selection metric -> True if higher is better
-SELECT_METRICS = {"val_loss": False, "val_dice": True}
+# best checkpoints: file stem -> (history column, higher is better) - decision P5, 2026-12-16
+BEST_TRACKERS = {"best_loss": ("val_loss", False), "best_dicef1": ("val_dice_f1", True)}
+OVERFIT_TRACKERS = {"best_overfit": ("overfit_dice", True)}  # sanity-check mode only
 
 CHECKPOINT_DIR = "checkpoints"
 
@@ -303,13 +305,24 @@ def dataset_name(manifest: str | Path) -> str:
     return path.parent.name
 
 
-def row_metric_name(cfg: "TrainConfig") -> str:
-    return "overfit_dice" if cfg.overfit_batches else cfg.select_metric
+def fmt_duration(seconds: float) -> str:
+    """``h:mm:ss`` (or ``m:ss`` under an hour)."""
+    seconds = int(round(seconds))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes}:{secs:02d}"
+
+
+def dice_f1(val_dice: float | None, object_f1: float | None) -> float:
+    """``(mean Dice over ROIs with a stone + object-level F1) / 2``; undefined parts count as 0."""
+    parts = [v if v is not None and v == v else 0.0 for v in (val_dice, object_f1)]
+    return 0.5 * (parts[0] + parts[1])
 
 
 HISTORY_FIELDS = [
     "epoch", "lr", "train_loss", "train_ce", "train_dice_loss", "train_consistency",
-    "val_loss", "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
+    "val_loss", "val_dice_f1", "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
+    "val_object_precision", "val_object_f1",
     "val_fp_per_roi", "val_healthy_specificity", "aug_bucket", "aug_reward", "overfit_dice",
     "val_time_s", "epoch_time_s",
 ]
@@ -350,15 +363,14 @@ class Trainer:
         self.model: nn.Module = build_model(cfg.model, **model_kwargs(cfg)).to(self.device)
         self.loss_fn = SegmentationLoss(cfg.ce_weight, cfg.dice_weight)
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
-        if cfg.select_metric not in SELECT_METRICS:
-            raise ValueError(f"select_metric must be one of {sorted(SELECT_METRICS)}, got {cfg.select_metric!r}")
-        # overfit sanity check always maximises the Dice of the fixed batches
-        self.maximize = True if cfg.overfit_batches else SELECT_METRICS[cfg.select_metric]
+        self.trackers = OVERFIT_TRACKERS if cfg.overfit_batches else BEST_TRACKERS
+        # "plateau" scheduler follows val_loss (overfit mode: overfit_dice)
+        self.plateau_metric, self.maximize = ("overfit_dice", True) if cfg.overfit_batches else ("val_loss", False)
         self.scheduler = self._build_scheduler()
         self.scaler = torch.amp.GradScaler(self.device.type, enabled=self.amp)
         self.start_epoch = 0
-        self.best_metric = -math.inf if self.maximize else math.inf
-        self.best_epoch = -1
+        self.best = {name: {"value": -math.inf if higher else math.inf, "epoch": -1}
+                     for name, (_, higher) in self.trackers.items()}
         self.ckpt_dir = self.run_dir / CHECKPOINT_DIR
         self.ckpt_dir.mkdir(parents=True, exist_ok=True)
         if cfg.resume:
@@ -409,6 +421,7 @@ class Trainer:
             logger.log_others({**env, "trained_on": dataset_name(cfg.manifest), "run_dir": str(self.run_dir),
                                "n_train_items": len(self.train_ds), "n_val_rois": len(self.val_ds)})
             logger.log_asset(self.run_dir / "config.json")
+            logger.log_asset(self.run_dir / "env.txt")
             print(f"Comet: {logger.url or logger.key}{' (offline)' if cfg.comet_offline else ''}", flush=True)
         return logger
 
@@ -438,10 +451,7 @@ class Trainer:
         (self.run_dir / "env.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
         return env
 
-    def _slim_checkpoint(self, epoch: int) -> dict[str, Any]:
-        """Weights + config only (no optimizer): ~1/3 of last.pt, enough for scripts/evaluate.py."""
-        return {"epoch": epoch, "model": self.model.state_dict(), "config": asdict(self.cfg),
-                "select_metric": self.cfg.select_metric, "best_metric": self.best_metric, "slim": True}
+
 
     def _loader(self) -> DataLoader:
         g = torch.Generator()
@@ -499,17 +509,25 @@ class Trainer:
             self.optimizer.zero_grad(set_to_none=True)
         return {"loss": float(loss.detach()), "ce": parts["ce"], "dice": parts["dice"], "consistency": consistency}
 
-    def _run_epoch(self, batches) -> dict[str, float]:
+    def _run_epoch(self, batches, epoch: int | None = None) -> dict[str, float]:
+        """One pass over ``batches``; with ``epoch`` given, prints progress at 25 / 50 / 75 % of the steps."""
         self.model.train()
         self.optimizer.zero_grad(set_to_none=True)
         sums = {"loss": 0.0, "ce": 0.0, "dice": 0.0, "consistency": 0.0}
         n_steps = len(batches)
+        marks = {max(1, round(n_steps * q)) for q in (0.25, 0.5, 0.75)} if epoch is not None and n_steps >= 8 else set()
+        t0 = time.time()
         for step, batch in enumerate(batches):
             out = self._train_step(batch, step, n_steps)
             if not math.isfinite(out["loss"]):
                 raise FloatingPointError(f"Non-finite loss at step {step}: {out['loss']}")
             for k in sums:
                 sums[k] += out[k]
+            if step + 1 in marks:
+                elapsed = time.time() - t0
+                left = elapsed / (step + 1) * (n_steps - step - 1)
+                print(f"epoch {epoch:4d} [{step + 1:>{len(str(n_steps))}}/{n_steps}] loss {sums['loss'] / (step + 1):.4f} "
+                      f"| {fmt_duration(elapsed)} elapsed, ~{fmt_duration(left)} left", flush=True)
         return {k: v / max(1, n_steps) for k, v in sums.items()}
 
     @torch.no_grad()
@@ -526,7 +544,7 @@ class Trainer:
     def validate(self) -> dict[str, Any]:
         rows = evaluate_model(
             self.model, self.val_ds, self.cfg.model, tuple(self.cfg.patch_size), self.cfg.sw_overlap,
-            self.cfg.threshold, self.amp, self.cfg.max_val_rois, with_loss=True,
+            self.cfg.threshold, self.amp, self.cfg.max_val_rois, with_loss=True, progress="validation",
         )
         summary = aggregate_metrics(rows, ci=False)
         summary["val_loss"] = validation_loss(rows, self.cfg.ce_weight, self.cfg.dice_weight)["loss"]
@@ -540,9 +558,8 @@ class Trainer:
             "optimizer": self.optimizer.state_dict(),
             "scheduler": self.scheduler.state_dict() if self.scheduler is not None else None,
             "scaler": self.scaler.state_dict(),
-            "best_metric": self.best_metric,
-            "best_epoch": self.best_epoch,
-            "select_metric": "overfit_dice" if self.cfg.overfit_batches else self.cfg.select_metric,
+            "best": {name: dict(entry) for name, entry in self.best.items()},
+            "trackers": {name: list(spec) for name, spec in self.trackers.items()},
             "config": asdict(self.cfg),
             "augmenter": self.augmenter.state_dict() if hasattr(self.augmenter, "state_dict") else None,
         }
@@ -555,8 +572,9 @@ class Trainer:
             self.scheduler.load_state_dict(ckpt["scheduler"])
         self.scaler.load_state_dict(ckpt["scaler"])
         self.start_epoch = int(ckpt["epoch"]) + 1
-        self.best_metric = float(ckpt["best_metric"])
-        self.best_epoch = int(ckpt["best_epoch"])
+        for name, entry in (ckpt.get("best") or {}).items():
+            if name in self.best:
+                self.best[name] = {"value": float(entry["value"]), "epoch": int(entry["epoch"])}
         if ckpt.get("augmenter") is not None and hasattr(self.augmenter, "load_state_dict"):
             self.augmenter.load_state_dict(ckpt["augmenter"])
         print(f"Resumed from {path} at epoch {self.start_epoch}")
@@ -592,20 +610,19 @@ class Trainer:
             t0 = time.time()
             if fixed is None and not cfg.is_3d:
                 self.train_ds.resample_epoch(cfg.seed + epoch)  # fresh negative slices every epoch
-            train = self._run_epoch(fixed if fixed is not None else loader)
+            train = self._run_epoch(fixed if fixed is not None else loader, None if fixed is not None else epoch)
             row: dict[str, Any] = {
                 "epoch": epoch, "lr": self.optimizer.param_groups[0]["lr"], "train_loss": train["loss"],
                 "train_ce": train["ce"], "train_dice_loss": train["dice"], "train_consistency": train["consistency"],
             }
-            metric = None
             if fixed is not None:
-                metric = row["overfit_dice"] = self._overfit_dice(fixed)
+                row["overfit_dice"] = self._overfit_dice(fixed)
             elif (epoch + 1) % cfg.val_every == 0 or epoch + 1 == cfg.epochs:
                 t_val = time.time()
                 s = self.validate()
                 row["val_time_s"] = time.time() - t_val
                 val_dice = s["voxel_positive_mean"]["dice"]["mean"]
-                metric = s["val_loss"] if cfg.select_metric == "val_loss" else val_dice
+                object_f1 = s["objects"]["object_f1"]
                 if hasattr(self.augmenter, "update"):  # Variant D: BucketAugment reward (Art. 8 Alg. 1)
                     step = self.augmenter.update(s["val_loss"], epoch)
                     row.update(aug_bucket=step["bucket"], aug_reward=step["reward"])
@@ -613,61 +630,77 @@ class Trainer:
                         json.dumps(self.augmenter.state_dict(), indent=2), encoding="utf-8")
                 row.update(
                     val_loss=s["val_loss"],
+                    val_dice_f1=dice_f1(val_dice, object_f1),
                     val_dice=val_dice,
                     val_dice_global=s["voxel_global"]["dice"]["value"],
                     val_recall=s["voxel_positive_mean"]["recall"]["mean"],
                     val_precision=s["voxel_positive_mean"]["precision"]["mean"],
                     val_object_recall=s["objects"]["object_recall"],
+                    val_object_precision=s["objects"]["object_precision"],
+                    val_object_f1=object_f1,
                     val_fp_per_roi=s["objects"]["fp_per_roi"],
                     val_healthy_specificity=s["objects"]["healthy_roi_specificity"],
                 )
             if isinstance(self.scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
-                if metric is not None:
-                    self.scheduler.step(metric)
+                if row.get(self.plateau_metric) is not None:
+                    self.scheduler.step(row[self.plateau_metric])
             elif self.scheduler is not None:
                 self.scheduler.step()
 
-            improved = metric is not None and (metric > self.best_metric if self.maximize else metric < self.best_metric)
+            validated = any(row.get(column) is not None for column, _ in self.trackers.values())
+            improved: list[str] = []
+            for name, (column, higher) in self.trackers.items():
+                value = row.get(column)
+                if value is None or value != value:
+                    continue
+                if value > self.best[name]["value"] if higher else value < self.best[name]["value"]:
+                    self.best[name] = {"value": float(value), "epoch": epoch}
+                    improved.append(name)
             if improved:
-                self.best_metric, self.best_epoch = metric, epoch
                 bad_rounds = 0
-            elif metric is not None:
+            elif validated:
                 bad_rounds += 1
             row["epoch_time_s"] = time.time() - t0
             self._log(row)
             ckpt = self._checkpoint(epoch)
             torch.save(ckpt, self.ckpt_dir / "last.pt")
-            if improved:
-                torch.save(ckpt, self.ckpt_dir / "best.pt")
-                torch.save(self._slim_checkpoint(epoch), self.ckpt_dir / "best_model.pt")
-                if self.comet is not None:  # new best -> overwrite model "best" in Comet right away
-                    self.comet.log_model("best", self.ckpt_dir / "best_model.pt", {
-                        "epoch": epoch, "select_metric": row_metric_name(cfg), "value": float(metric)})
-                    self.comet.log_others({"best_epoch": epoch, f"best_{row_metric_name(cfg)}": float(metric)})
+            for name in improved:
+                torch.save(ckpt, self.ckpt_dir / f"{name}.pt")
+                if self.comet is not None:  # new best -> upload right away, overwriting the previous version
+                    column = self.trackers[name][0]
+                    self.comet.log_model(name, self.ckpt_dir / f"{name}.pt", {
+                        "epoch": epoch, "criterion": column, "value": self.best[name]["value"]})
+                    self.comet.log_others({f"{name}_epoch": epoch, f"{name}_{column}": self.best[name]["value"]})
 
             msg = (f"epoch {epoch:4d} | loss {train['loss']:.4f} (ce {train['ce']:.4f}, dice {train['dice']:.4f}) "
                    f"| lr {row['lr']:.2e} | {row['epoch_time_s']:.0f}s")
-            if metric is not None:
-                label = "overfit_dice" if fixed is not None else cfg.select_metric
-                msg += f" | {label} {metric:.4f}{' *' if improved else ''}"
-                if fixed is None and cfg.select_metric != "val_dice":
-                    msg += f" | val_dice {row['val_dice']:.4f}"
+            for name, (column, _) in self.trackers.items():
+                if row.get(column) is not None:
+                    msg += f" | {column} {row[column]:.4f}{' *' if name in improved else ''}"
             print(msg, flush=True)
             if cfg.early_stopping_patience and bad_rounds >= cfg.early_stopping_patience:
-                print(f"Early stopping after {bad_rounds} validation rounds without improvement")
+                print(f"Early stopping after {bad_rounds} validation rounds without improvement of "
+                      f"{' or '.join(c for c, _ in self.trackers.values())}")
                 break
 
         if self.comet is not None:
-            # final upload: last.pt (full, resumable) + the final best (again, overwrite), then verify
-            if (self.ckpt_dir / "best_model.pt").exists():
-                self.comet.log_model("best", self.ckpt_dir / "best_model.pt", {
-                    "epoch": self.best_epoch, "select_metric": row_metric_name(cfg), "value": float(self.best_metric)})
+            # final upload: last.pt (full, resumable); best only if it differs from the last uploaded one
+            # (e.g. after a resume) - re-sending the same file right after the epoch upload made Comet keep
+            # two copies (concurrent uploads of one model name)
+            for name, (column, _) in self.trackers.items():
+                best_file = self.ckpt_dir / f"{name}.pt"
+                if best_file.exists() and self.comet.uploads.get(name, {}).get("sha256") != sha256(best_file):
+                    self.comet.log_model(name, best_file, {
+                        "epoch": self.best[name]["epoch"], "criterion": column, "value": self.best[name]["value"]})
             self.comet.log_model("last", self.ckpt_dir / "last.pt", {"epoch": epoch, "final": True})
             self.comet.log_asset(self.run_dir / "history.csv")
+            self.comet.log_asset(self.run_dir / "bucket_augment.json")  # variant D (no-op otherwise)
             report = self.comet.end()
             print(f"Comet: upload status = {report.get('status')} ({self.run_dir / 'comet_upload.json'})", flush=True)
-        name = "overfit_dice" if cfg.overfit_batches else cfg.select_metric
-        result = {"run_dir": str(self.run_dir), "best_metric": self.best_metric, "best_epoch": self.best_epoch,
-                  "select_metric": name}
-        print(f"Done. best {name}={self.best_metric:.4f} at epoch {self.best_epoch}. Checkpoints in {self.run_dir}")
+        first = next(iter(self.best))
+        result = {"run_dir": str(self.run_dir), "best": self.best,
+                  "best_epoch": self.best[first]["epoch"], "best_metric": self.best[first]["value"]}
+        summary = ", ".join(f"{name} ({self.trackers[name][0]}={entry['value']:.4f}, epoch {entry['epoch']})"
+                            for name, entry in self.best.items())
+        print(f"Done. {summary}. Checkpoints in {self.ckpt_dir}")
         return result

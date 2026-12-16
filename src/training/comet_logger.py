@@ -7,16 +7,15 @@ One training run = one Comet experiment (workspace ``jvsin``, project ``kidney-m
   GPU, torch version, number of parameters;
 * metrics after every epoch / validation (x axis = epoch): the columns of ``history.csv``;
 * models (Comet "Models" tab, downloadable):
-  - ``best``: weights-only checkpoint ``checkpoints/best_model.pt`` (model + config + epoch,
-    ~43 MB for the 3D model), uploaded after every new best epoch and **overwriting** the previous
-    one; loadable by ``scripts/evaluate.py``;
+  - ``best_loss`` / ``best_dicef1``: the full ``checkpoints/<name>.pt`` (~135 MB for the 3D model),
+    each uploaded after every new best epoch of its criterion and **overwriting** the previous one;
   - ``last``: the full ``checkpoints/last.pt`` (with optimizer state, resumable), uploaded when the
     training ends;
   every upload carries metadata (epoch, metric, size, SHA-256);
 * after the run: Comet upload is awaited and verified through the REST API (file present with the
   local size) -> ``comet_upload.json`` in the run directory;
-* evaluation results (``scripts/evaluate.py --comet``) go to the same experiment (metrics with a
-  ``<dataset>_<split>_<checkpoint>/`` prefix + ``summary.json`` / ``per_roi_metrics.csv`` assets).
+* evaluation results (``scripts/evaluate.py --comet``) go to the same experiment (metrics named
+  ``<dataset>_<split>_<checkpoint>_<metric>`` + ``summary.json`` / ``per_roi_metrics.csv`` assets).
 
 The API key is NEVER stored in the repository: ``COMET_API_KEY`` environment variable or the
 git-ignored ``.comet.config`` in the repository root (template: ``comet.config.example``).
@@ -40,6 +39,7 @@ DEFAULT_PROJECT = "kidney-master-thesis"
 EXPERIMENT_FILE = "comet_experiment.json"
 UPLOAD_REPORT = "comet_upload.json"
 OFFLINE_DIR = "comet_offline"
+FLUSH_TIMEOUT_S = 900  # max wait for a previous model upload before sending a new version
 
 
 def sha256(path: str | Path, chunk: int = 1 << 20) -> str:
@@ -91,13 +91,15 @@ class CometLogger:
 
             config = ExperimentConfig(
                 name=name, tags=tags, parse_args=False, auto_param_logging=False, auto_metric_logging=False,
-                log_graph=False, display_summary_level=0,
+                log_graph=False, log_code=False, display_summary_level=0,  # code: git commit in "other"
                 offline_directory=str(self.run_dir / OFFLINE_DIR) if offline else None,
             )
             self.experiment = comet_ml.start(workspace=workspace, project_name=project, experiment_key=self.key,
                                              mode=mode, online=not offline, experiment_config=config)
             self.key = self.experiment.get_key()
             self.url = getattr(self.experiment, "url", None)
+            if name:  # ExperimentConfig(name=...) is ignored when the process already had an experiment
+                self.experiment.set_name(name)
             info_path.parent.mkdir(parents=True, exist_ok=True)
             info_path.write_text(json.dumps({"experiment_key": self.key, "url": self.url, "workspace": workspace,
                                              "project": project, "offline": offline, "name": name}, indent=2),
@@ -147,6 +149,10 @@ class CometLogger:
             return
         record = {"file": path.name, "local_path": str(path), "local_size": path.stat().st_size,
                   "sha256": sha256(path), "uploaded_at": time.strftime("%Y-%m-%d %H:%M:%S"), **(metadata or {})}
+        if self.active and model_name in self.uploads:
+            # wait until the previous upload of this model has reached the server: concurrent uploads of one
+            # model name finish in arbitrary order and an OLDER file could win (seen in testing)
+            self._call(f"flush before {model_name}", self.experiment.flush, timeout=FLUSH_TIMEOUT_S)
         self.uploads[model_name] = record
         if self.active:
             self._call(f"log_model({model_name})", self.experiment.log_model, model_name, str(path),
@@ -179,7 +185,9 @@ class CometLogger:
 def verify_models(experiment_key: str | None, uploads: Mapping[str, Mapping[str, Any]],
                   api_factory: Callable[[], Any] | None = None, retries: int = 6,
                   wait_s: float = 10.0) -> dict[str, Any]:
-    """Check through the Comet REST API that every uploaded model file exists remotely with the local size."""
+    """Check through the Comet REST API that every uploaded model is on the server with the CONTENT of the local
+    file: the SHA-256 stored in the remote file's metadata must equal the local SHA-256 (all checkpoints have the
+    same size, so a size check alone cannot tell an older version from the current one)."""
     result: dict[str, Any] = {"models": {name: dict(rec) for name, rec in uploads.items()}}
     try:
         if api_factory is None:
@@ -191,10 +199,22 @@ def verify_models(experiment_key: str | None, uploads: Mapping[str, Mapping[str,
         for attempt in range(retries):
             for name in sorted(pending):
                 assets = experiment.get_model_asset_list(name) or []
-                remote = next((a for a in assets if a.get("fileName") == uploads[name]["file"]), None)
-                size = int(remote.get("fileSize", -1)) if remote else None
-                ok = size == int(uploads[name]["local_size"])
-                result["models"][name].update(remote_size=size, verified=ok)
+                remote = [a for a in assets if a.get("fileName") == uploads[name]["file"]]
+                matches = []
+                for asset in remote:
+                    meta = asset.get("metadata") or {}
+                    if isinstance(meta, str):
+                        try:
+                            meta = json.loads(meta)
+                        except ValueError:
+                            meta = {}
+                    matches.append((int(asset.get("fileSize", -1)), meta.get("sha256"), meta.get("epoch")))
+                ok = len(remote) == 1 and matches[0][0] == int(uploads[name]["local_size"]) \
+                    and matches[0][1] == uploads[name].get("sha256")
+                result["models"][name].update(
+                    remote_files=len(remote), remote_size=matches[0][0] if matches else None,
+                    remote_sha256=matches[0][1] if matches else None, remote_epoch=matches[0][2] if matches else None,
+                    verified=ok)
                 if ok:
                     pending.discard(name)
             if not pending:

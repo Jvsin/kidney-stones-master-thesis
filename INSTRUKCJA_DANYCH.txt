@@ -1,0 +1,100 @@
+INSTRUKCJA: PRZENIESIENIE DANYCH NA KOMPUTER TRENINGOWY (pendrive)
+====================================================================
+
+Dane do nauki NIE są w repozytorium Git (pliki .npy i cały zbiór Barlicki są ignorowane).
+Trzeba je przenieść ręcznie. Kod przychodzi z GitHuba (git clone / git pull).
+Szczegółowy plan nauki: docs/plan_nauki.md.
+
+
+1. CO SKOPIOWAĆ NA PENDRIVE (z komputera, na którym są dane)
+--------------------------------------------------------------
+
+Ścieżki względem katalogu repozytorium (kidney-stones-master-thesis):
+
+  datasets/chinese/preprocessed_roi_sdt/manifest.json
+  datasets/chinese/preprocessed_roi_sdt/train/        (692 pliki .npy, 2,7 GB)
+  datasets/chinese/preprocessed_roi_sdt/val/          (148 plików .npy, 0,56 GB)
+  datasets/chinese/preprocessed_roi_sdt/test/         (150 plików .npy, 0,57 GB)
+
+  datasets/barlicki/06_zbior_koncowy/main/manifest.json
+  datasets/barlicki/06_zbior_koncowy/main/train/      \
+  datasets/barlicki/06_zbior_koncowy/main/val/         > razem 742 pliki .npy, 2,7 GB
+  datasets/barlicki/06_zbior_koncowy/main/test/       /
+
+  datasets/barlicki/06_zbior_koncowy/test_extra/manifest.json
+  datasets/barlicki/06_zbior_koncowy/test_extra/test/ (24 pliki .npy, 89 MB)
+
+RAZEM: 1756 plików .npy + 3 pliki manifest.json, ok. 6,6 GB.
+
+NIE kopiować (niepotrzebne do nauki): debug_nifti/, masks_backup_*, scanner_lightspeed/,
+patient_splits.json, eksport_raport.csv, etapy Barlickiego 00-05, preprocessed_ras/,
+preprocessed_roi/, part1-5/, zbiór ICZMP, runs/, .venv/, .comet.config.
+
+Pendrive: system plików exFAT (czytają go Windows i Linux).
+
+Kopiowanie na pendrive w Windows (PowerShell w katalogu repozytorium, pendrive = E:):
+
+  $dst = "E:\kidney_data"
+  robocopy datasets\chinese\preprocessed_roi_sdt "$dst\datasets\chinese\preprocessed_roi_sdt" manifest.json
+  robocopy datasets\chinese\preprocessed_roi_sdt\train "$dst\datasets\chinese\preprocessed_roi_sdt\train" /E
+  robocopy datasets\chinese\preprocessed_roi_sdt\val   "$dst\datasets\chinese\preprocessed_roi_sdt\val"   /E
+  robocopy datasets\chinese\preprocessed_roi_sdt\test  "$dst\datasets\chinese\preprocessed_roi_sdt\test"  /E
+  robocopy datasets\barlicki\06_zbior_koncowy\main       "$dst\datasets\barlicki\06_zbior_koncowy\main"       /E
+  robocopy datasets\barlicki\06_zbior_koncowy\test_extra "$dst\datasets\barlicki\06_zbior_koncowy\test_extra" /E
+
+Kontrola na pendrive (musi wyjść 1756):
+
+  (Get-ChildItem -Recurse "$dst\datasets" -Filter *.npy).Count
+
+Na pendrive powstaje drzewo:
+
+  E:\kidney_data\datasets\chinese\preprocessed_roi_sdt\{manifest.json, train\, val\, test\}
+  E:\kidney_data\datasets\barlicki\06_zbior_koncowy\main\{manifest.json, train\, val\, test\}
+  E:\kidney_data\datasets\barlicki\06_zbior_koncowy\test_extra\{manifest.json, test\}
+
+
+2. GDZIE UMIEŚCIĆ DANE NA KOMPUTERZE NA UCZELNI (Linux)
+---------------------------------------------------------
+
+Dane muszą trafić do katalogu datasets/ WEWNĄTRZ sklonowanego repozytorium, z dokładnie
+tą samą strukturą podkatalogów (manifesty używają ścieżek względnych). Docelowo:
+
+  ~/kidney-stones-master-thesis/datasets/chinese/preprocessed_roi_sdt/train/*.npy
+  ~/kidney-stones-master-thesis/datasets/chinese/preprocessed_roi_sdt/val/*.npy
+  ~/kidney-stones-master-thesis/datasets/chinese/preprocessed_roi_sdt/test/*.npy
+  ~/kidney-stones-master-thesis/datasets/chinese/preprocessed_roi_sdt/manifest.json
+  ~/kidney-stones-master-thesis/datasets/barlicki/06_zbior_koncowy/main/{manifest.json, train/, val/, test/}
+  ~/kidney-stones-master-thesis/datasets/barlicki/06_zbior_koncowy/test_extra/{manifest.json, test/}
+
+(~/kidney-stones-master-thesis = katalog, w którym sklonowano repozytorium; może być inny,
+ważne, żeby dane były w jego podkatalogu datasets/.)
+
+Kroki:
+
+  # a) repozytorium (pierwszy raz: clone, później: pull)
+  cd ~
+  git clone https://github.com/Jvsin/kidney-stones-master-thesis.git
+  cd kidney-stones-master-thesis            # przy kolejnych razach: git pull
+
+  # b) pendrive jest zwykle zamontowany jako /media/<użytkownik>/<NAZWA_PENDRIVE>
+  ls /media/$USER/
+
+  # c) kopiowanie z pendrive'a do repozytorium (zachowuje strukturę; ukośnik na końcu ważny)
+  rsync -a --info=progress2 /media/$USER/<NAZWA_PENDRIVE>/kidney_data/datasets/ ./datasets/
+  #    (bez rsync: cp -r /media/$USER/<NAZWA_PENDRIVE>/kidney_data/datasets/. ./datasets/)
+
+  # d) kontrola (musi wyjść 1756)
+  find datasets -name "*.npy" | wc -l
+
+  # e) pełna kontrola danych, GPU i Comet (po instalacji środowiska, docs/plan_nauki.md)
+  python scripts/run_plan.py --check-data
+
+UWAGI
+  * Dane muszą leżeć na dysku komputera - NIE uruchamiać nauki bezpośrednio z pendrive'a
+    (trening czyta pliki losowo przez wiele godzin; pendrive byłby za wolny).
+  * Manifest Chinese jest też w Gicie - kopia z pendrive'a jest identyczna, nadpisanie nie szkodzi.
+  * Klucz Comet: w katalogu repozytorium  cp comet.config.example .comet.config
+    i wkleić klucz w miejsce WKLEJ_TUTAJ_KLUCZ_API (pierwsza linia pliku musi zostać: [comet]).
+  * DANE BARLICKIEGO TO DANE PACJENTÓW: pendrive przechowywać bezpiecznie (najlepiej
+    zaszyfrowany), po skopiowaniu usunąć dane z pendrive'a, po zakończeniu nauki usunąć je
+    z komputera na uczelni (rm -rf datasets/barlicki). Nigdy nie dodawać ich do Gita.

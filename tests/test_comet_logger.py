@@ -48,16 +48,23 @@ class CometHelpersTests(unittest.TestCase):
             self.assertEqual(sha256(path), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
 
     def test_verify_models(self):
-        uploads = {"best": {"file": "best_model.pt", "local_size": 10}, "last": {"file": "last.pt", "local_size": 30}}
-        ok = verify_models("k", uploads, lambda: _FakeApi({"best": [{"fileName": "best_model.pt", "fileSize": 10}],
-                                                          "last": [{"fileName": "last.pt", "fileSize": 30}]}),
-                           retries=1, wait_s=0)
+        uploads = {"best": {"file": "best.pt", "local_size": 10, "sha256": "aaa"},
+                   "last": {"file": "last.pt", "local_size": 30, "sha256": "bbb"}}
+        good = {"best": [{"fileName": "best.pt", "fileSize": 10, "metadata": '{"sha256": "aaa", "epoch": 4}'}],
+                "last": [{"fileName": "last.pt", "fileSize": 30, "metadata": {"sha256": "bbb"}}]}
+        ok = verify_models("k", uploads, lambda: _FakeApi(good), retries=1, wait_s=0)
         self.assertEqual(ok["status"], "verified")
-        self.assertTrue(ok["models"]["last"]["verified"])
-        bad = verify_models("k", uploads, lambda: _FakeApi({"best": [{"fileName": "best_model.pt", "fileSize": 9}]}),
-                            retries=2, wait_s=0)
-        self.assertEqual(bad["status"], "verification_failed")
-        self.assertEqual(bad["missing_or_wrong_size"], ["best", "last"])
+        self.assertEqual(ok["models"]["best"]["remote_epoch"], 4)
+        # same size but an OLDER file (different content) -> must fail (race seen in testing)
+        old = {**good, "best": [{"fileName": "best.pt", "fileSize": 10, "metadata": '{"sha256": "old", "epoch": 3}'}]}
+        bad = verify_models("k", uploads, lambda: _FakeApi(old), retries=1, wait_s=0)
+        self.assertEqual((bad["status"], bad["missing_or_wrong_size"]), ("verification_failed", ["best"]))
+        # two copies of one model -> fail
+        dup = {**good, "best": good["best"] * 2}
+        self.assertEqual(verify_models("k", uploads, lambda: _FakeApi(dup), retries=1, wait_s=0)["status"],
+                         "verification_failed")
+        missing = verify_models("k", uploads, lambda: _FakeApi({}), retries=2, wait_s=0)
+        self.assertEqual(missing["missing_or_wrong_size"], ["best", "last"])
 
         def broken():
             raise RuntimeError("no internet")
@@ -80,7 +87,8 @@ class CometTrainingTests(unittest.TestCase):
             run = Path(Trainer(cfg).fit()["run_dir"])
             report = json.loads((run / "comet_upload.json").read_text(encoding="utf-8"))
             self.assertEqual(report["status"], "offline")
-            self.assertEqual(report["models"]["best"]["file"], "best_model.pt")
+            self.assertEqual(report["models"]["best_loss"]["file"], "best_loss.pt")
+            self.assertEqual(report["models"]["best_dicef1"]["file"], "best_dicef1.pt")
             self.assertEqual(report["models"]["last"]["file"], "last.pt")
             self.assertEqual(report["models"]["last"]["sha256"], sha256(run / "checkpoints" / "last.pt"))
             self.assertTrue(list((run / "comet_offline").glob("*.zip")))

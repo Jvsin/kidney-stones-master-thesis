@@ -125,11 +125,12 @@ Patche są losowane, więc epoka to umowna liczba losowań: `samples_per_epoch =
      straty walidacyjnej. Kamienie (obiekty) liczone są **26-spójnie** – woksele stykające się ścianą,
      krawędzią albo rogiem to jeden kamień (decyzja N1).
 2. **`val_loss`** = Dice + CE liczone na pełnych ROI całego `val`, także na zdrowych nerkach (tak jak
-   strata treningowa). **Jeśli najniższy dotąd → `best.pt`** (decyzja P5; Art. 3: *„the best models were
-   selected based on validation loss”*). Ta sama liczba steruje early stoppingiem i jest nagrodą
+   strata treningowa). **Jeśli najniższy dotąd → `best_loss.pt`** (Art. 3: *„the best models were
+   selected based on validation loss”*). Równolegle **`val_dice_f1` = ½ · (val_dice + F1 obiektowe)** –
+   jeśli najwyższy dotąd → `best_dicef1.pt` (decyzja P5: dwa najlepsze modele z jednego treningu). Ta sama liczba steruje early stoppingiem i jest nagrodą
    Wariantu D. Logowane są też: `val_dice` (średni Dice po ROI z kamieniem – Dice zdrowej nerki jest
    nieokreślony), Dice globalny, czułość, precyzja, czułość obiektowa, fałszywe alarmy na ROI,
-   swoistość dla zdrowych nerek. Inne kryterium: `--select-metric val_dice`.
+   swoistość dla zdrowych nerek.
 3. **Wariant D:** po walidacji aktualizacja koszyka (pogorszenie `val_loss` → następny koszyk).
 4. Scheduler: **cosine** od 1e-4 do 1e-6 w ciągu 200 epok (krok po każdej epoce).
 
@@ -150,8 +151,9 @@ for epoch in range(200):
         rows = evaluate_model(model, val_ds, ...)       # sliding window, metryki na pełnych ROI
         val_dice, val_loss = ...
         augmenter.update(val_loss)                      # tylko Wariant D
-        if val_loss < best: save("best.pt")           # select_metric = val_loss (P5)
-        if 15 walidacji bez poprawy: break               # early stopping (30 epok)
+        if val_loss < best_loss: save("best_loss.pt")              # P5
+        if val_dice_f1 > best_dicef1: save("best_dicef1.pt")       # P5
+        if 50 walidacji bez poprawy obu kryteriów: break            # early stopping (100 epok)
     save("last.pt")
 ```
 
@@ -190,7 +192,7 @@ for epoch in range(200):
    16 (min. 192), bo U-Net czterokrotnie zmniejsza obraz o połowę (2⁴ = 16).
 2. `volume_to_slabs(image)` daje `(Z, 3, Y', X')`, czyli jeden wycinek na warstwę.
 3. Predykcja wszystkich warstw w paczkach i złożenie z powrotem w wolumen 3D (Art. 11).
-4. `pad_info.crop(...)`, potem **te same metryki 3D na całym ROI** co w modelu 3D, `best.pt`,
+4. `pad_info.crop(...)`, potem **te same metryki 3D na całym ROI** co w modelu 3D, najlepsze modele,
    aktualizacja koszyka (D), scheduler, early stopping – jak w punkcie 2.
 
 ### Szkic pętli
@@ -243,7 +245,8 @@ early stopping zwykle to skraca.
 
 - **Limit 200 epok, ten sam dla wszystkich wariantów** (decyzja D12). Dla porównania w artykułach:
   100 (Art. 11), 150 (Art. 2), 200 (Art. 3), 500 (Art. 8), 1000 (Art. 10), 2000 (Art. 15).
-- **Early stopping:** walidacja co 2 epoki; trening kończy się po **15 walidacjach (30 epokach) bez
+- **Early stopping:** walidacja co 2 epoki; trening kończy się dopiero po **50 walidacjach (100 epokach) bez
+  poprawy obu kryteriów** – tylko jako bezpiecznik (D12). Poprzednio: 15 walidacji (30 epok)
   poprawy** `val_loss` (spadku). Artykuły nie podają cierpliwości dla segmentacji (Art. 7: 5 epok przy limicie
   25, klasyfikacja).
 - Scheduler cosine jest rozpisany na pełne 200 epok – przy wcześniejszym zatrzymaniu learning rate nie
@@ -254,11 +257,11 @@ early stopping zwykle to skraca.
     malejącej stracie treningowej oznacza **przeuczenie**;
   - Wariant C: `train_consistency` (człon KL); Wariant D: `aug_bucket`, `aug_reward`
     (+ `bucket_augment.json`).
-- Używamy wag z **najlepszej epoki na walidacji** (`best.pt`), a nie z ostatniej (`last.pt` służy do
-  wznawiania: `--resume runs/<bieg>/checkpoints/last.pt`). Pliki: `checkpoints/best.pt`, `last.pt` i
-  `best_model.pt` (same wagi, wysyłane do Comet).
+- Zapisujemy **dwa najlepsze modele** (`best_loss.pt`, `best_dicef1.pt`) i ostatni (`last.pt`, służy też
+  do wznawiania: `--resume runs/<bieg>/checkpoints/last.pt`); wszystkie trzy trafiają do Comet i są
+  oceniane na testach.
 - `test` uruchamiamy raz, na końcu, dla ostatecznie wybranych modeli:
-  `python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best.pt --split test` (metryki z 95% przedziałami
+  `python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best_loss.pt --split test` (metryki z 95% przedziałami
   bootstrap – losowani są **pacjenci**, obie nerki pacjenta razem; podział na małe / średnie / duże
   kamienie).
 
@@ -274,20 +277,18 @@ early stopping zwykle to skraca.
 | Weight decay | 1e-2 | własne (domyślne PyTorch) |
 | Scheduler | cosine 1e-4 → 1e-6 | własne (Art. 8: MultiStep, Art. 3: ReduceLROnPlateau – dostępne opcją `--scheduler`) |
 | Batch | 3D: 2, 2.5D: 8 – wszystkie warianty | 3D: Art. 8; 2.5D: własne (D11; Art. 2 ma 16) |
-| Epoki / early stopping | 200 / 15 walidacji co 2 epoki | własne (D12) |
+| Epoki / early stopping | 200 / 50 walidacji (100 epok) bez poprawy obu kryteriów | własne (D12) |
 | Patch / wejście | 96³ / 3 × 192 × 192 | Art. 8 / Art. 11 + Art. 15 |
 | `fg_prob`, `neg_to_pos_ratio`, jitter | 0,65 / 1,5 / ±32 i ±24 | własne |
 | Sliding window | okno 96³, zakładka 50%, wagi Gaussa | własne (Art. 8: okno 128³) |
 | Próg predykcji | 0,5 | – |
 | Mieszana precyzja (AMP), ziarno | tak, 42 | – |
-| Wybór `best.pt` / early stopping | **`val_loss`** (najniższy; Dice + CE na pełnych ROI, łącznie ze zdrowymi nerkami) | Art. 3 (decyzja P5); opcja `--select-metric val_dice`; na przyszłość – kryterium złożone (P5, opcja C) |
+| Najlepsze modele | `best_loss.pt` (najniższy `val_loss`) i `best_dicef1.pt` (najwyższe `½ · (val_dice + F1 obiektowe)`) | `val_loss`: Art. 3; `val_dice_f1`: własne, F1 jak w Art. 4 (decyzja P5) |
 
 ---
 
 ## 7. Otwarte kwestie wpływające na trening
 
-- **P5, opcja C (na przyszłość)** – kryterium złożone `½ · (val_dice + F1 obiektowe)`, gdyby `val_loss`
-  okazał się zbyt „ostrożny” dla małych kamieni.
 
 ---
 

@@ -296,27 +296,24 @@ class TrainerSmokeTests(unittest.TestCase):
                           channels=[4, 8, 16], num_workers=0, amp=False, grad_accum_steps=2)
         result = Trainer(cfg).fit()
         run = Path(result["run_dir"])
-        for name in ("config.json", "history.csv", "env.txt", "checkpoints/best.pt", "checkpoints/last.pt",
-                     "checkpoints/best_model.pt"):
+        for name in ("config.json", "history.csv", "env.txt", "checkpoints/best_loss.pt", "checkpoints/best_dicef1.pt",
+                     "checkpoints/last.pt"):
             self.assertTrue((run / name).exists(), name)
         self.assertEqual(len((run / "history.csv").read_text().strip().splitlines()), 3)
         self.assertIn("git_commit", (run / "env.txt").read_text(encoding="utf-8"))
 
-        summary = evaluate_main(["--checkpoint", str(run / "checkpoints" / "best.pt"), "--split", "val",
+        summary = evaluate_main(["--checkpoint", str(run / "checkpoints" / "best_loss.pt"), "--split", "val",
                                  "--n-resamples", "50"])
         self.assertEqual(summary["n_rois"], 2)
         from scripts.evaluate import dataset_tag
-        out = run / "eval" / f"{dataset_tag(self.manifest)}_val_best"
+        out = run / "eval" / f"{dataset_tag(self.manifest)}_val_best_loss"
         self.assertEqual(summary["dataset"], summary["trained_on"])
         with self.assertRaises(SystemExit):  # 'all' on the training manifest would include train
-            evaluate_main(["--checkpoint", str(run / "checkpoints" / "best.pt"), "--split", "all", "--n-resamples", "10"])
+            evaluate_main(["--checkpoint", str(run / "checkpoints" / "best_loss.pt"), "--split", "all", "--n-resamples", "10"])
         self.assertTrue((out / "summary.json").exists() and (out / "per_roi_metrics.csv").exists())
         self.assertIn("ci_low", json.loads((out / "summary.json").read_text())["voxel_positive_mean"]["dice"])
-        # the weights-only best_model.pt (uploaded to Comet) gives exactly the same evaluation
-        slim = evaluate_main(["--checkpoint", str(run / "checkpoints" / "best_model.pt"), "--split", "val",
-                              "--n-resamples", "50"])
-        self.assertEqual(slim["checkpoint_kind"], "weights_only")
-        self.assertAlmostEqual(slim["voxel_global"]["dice"]["value"], summary["voxel_global"]["dice"]["value"])
+        self.assertIn("object_f1", summary["objects"])
+        self.assertEqual(summary["checkpoint_kind"], "full")
 
     def test_25d_overfit_mode(self):
         from src.training.trainer import Trainer, TrainConfig
@@ -339,23 +336,34 @@ class TrainerSmokeTests(unittest.TestCase):
         manifest = load_manifest(self.manifest)
         self.assertEqual(len(get_split_records(manifest, "all")), len(manifest["rois"]))
 
-    def test_best_checkpoint_follows_select_metric(self):
+    def test_two_best_checkpoints_and_early_stopping(self):
         import csv
-        from src.training.trainer import Trainer, TrainConfig
+        import torch
+        from src.training.trainer import Trainer, TrainConfig, dice_f1
 
-        for select in ("val_loss", "val_dice"):
-            cfg = TrainConfig(model="resunet3d", manifest=str(self.manifest), out_dir=str(self.out), run_name=f"sel_{select}",
-                              epochs=3, batch_size=2, samples_per_epoch=4, patch_size=[16, 16, 16], channels=[4, 8, 16],
-                              num_workers=0, amp=False, val_every=1, select_metric=select, early_stopping_patience=0)
-            result = Trainer(cfg).fit()
-            rows = list(csv.DictReader((Path(result["run_dir"]) / "history.csv").open()))
-            values = [float(r[select]) for r in rows]
-            best = min(values) if select == "val_loss" else max(values)
-            self.assertEqual(result["select_metric"], select)
-            self.assertAlmostEqual(result["best_metric"], best, places=6)
-            self.assertEqual(result["best_epoch"], values.index(best))
-        with self.assertRaises(ValueError):
-            Trainer(TrainConfig(manifest=str(self.manifest), out_dir=str(self.out), select_metric="nope"))
+        cfg = TrainConfig(model="resunet3d", manifest=str(self.manifest), out_dir=str(self.out), run_name="two_best",
+                          epochs=4, batch_size=2, samples_per_epoch=4, patch_size=[16, 16, 16], channels=[4, 8, 16],
+                          num_workers=0, amp=False, val_every=1, early_stopping_patience=0)
+        result = Trainer(cfg).fit()
+        run = Path(result["run_dir"])
+        rows = list(csv.DictReader((run / "history.csv").open()))
+        losses = [float(r["val_loss"]) for r in rows]
+        scores = [float(r["val_dice_f1"]) for r in rows]
+        for r in rows:  # val_dice_f1 = (val_dice + object F1) / 2
+            self.assertAlmostEqual(float(r["val_dice_f1"]), dice_f1(float(r["val_dice"]), float(r["val_object_f1"])))
+        self.assertEqual(result["best"]["best_loss"]["epoch"], losses.index(min(losses)))
+        self.assertEqual(result["best"]["best_dicef1"]["epoch"], scores.index(max(scores)))
+        for name, epochs in (("best_loss", losses.index(min(losses))), ("best_dicef1", scores.index(max(scores)))):
+            self.assertEqual(torch.load(run / "checkpoints" / f"{name}.pt", weights_only=True)["epoch"], epochs)
+        self.assertAlmostEqual(dice_f1(float("nan"), 0.5), 0.25)
+
+        # early stopping: only when NO criterion improves for `patience` validation rounds
+        cfg2 = TrainConfig(model="resunet3d", manifest=str(self.manifest), out_dir=str(self.out), run_name="es",
+                           epochs=30, batch_size=2, samples_per_epoch=2, patch_size=[16, 16, 16], channels=[4, 8, 16],
+                           num_workers=0, amp=False, val_every=1, early_stopping_patience=2, lr=0.0,
+                           scheduler="none")  # frozen weights
+        rows2 = list(csv.DictReader((Path(Trainer(cfg2).fit()["run_dir"]) / "history.csv").open()))
+        self.assertEqual(len(rows2), 3)  # frozen -> best at epoch 0, then 2 rounds without improvement -> stop
 
     def test_unregistered_variant_is_rejected(self):
         from src.training.trainer import get_variant
