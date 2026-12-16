@@ -101,10 +101,13 @@ def get_split_records(
     split: str,
     expected_size: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Return the ROI records of one split (manifest order preserved)."""
-    if split not in SPLITS:
-        raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
-    records = [dict(r) for r in manifest["rois"] if r["split"] == split]
+    """Return the ROI records of one split (manifest order preserved).
+
+    ``split="all"`` returns every ROI of the manifest - for evaluation on a whole external
+    dataset only (never for training)."""
+    if split != "all" and split not in SPLITS:
+        raise ValueError(f"split must be one of {SPLITS} or 'all', got {split!r}")
+    records = [dict(r) for r in manifest["rois"] if split == "all" or r["split"] == split]
     if expected_size is not None and len(records) != expected_size:
         raise ValueError(f"Split {split!r} has {len(records)} ROIs, expected {expected_size}")
     return records

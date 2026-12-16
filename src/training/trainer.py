@@ -43,6 +43,7 @@ from src.data.dataset_25d import KidneyStone25DEvalDataset, KidneyStone25DTrainD
 from src.data.dataset_3d import KidneyStone3DEvalDataset, KidneyStone3DTrainDataset
 from src.data.preprocessing import DEFAULT_MANIFEST
 from src.models import build_model
+from src.training.comet_logger import CometLogger
 from src.training.augmentations import (
     BucketAugmenter,
     ClassicAugConfig,
@@ -132,7 +133,10 @@ class TrainConfig:
     # misc
     overfit_batches: int = 0  # >0: sanity check, train on N fixed batches, no validation
     comet: bool = False
-    comet_project: str | None = None
+    comet_project: str = "kidney-master-thesis"
+    comet_workspace: str = "jvsin"
+    comet_offline: bool = False  # True: log to runs/<run>/comet_offline/*.zip, upload later (`comet upload`)
+    comet_tags: list[str] = field(default_factory=list)
     resume: str | None = None
 
     @classmethod
@@ -285,6 +289,24 @@ def split_views(out: torch.Tensor | list[torch.Tensor]) -> tuple[Any, Any]:
 # selection metric -> True if higher is better
 SELECT_METRICS = {"val_loss": False, "val_dice": True}
 
+CHECKPOINT_DIR = "checkpoints"
+
+
+def dataset_name(manifest: str | Path) -> str:
+    """``chinese``, ``barlicki-main``, ``barlicki-test_extra``... (also used for eval folder names)."""
+    path = Path(manifest).resolve()
+    parts = path.parts
+    if "datasets" in parts:
+        rel = parts[parts.index("datasets") + 1: -1]
+        if rel:
+            return rel[0] + (f"-{rel[-1]}" if rel[-1] in ("main", "scanner_lightspeed", "test_extra") else "")
+    return path.parent.name
+
+
+def row_metric_name(cfg: "TrainConfig") -> str:
+    return "overfit_dice" if cfg.overfit_batches else cfg.select_metric
+
+
 HISTORY_FIELDS = [
     "epoch", "lr", "train_loss", "train_ce", "train_dice_loss", "train_consistency",
     "val_loss", "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
@@ -311,7 +333,11 @@ class Trainer:
         if cfg.overfit_batches and not cfg.run_name:
             name = f"overfit_{name}"
         # resuming without --run-name continues in the checkpoint's directory
-        self.run_dir = Path(cfg.resume).parent if cfg.resume and not cfg.run_name else Path(cfg.out_dir) / name
+        if cfg.resume and not cfg.run_name:  # continue in the checkpoint's run directory
+            ckpt_dir = Path(cfg.resume).parent
+            self.run_dir = ckpt_dir.parent if ckpt_dir.name == CHECKPOINT_DIR else ckpt_dir
+        else:
+            self.run_dir = Path(cfg.out_dir) / name
         self.run_dir.mkdir(parents=True, exist_ok=True)
 
         transform = self.variant.build_transform(cfg)
@@ -333,7 +359,8 @@ class Trainer:
         self.start_epoch = 0
         self.best_metric = -math.inf if self.maximize else math.inf
         self.best_epoch = -1
-        self.comet = self._init_comet()
+        self.ckpt_dir = self.run_dir / CHECKPOINT_DIR
+        self.ckpt_dir.mkdir(parents=True, exist_ok=True)
         if cfg.resume:
             self._load_checkpoint(Path(cfg.resume))
         (self.run_dir / "config.json").write_text(
@@ -345,6 +372,8 @@ class Trainer:
                         "n_parameters": sum(p.numel() for p in self.model.parameters())}, indent=2),
             encoding="utf-8",
         )
+        env = self._environment()
+        self.comet = self._init_comet(env)
 
     # ------------------------------------------------------------------ setup
     def _build_scheduler(self):
@@ -362,17 +391,57 @@ class Trainer:
             return None
         raise ValueError(f"Unknown scheduler {cfg.scheduler!r}")
 
-    def _init_comet(self):
-        if not self.cfg.comet:
+    def _init_comet(self, env: dict[str, Any]) -> CometLogger | None:
+        cfg = self.cfg
+        if not cfg.comet:
             return None
         try:
-            from comet_ml import Experiment  # type: ignore[import-not-found]
+            import comet_ml  # noqa: F401
         except ImportError as exc:  # pragma: no cover - optional dependency
-            raise SystemExit("--comet requires `pip install comet_ml` (API key via COMET_API_KEY)") from exc
-        exp = Experiment(project_name=self.cfg.comet_project)
-        exp.set_name(self.run_dir.name)
-        exp.log_parameters(asdict(self.cfg))
-        return exp
+            raise SystemExit("--comet requires `pip install comet_ml` (requirements-train.txt)") from exc
+        tags = [dataset_name(cfg.manifest), cfg.model, f"var{cfg.variant}", *cfg.comet_tags]
+        logger = CometLogger(self.run_dir, self.run_dir.name, tags, cfg.comet_workspace, cfg.comet_project,
+                             offline=cfg.comet_offline)
+        if logger.active:
+            logger.log_parameters({**asdict(cfg), "augmentation": describe(self.augmenter),
+                                   "resolved_batch_size": cfg.resolved_batch_size(),
+                                   "consistency_weight_used": self.consistency_weight})
+            logger.log_others({**env, "trained_on": dataset_name(cfg.manifest), "run_dir": str(self.run_dir),
+                               "n_train_items": len(self.train_ds), "n_val_rois": len(self.val_ds)})
+            logger.log_asset(self.run_dir / "config.json")
+            print(f"Comet: {logger.url or logger.key}{' (offline)' if cfg.comet_offline else ''}", flush=True)
+        return logger
+
+    def _environment(self) -> dict[str, Any]:
+        """Environment of the run (written to env.txt and Comet)."""
+        import importlib.metadata as md
+        import platform
+        import socket
+        import subprocess
+
+        def git(*args: str) -> str:
+            try:
+                return subprocess.run(["git", *args], cwd=Path(__file__).resolve().parents[2], capture_output=True,
+                                      text=True, timeout=10).stdout.strip()
+            except Exception:  # noqa: BLE001
+                return ""
+
+        env = {
+            "host": socket.gethostname(), "platform": platform.platform(), "python": platform.python_version(),
+            "torch": torch.__version__, "cuda": torch.version.cuda,
+            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+            "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain")),
+            "n_parameters": sum(p.numel() for p in self.model.parameters()),
+        }
+        packages = sorted(f"{d.metadata['Name']}=={d.version}" for d in md.distributions() if d.metadata["Name"])
+        lines = [f"{k}: {v}" for k, v in env.items()] + ["", "packages:"] + packages
+        (self.run_dir / "env.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return env
+
+    def _slim_checkpoint(self, epoch: int) -> dict[str, Any]:
+        """Weights + config only (no optimizer): ~1/3 of last.pt, enough for scripts/evaluate.py."""
+        return {"epoch": epoch, "model": self.model.state_dict(), "config": asdict(self.cfg),
+                "select_metric": self.cfg.select_metric, "best_metric": self.best_metric, "slim": True}
 
     def _loader(self) -> DataLoader:
         g = torch.Generator()
@@ -501,7 +570,7 @@ class Trainer:
                 writer.writeheader()
             writer.writerow({k: row.get(k, "") for k in HISTORY_FIELDS})
         if self.comet is not None:
-            self.comet.log_metrics({k: v for k, v in row.items() if isinstance(v, (int, float))}, epoch=row["epoch"])
+            self.comet.log_metrics({k: v for k, v in row.items() if k != "epoch"}, epoch=row["epoch"])
 
     # ------------------------------------------------------------------ main loop
     def fit(self) -> dict[str, Any]:
@@ -518,6 +587,7 @@ class Trainer:
               f"val_rois={len(self.val_ds)}", flush=True)
 
         bad_rounds = 0
+        epoch = self.start_epoch - 1  # last finished epoch (also if the loop does not run)
         for epoch in range(self.start_epoch, cfg.epochs):
             t0 = time.time()
             if fixed is None and not cfg.is_3d:
@@ -566,9 +636,14 @@ class Trainer:
             row["epoch_time_s"] = time.time() - t0
             self._log(row)
             ckpt = self._checkpoint(epoch)
-            torch.save(ckpt, self.run_dir / "last.pt")
+            torch.save(ckpt, self.ckpt_dir / "last.pt")
             if improved:
-                torch.save(ckpt, self.run_dir / "best.pt")
+                torch.save(ckpt, self.ckpt_dir / "best.pt")
+                torch.save(self._slim_checkpoint(epoch), self.ckpt_dir / "best_model.pt")
+                if self.comet is not None:  # new best -> overwrite model "best" in Comet right away
+                    self.comet.log_model("best", self.ckpt_dir / "best_model.pt", {
+                        "epoch": epoch, "select_metric": row_metric_name(cfg), "value": float(metric)})
+                    self.comet.log_others({"best_epoch": epoch, f"best_{row_metric_name(cfg)}": float(metric)})
 
             msg = (f"epoch {epoch:4d} | loss {train['loss']:.4f} (ce {train['ce']:.4f}, dice {train['dice']:.4f}) "
                    f"| lr {row['lr']:.2e} | {row['epoch_time_s']:.0f}s")
@@ -583,7 +658,14 @@ class Trainer:
                 break
 
         if self.comet is not None:
-            self.comet.end()
+            # final upload: last.pt (full, resumable) + the final best (again, overwrite), then verify
+            if (self.ckpt_dir / "best_model.pt").exists():
+                self.comet.log_model("best", self.ckpt_dir / "best_model.pt", {
+                    "epoch": self.best_epoch, "select_metric": row_metric_name(cfg), "value": float(self.best_metric)})
+            self.comet.log_model("last", self.ckpt_dir / "last.pt", {"epoch": epoch, "final": True})
+            self.comet.log_asset(self.run_dir / "history.csv")
+            report = self.comet.end()
+            print(f"Comet: upload status = {report.get('status')} ({self.run_dir / 'comet_upload.json'})", flush=True)
         name = "overfit_dice" if cfg.overfit_batches else cfg.select_metric
         result = {"run_dir": str(self.run_dir), "best_metric": self.best_metric, "best_epoch": self.best_epoch,
                   "select_metric": name}

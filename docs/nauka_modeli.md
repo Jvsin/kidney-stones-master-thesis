@@ -30,7 +30,8 @@ inny zbiór: `--manifest`). Jednostką jest **ROI jednej nerki** (0,75 × 0,75 �
 
 - Podział jest rozłączny na poziomie pacjenta: obie nerki pacjenta są zawsze w tym samym splicie.
   Sprawdza to `load_manifest()`.
-- Rola zbiorów Barlicki i ICZMP (tylko test czy także trening) – decyzja D1, otwarta.
+- Plan eksperymentu (D1): trening na Barlickim **albo** na Chinese (`--manifest`), test w tej samej
+  domenie i dodatkowe sprawdzenie na teście drugiego zbioru – [plan_nauki.md](plan_nauki.md).
 - Augmentacja działa wyłącznie na batchu treningowym. Walidacja i test widzą zwykłe obrazy.
 - Normalizacja: okno HU [−200, 1000], potem `minmax` do [0, 1] (`src/data/preprocessing.py`) –
   szczegóły niżej.
@@ -254,9 +255,10 @@ early stopping zwykle to skraca.
   - Wariant C: `train_consistency` (człon KL); Wariant D: `aug_bucket`, `aug_reward`
     (+ `bucket_augment.json`).
 - Używamy wag z **najlepszej epoki na walidacji** (`best.pt`), a nie z ostatniej (`last.pt` służy do
-  wznawiania: `--resume runs/<bieg>/last.pt`).
+  wznawiania: `--resume runs/<bieg>/checkpoints/last.pt`). Pliki: `checkpoints/best.pt`, `last.pt` i
+  `best_model.pt` (same wagi, wysyłane do Comet).
 - `test` uruchamiamy raz, na końcu, dla ostatecznie wybranych modeli:
-  `python scripts\evaluate.py --checkpoint runs\<bieg>\best.pt --split test` (metryki z 95% przedziałami
+  `python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best.pt --split test` (metryki z 95% przedziałami
   bootstrap – losowani są **pacjenci**, obie nerki pacjenta razem; podział na małe / średnie / duże
   kamienie).
 
@@ -284,7 +286,6 @@ early stopping zwykle to skraca.
 
 ## 7. Otwarte kwestie wpływające na trening
 
-- **D1** – na czym trenujemy i walidujemy (Chinese / Barlicki / ICZMP).
 - **P5, opcja C (na przyszłość)** – kryterium złożone `½ · (val_dice + F1 obiektowe)`, gdyby `val_loss`
   okazał się zbyt „ostrożny” dla małych kamieni.
 

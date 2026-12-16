@@ -27,6 +27,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+if "--comet" in sys.argv:  # Comet wants to be imported before torch
+    try:
+        import comet_ml  # noqa: F401
+    except ImportError:
+        pass
+
 from src.training.trainer import VARIANTS, Trainer, TrainConfig  # noqa: E402
 
 
@@ -100,7 +106,10 @@ def parse_args(argv: list[str] | None = None) -> TrainConfig:
     p.add_argument("--max-val-rois", type=int, default=None)
     p.add_argument("--overfit-batches", type=int, default=0, help="sanity check on N fixed batches")
     p.add_argument("--comet", action="store_true")
-    p.add_argument("--comet-project", default=None)
+    p.add_argument("--comet-project", default=d.comet_project)
+    p.add_argument("--comet-workspace", default=d.comet_workspace)
+    p.add_argument("--comet-offline", action="store_true", help="Comet offline archive (upload later)")
+    p.add_argument("--comet-tags", nargs="*", default=[])
     p.add_argument("--resume", default=None, help="path to last.pt")
     a = p.parse_args(argv)
 

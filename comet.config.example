@@ -1,0 +1,14 @@
+# Konfiguracja Comet (comet.com) dla treningów: scripts/train.py --comet, scripts/run_plan.py
+#
+# 1. Skopiuj ten plik jako .comet.config w katalogu głównym repozytorium:
+#       cp comet.config.example .comet.config        (Linux)
+#       copy comet.config.example .comet.config      (Windows)
+# 2. W .comet.config wklej swój klucz API w miejsce WKLEJ_TUTAJ_KLUCZ_API
+#    (comet.com -> avatar -> API Key).
+#
+# .comet.config jest w .gitignore - NIGDY nie wpisuj klucza do tego pliku (comet.config.example),
+# bo repozytorium jest publiczne. Alternatywa: zmienna środowiskowa COMET_API_KEY.
+[comet]
+api_key=WKLEJ_TUTAJ_KLUCZ_API
+workspace=jvsin
+project_name=kidney-master-thesis

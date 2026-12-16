@@ -1,36 +1,27 @@
-# Główne środowisko projektu (.venv; sprawdzone na Pythonie 3.14).
-# Lista zgodna z importami w preprocessing/, src/, scripts/, tools/ i tests/.
+# Pełne środowisko projektu (.venv; sprawdzone na Pythonie 3.14): trening + przygotowanie danych
+# + narzędzia. Lista zgodna z importami w preprocessing/, src/, scripts/, tools/ i tests/.
 #
 # PyTorch z obsługą GPU instaluj NAJPIERW z indeksu PyTorch dla swojej wersji CUDA, np.:
 #   python -m pip install torch --index-url https://download.pytorch.org/whl/cu132
 # (sam `pip install -r requirements.txt` na Windows instaluje wersję tylko na CPU).
-# Używana wersja: torch 2.15.0+cu132.
+# Sam trening: requirements-train.txt (instalacja na komputerze treningowym: docs/plan_nauki.md).
 
-# --- obliczenia i dane
-numpy>=2,<3
-scipy>=1.14,<2
+# --- trening i ewaluacja: torch, numpy, scipy, matplotlib, pytest, comet_ml
+-r requirements-train.txt
+
+# --- dane i obrazy medyczne (przygotowanie zbiorów)
 pandas>=2
 openpyxl>=3                # Excel w przygotowaniu zbioru Barlicki
 scikit-image>=0.24         # tools/barlicki_roi_review.py
-
-# --- obrazy medyczne
 nibabel>=5.3,<6            # NIfTI
 pydicom>=3,<4              # DICOM
 pylibjpeg>=2               # dekodowanie DICOM JPEG Lossless (Barlicki) – używane przez pydicom
 pylibjpeg-libjpeg>=2.1
 
-# --- uczenie modeli (src/, scripts/train.py, scripts/evaluate.py)
-torch>=2.4
-
-# --- wizualizacja i narzędzia
-matplotlib>=3.9,<4
+# --- narzędzia
 tqdm>=4.66,<5
 napari>=0.5                # scripts/mask_editor.py (edytor masek)
 PyQt6>=6.5                 # backend Qt dla napari / qtpy
 
-# --- testy
-pytest>=8
-
 # --- opcjonalnie (nie instalowane domyślnie)
-# comet_ml                 # logowanie eksperymentów: scripts/train.py --comet
 # TotalSegmentator działa w osobnym środowisku (.venv-totalseg) – patrz requirements-totalseg.txt

@@ -1,0 +1,13 @@
+# Minimum do treningu i ewaluacji modeli (src/, scripts/train.py, scripts/evaluate.py,
+# scripts/run_plan.py, scripts/visualize_augmentations.py, testy treningowe).
+# Instalacja na komputerze treningowym: docs/plan_nauki.md.
+#
+# PyTorch z obsługą GPU instaluj NAJPIERW z indeksu PyTorch dla swojej wersji CUDA, np.:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu132
+# (sam `pip install` na Windows instaluje wersję tylko na CPU). Używana wersja: torch 2.15.0+cu132.
+torch>=2.4
+numpy>=2,<3
+scipy>=1.14,<2
+matplotlib>=3.9,<4
+pytest>=8
+comet_ml>=3.50            # logowanie eksperymentów i modeli (comet.com)
