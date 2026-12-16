@@ -6,8 +6,8 @@
 * Mixed precision (``torch.amp.autocast("cuda")`` + GradScaler), gradient accumulation,
   deterministic seeding (``seed=42``).
 * Validation: full-ROI 3D inference on ``val`` after every ``val_every`` epochs; model
-  selection by ``val_dice`` = mean Dice over val ROIs containing a stone (Dice of a
-  healthy kidney is undefined, see ``metrics.py``). ``best.pt`` + ``last.pt``,
+  selection (``best.pt``, early stopping) by ``select_metric``: ``val_loss`` (default, decision P5,
+  as in Art. 3) or ``val_dice`` = mean Dice over val ROIs containing a stone. ``best.pt`` + ``last.pt``,
   ``history.csv``, ``config.json`` in the run directory.
 
 Augmentation variants (``VARIANTS``, ``src/training/augmentations.py``, ``docs/augmentacje.md``)
@@ -86,6 +86,10 @@ class TrainConfig:
     grad_clip: float = 0.0  # 0 = off
     amp: bool = True
     early_stopping_patience: int = 15  # in validation rounds (15 x val_every 2 = 30 epochs); 0 = off (D12)
+    # metric for best.pt, early stopping and the "plateau" scheduler (decision P5, 2026-12-16):
+    # "val_loss" (default, lower = better; Art. 3: "best models were selected based on validation loss")
+    # or "val_dice" (mean Dice over val ROIs with a stone, higher = better)
+    select_metric: str = "val_loss"
     # data
     norm_mode: str = "minmax"
     num_workers: int = 4
@@ -278,6 +282,9 @@ def split_views(out: torch.Tensor | list[torch.Tensor]) -> tuple[Any, Any]:
     return [h[0] for h in halves], [h[1] for h in halves]
 
 
+# selection metric -> True if higher is better
+SELECT_METRICS = {"val_loss": False, "val_dice": True}
+
 HISTORY_FIELDS = [
     "epoch", "lr", "train_loss", "train_ce", "train_dice_loss", "train_consistency",
     "val_loss", "val_dice", "val_dice_global", "val_recall", "val_precision", "val_object_recall",
@@ -317,10 +324,14 @@ class Trainer:
         self.model: nn.Module = build_model(cfg.model, **model_kwargs(cfg)).to(self.device)
         self.loss_fn = SegmentationLoss(cfg.ce_weight, cfg.dice_weight)
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+        if cfg.select_metric not in SELECT_METRICS:
+            raise ValueError(f"select_metric must be one of {sorted(SELECT_METRICS)}, got {cfg.select_metric!r}")
+        # overfit sanity check always maximises the Dice of the fixed batches
+        self.maximize = True if cfg.overfit_batches else SELECT_METRICS[cfg.select_metric]
         self.scheduler = self._build_scheduler()
         self.scaler = torch.amp.GradScaler(self.device.type, enabled=self.amp)
         self.start_epoch = 0
-        self.best_metric = -math.inf
+        self.best_metric = -math.inf if self.maximize else math.inf
         self.best_epoch = -1
         self.comet = self._init_comet()
         if cfg.resume:
@@ -345,7 +356,7 @@ class Trainer:
             return torch.optim.lr_scheduler.MultiStepLR(self.optimizer, milestones, gamma=cfg.gamma)
         if cfg.scheduler == "plateau":
             return torch.optim.lr_scheduler.ReduceLROnPlateau(
-                self.optimizer, mode="max", factor=cfg.gamma, patience=cfg.plateau_patience, min_lr=cfg.min_lr
+                self.optimizer, mode="max" if self.maximize else "min", factor=cfg.gamma, patience=cfg.plateau_patience, min_lr=cfg.min_lr
             )
         if cfg.scheduler == "none":
             return None
@@ -462,6 +473,7 @@ class Trainer:
             "scaler": self.scaler.state_dict(),
             "best_metric": self.best_metric,
             "best_epoch": self.best_epoch,
+            "select_metric": "overfit_dice" if self.cfg.overfit_batches else self.cfg.select_metric,
             "config": asdict(self.cfg),
             "augmenter": self.augmenter.state_dict() if hasattr(self.augmenter, "state_dict") else None,
         }
@@ -522,7 +534,8 @@ class Trainer:
                 t_val = time.time()
                 s = self.validate()
                 row["val_time_s"] = time.time() - t_val
-                metric = s["voxel_positive_mean"]["dice"]["mean"]
+                val_dice = s["voxel_positive_mean"]["dice"]["mean"]
+                metric = s["val_loss"] if cfg.select_metric == "val_loss" else val_dice
                 if hasattr(self.augmenter, "update"):  # Variant D: BucketAugment reward (Art. 8 Alg. 1)
                     step = self.augmenter.update(s["val_loss"], epoch)
                     row.update(aug_bucket=step["bucket"], aug_reward=step["reward"])
@@ -530,7 +543,7 @@ class Trainer:
                         json.dumps(self.augmenter.state_dict(), indent=2), encoding="utf-8")
                 row.update(
                     val_loss=s["val_loss"],
-                    val_dice=metric,
+                    val_dice=val_dice,
                     val_dice_global=s["voxel_global"]["dice"]["value"],
                     val_recall=s["voxel_positive_mean"]["recall"]["mean"],
                     val_precision=s["voxel_positive_mean"]["precision"]["mean"],
@@ -544,7 +557,7 @@ class Trainer:
             elif self.scheduler is not None:
                 self.scheduler.step()
 
-            improved = metric is not None and metric > self.best_metric
+            improved = metric is not None and (metric > self.best_metric if self.maximize else metric < self.best_metric)
             if improved:
                 self.best_metric, self.best_epoch = metric, epoch
                 bad_rounds = 0
@@ -560,8 +573,10 @@ class Trainer:
             msg = (f"epoch {epoch:4d} | loss {train['loss']:.4f} (ce {train['ce']:.4f}, dice {train['dice']:.4f}) "
                    f"| lr {row['lr']:.2e} | {row['epoch_time_s']:.0f}s")
             if metric is not None:
-                label = "overfit_dice" if fixed is not None else "val_dice"
+                label = "overfit_dice" if fixed is not None else cfg.select_metric
                 msg += f" | {label} {metric:.4f}{' *' if improved else ''}"
+                if fixed is None and cfg.select_metric != "val_dice":
+                    msg += f" | val_dice {row['val_dice']:.4f}"
             print(msg, flush=True)
             if cfg.early_stopping_patience and bad_rounds >= cfg.early_stopping_patience:
                 print(f"Early stopping after {bad_rounds} validation rounds without improvement")
@@ -569,6 +584,8 @@ class Trainer:
 
         if self.comet is not None:
             self.comet.end()
-        result = {"run_dir": str(self.run_dir), "best_metric": self.best_metric, "best_epoch": self.best_epoch}
-        print(f"Done. best={self.best_metric:.4f} at epoch {self.best_epoch}. Checkpoints in {self.run_dir}")
+        name = "overfit_dice" if cfg.overfit_batches else cfg.select_metric
+        result = {"run_dir": str(self.run_dir), "best_metric": self.best_metric, "best_epoch": self.best_epoch,
+                  "select_metric": name}
+        print(f"Done. best {name}={self.best_metric:.4f} at epoch {self.best_epoch}. Checkpoints in {self.run_dir}")
         return result

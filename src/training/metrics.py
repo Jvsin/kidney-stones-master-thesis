@@ -19,7 +19,9 @@ so the 3D and 2.5D models are compared with the same measure.
   fragments (Chinese +5.4% objects, Barlicki +4.3%, fragments median 8 voxels) that counted as
   separate, easily "missed" stones; the Barlicki export, mask editor and viewers use 26 too.
   The Chinese split (tools/split_chinese.py) stays 6-connected (size class differs for 1 ROI).
-* ``bootstrap_ci``: percentile bootstrap over ROIs, 95% CI (Art. 7 Sec. 2.10).
+* ``bootstrap_ci``: percentile bootstrap, 95% CI, resampling **patients** (cluster bootstrap): both
+  kidneys of a patient are drawn together, because they share scanner, protocol and disease and are
+  not independent (Art. 7: "whole patients, not individual images, were resampled"; decision P4).
 """
 
 from __future__ import annotations
@@ -116,30 +118,53 @@ def bootstrap_ci(
     seed: int = 42,
     confidence: float = 0.95,
     statistic: Callable[[np.ndarray], float] | None = None,
+    groups: Sequence[Any] | None = None,
 ) -> dict[str, float]:
-    """Percentile bootstrap CI over ROIs (Art. 7 Sec. 2.10).
+    """Percentile bootstrap CI (Art. 7 Sec. 2.10).
 
     1D input: NaNs are dropped, statistic = mean. 2D input ``(n_rois, k)``: rows are
     resampled together and ``statistic`` (required) maps the resampled array to a float
     (used e.g. for global Dice from per-ROI TP/FP/FN).
+
+    ``groups`` (e.g. patient ids, one per ROI): **cluster bootstrap** - each resample draws
+    ``n_groups`` groups with replacement and takes ALL ROIs of every drawn group, so the kidneys of
+    one patient are never split. ``None``: every ROI is its own group (plain bootstrap over ROIs).
+    The point estimate (``mean``) is the same in both cases; only the interval changes.
     """
     values = np.asarray(per_roi_values, dtype=np.float64)
+    group_ids = None if groups is None else np.asarray([str(g) for g in groups], dtype=object)
+    if group_ids is not None and len(group_ids) != len(values):
+        raise ValueError(f"{len(group_ids)} group ids for {len(values)} values")
     if values.ndim == 1:
-        values = values[~np.isnan(values)]
+        keep = ~np.isnan(values)
+        values = values[keep]
+        if group_ids is not None:
+            group_ids = group_ids[keep]
         statistic = statistic or (lambda a: float(np.mean(a)))
     elif statistic is None:
         raise ValueError("statistic is required for 2D input")
     n = len(values)
     if n == 0:
-        return {"mean": math.nan, "ci_low": math.nan, "ci_high": math.nan, "n": 0}
+        return {"mean": math.nan, "ci_low": math.nan, "ci_high": math.nan, "n": 0, "n_groups": 0}
+    if group_ids is None:
+        members = [np.array([i]) for i in range(n)]
+    else:
+        _, inverse = np.unique(group_ids, return_inverse=True)
+        members = [np.nonzero(inverse == g)[0] for g in range(int(inverse.max()) + 1)]
+    n_groups = len(members)
     rng = np.random.default_rng(seed)
-    stats = np.array([statistic(values[rng.integers(0, n, size=n)]) for _ in range(n_resamples)])
+    stats = []
+    for _ in range(n_resamples):
+        drawn = rng.integers(0, n_groups, size=n_groups)
+        stats.append(statistic(values[np.concatenate([members[k] for k in drawn])]))
+    stats = np.array(stats)
     alpha = (1.0 - confidence) / 2.0
     return {
         "mean": float(statistic(values)),
         "ci_low": float(np.nanquantile(stats, alpha)),
         "ci_high": float(np.nanquantile(stats, 1.0 - alpha)),
         "n": int(n),
+        "n_groups": int(n_groups),
     }
 
 
@@ -167,18 +192,26 @@ def aggregate_metrics(
         raise ValueError("No ROIs to aggregate")
     positives = [r for r in rows if r["has_stone"]]
     healthy = [r for r in rows if not r["has_stone"]]
-    summarise = (lambda v: bootstrap_ci(v, n_resamples, seed)) if ci else _plain
+    # cluster bootstrap over patients (P4) when every row carries a patient id
+    by_patient = all(r.get("patient_id") is not None for r in rows)
+
+    def gid(subset: Sequence[Mapping[str, Any]]) -> list[Any] | None:
+        return [r["patient_id"] for r in subset] if by_patient else None
+
+    def summarise(values: Sequence[float], groups: list[Any] | None) -> dict[str, float]:
+        return bootstrap_ci(values, n_resamples, seed, groups=groups) if ci else _plain(values)
 
     counts = np.array([[r["tp"], r["fp"], r["fn"]] for r in rows], dtype=np.float64)
     voxel_global: dict[str, Any] = {}
     for metric, value in _global_from_counts(counts).items():
         entry: dict[str, Any] = {"value": value}
         if ci:
-            boot = bootstrap_ci(counts, n_resamples, seed, statistic=lambda a, m=metric: _global_from_counts(a)[m])
+            boot = bootstrap_ci(counts, n_resamples, seed, statistic=lambda a, m=metric: _global_from_counts(a)[m],
+                                groups=gid(rows))
             entry.update(ci_low=boot["ci_low"], ci_high=boot["ci_high"])
         voxel_global[metric] = entry
 
-    voxel_positive_mean = {m: summarise([r[m] for r in positives]) for m in VOXEL_METRICS}
+    voxel_positive_mean = {m: summarise([r[m] for r in positives], gid(positives)) for m in VOXEL_METRICS}
 
     strata: dict[str, Any] = {}
     for cat in SIZE_CATEGORIES:
@@ -187,7 +220,7 @@ def aggregate_metrics(
         n_det = sum(r[f"detected_objects_{cat}"] for r in rows)
         strata[cat] = {
             "n_rois": len(cat_rows),
-            "dice": summarise([r["dice"] for r in cat_rows]),
+            "dice": summarise([r["dice"] for r in cat_rows], gid(cat_rows)),
             "n_gt_objects": int(n_obj),
             "n_detected_objects": int(n_det),
             "object_recall": _ratio(n_det, n_obj),
@@ -209,6 +242,8 @@ def aggregate_metrics(
     }
     return {
         "n_rois": len(rows),
+        "n_patients": len({r["patient_id"] for r in rows}) if by_patient else None,
+        "bootstrap_unit": ("patient" if by_patient else "roi") if ci else None,
         "n_positive_rois": len(positives),
         "n_healthy_rois": len(healthy),
         "voxel_volume_mm3": VOXEL_VOLUME_MM3,

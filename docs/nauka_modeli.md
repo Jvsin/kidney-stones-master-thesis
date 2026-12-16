@@ -32,8 +32,32 @@ inny zbiór: `--manifest`). Jednostką jest **ROI jednej nerki** (0,75 × 0,75 �
   Sprawdza to `load_manifest()`.
 - Rola zbiorów Barlicki i ICZMP (tylko test czy także trening) – decyzja D1, otwarta.
 - Augmentacja działa wyłącznie na batchu treningowym. Walidacja i test widzą zwykłe obrazy.
-- Normalizacja: okno HU [−200, 1000], potem `minmax` do [0, 1] (`src/data/preprocessing.py`).
+- Normalizacja: okno HU [−200, 1000], potem `minmax` do [0, 1] (`src/data/preprocessing.py`) –
+  szczegóły niżej.
 - Maska: `1` = kamień, `0` = tło i nerka.
+
+### Normalizacja jasności: `minmax` (używana) i `zscore_global` (opcja)
+
+Sieć dostaje liczby, a nie HU. Najpierw obcinamy wartości do okna [−200, 1000] HU (wszystko poniżej
+−200 staje się −200, powyżej 1000 – 1000), potem zamieniamy je na małe liczby:
+
+| | `minmax` – **domyślna, wszystkie warianty (decyzja D3)** | `zscore_global` – opcja do ablacji AB6 |
+|---|---|---|
+| Wzór | `(HU + 200) / 1200` → zakres [0, 1] | `(HU − średnia) / odchylenie` → średnia 0, odchylenie 1 |
+| Przykład | −200 HU → 0; 0 HU → 0,17; 30 HU (miąższ) → 0,19; 1000 HU → 1 | Chinese train: średnia 3,6 HU, odchylenie 108,8 HU → −200 HU → −1,87; 30 HU → 0,24; 1000 HU → 9,16 |
+| Skąd parametry | stałe (okno) – nie zależą od danych | średnia i odchylenie **policzone raz z części treningowej** (cache w `norm_stats_zscore_global_train.json`) |
+| Źródło | Art. 3, Art. 8 | Art. 4, Art. 15 |
+
+Z-score (standaryzacja) przesuwa i skaluje dane tak, żeby miały średnią 0 i odchylenie 1 – typowa
+normalizacja w uczeniu maszynowym. Z perspektywy sieci obie wersje to ta sama informacja w innej
+skali (pierwsza warstwa i InstanceNorm i tak dostosowują się do skali), dlatego wybrano prostszy
+i niezależny od danych `minmax`. GIN w Wariancie C standaryzuje każdy patch osobno, niezależnie od tej
+opcji.
+
+**Uwaga (P3):** przy `zscore_global` ewaluacja na innym zbiorze (`evaluate.py --manifest ...`) liczy dziś
+średnią i odchylenie z części treningowej **zbioru ocenianego**, a nie z treningu modelu – to
+niespójność i wyciek informacji z domeny docelowej. Przy `minmax` problem nie występuje. Przed
+ablacją AB6 trzeba zapisywać statystyki w checkpoincie.
 
 ---
 
@@ -99,10 +123,12 @@ Patche są losowane, więc epoka to umowna liczba losowań: `samples_per_epoch =
    - metryki ROI: Dice, IoU, precyzja, czułość, wykrycia kamieni, fałszywe alarmy oraz składniki
      straty walidacyjnej. Kamienie (obiekty) liczone są **26-spójnie** – woksele stykające się ścianą,
      krawędzią albo rogiem to jeden kamień (decyzja N1).
-2. `val_dice` = średni Dice po ROI **z kamieniem** (Dice zdrowej nerki jest nieokreślony); jeśli
-   najlepszy dotąd → `best.pt`. Dodatkowo: `val_loss` (Dice + CE na pełnych ROI – nagroda dla
-   Wariantu D), Dice globalny, czułość, precyzja, czułość obiektowa, fałszywe alarmy na ROI,
-   swoistość dla zdrowych nerek.
+2. **`val_loss`** = Dice + CE liczone na pełnych ROI całego `val`, także na zdrowych nerkach (tak jak
+   strata treningowa). **Jeśli najniższy dotąd → `best.pt`** (decyzja P5; Art. 3: *„the best models were
+   selected based on validation loss”*). Ta sama liczba steruje early stoppingiem i jest nagrodą
+   Wariantu D. Logowane są też: `val_dice` (średni Dice po ROI z kamieniem – Dice zdrowej nerki jest
+   nieokreślony), Dice globalny, czułość, precyzja, czułość obiektowa, fałszywe alarmy na ROI,
+   swoistość dla zdrowych nerek. Inne kryterium: `--select-metric val_dice`.
 3. **Wariant D:** po walidacji aktualizacja koszyka (pogorszenie `val_loss` → następny koszyk).
 4. Scheduler: **cosine** od 1e-4 do 1e-6 w ciągu 200 epok (krok po każdej epoce).
 
@@ -123,7 +149,7 @@ for epoch in range(200):
         rows = evaluate_model(model, val_ds, ...)       # sliding window, metryki na pełnych ROI
         val_dice, val_loss = ...
         augmenter.update(val_loss)                      # tylko Wariant D
-        if val_dice > best: save("best.pt")
+        if val_loss < best: save("best.pt")           # select_metric = val_loss (P5)
         if 15 walidacji bez poprawy: break               # early stopping (30 epok)
     save("last.pt")
 ```
@@ -217,7 +243,7 @@ early stopping zwykle to skraca.
 - **Limit 200 epok, ten sam dla wszystkich wariantów** (decyzja D12). Dla porównania w artykułach:
   100 (Art. 11), 150 (Art. 2), 200 (Art. 3), 500 (Art. 8), 1000 (Art. 10), 2000 (Art. 15).
 - **Early stopping:** walidacja co 2 epoki; trening kończy się po **15 walidacjach (30 epokach) bez
-  poprawy** `val_dice`. Artykuły nie podają cierpliwości dla segmentacji (Art. 7: 5 epok przy limicie
+  poprawy** `val_loss` (spadku). Artykuły nie podają cierpliwości dla segmentacji (Art. 7: 5 epok przy limicie
   25, klasyfikacja).
 - Scheduler cosine jest rozpisany na pełne 200 epok – przy wcześniejszym zatrzymaniu learning rate nie
   zdąży spaść do minimum.
@@ -231,7 +257,8 @@ early stopping zwykle to skraca.
   wznawiania: `--resume runs/<bieg>/last.pt`).
 - `test` uruchamiamy raz, na końcu, dla ostatecznie wybranych modeli:
   `python scripts\evaluate.py --checkpoint runs\<bieg>\best.pt --split test` (metryki z 95% przedziałami
-  bootstrap, podział na małe / średnie / duże kamienie).
+  bootstrap – losowani są **pacjenci**, obie nerki pacjenta razem; podział na małe / średnie / duże
+  kamienie).
 
 ---
 
@@ -251,15 +278,15 @@ early stopping zwykle to skraca.
 | Sliding window | okno 96³, zakładka 50%, wagi Gaussa | własne (Art. 8: okno 128³) |
 | Próg predykcji | 0,5 | – |
 | Mieszana precyzja (AMP), ziarno | tak, 42 | – |
-| Wybór `best.pt` / early stopping | `val_dice` (średni Dice ROI z kamieniem) | do decyzji – P5 (alternatywa: `val_loss`) |
+| Wybór `best.pt` / early stopping | **`val_loss`** (najniższy; Dice + CE na pełnych ROI, łącznie ze zdrowymi nerkami) | Art. 3 (decyzja P5); opcja `--select-metric val_dice`; na przyszłość – kryterium złożone (P5, opcja C) |
 
 ---
 
 ## 7. Otwarte kwestie wpływające na trening
 
 - **D1** – na czym trenujemy i walidujemy (Chinese / Barlicki / ICZMP).
-- **P5** – kryterium wyboru `best.pt` i early stoppingu (`val_dice` pomija fałszywe alarmy na zdrowych
-  nerkach).
+- **P5, opcja C (na przyszłość)** – kryterium złożone `½ · (val_dice + F1 obiektowe)`, gdyby `val_loss`
+  okazał się zbyt „ostrożny” dla małych kamieni.
 
 ---
 

@@ -216,6 +216,35 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(s["size_strata"]["small"]["n_rois"], 2)  # 8 voxels = 5.6 mm^3
         json.dumps(s, allow_nan=True)
 
+    def test_cluster_bootstrap_keeps_patients_together(self):
+        rng = np.random.default_rng(0)
+        single = rng.random(30)
+        # every patient has two identical kidneys: patient-level bootstrap must give exactly the CI of
+        # one kidney per patient, while the plain ROI bootstrap pretends there are 60 independent cases
+        doubled = np.repeat(single, 2)
+        pids = np.repeat([f"p{i:02d}" for i in range(30)], 2)  # zero-padded: sorted order = input order
+        ref = bootstrap_ci(single, n_resamples=500, seed=1)
+        clustered = bootstrap_ci(doubled, n_resamples=500, seed=1, groups=pids)
+        plain = bootstrap_ci(doubled, n_resamples=500, seed=1)
+        self.assertAlmostEqual(clustered["ci_low"], ref["ci_low"])
+        self.assertAlmostEqual(clustered["ci_high"], ref["ci_high"])
+        self.assertEqual((clustered["n"], clustered["n_groups"]), (60, 30))
+        self.assertLess(plain["ci_high"] - plain["ci_low"], clustered["ci_high"] - clustered["ci_low"])
+        self.assertAlmostEqual(clustered["mean"], plain["mean"])
+
+    def test_aggregate_uses_patient_bootstrap(self):
+        gt = np.zeros((6, 6, 6), bool)
+        gt[2:4, 2:4, 2:4] = True
+        rows = []
+        for i in range(6):
+            pred = gt.copy()
+            pred[2, 2, 2] = i % 2 == 0
+            for side in ("L", "R"):
+                rows.append({"patient_id": f"p{i}", "side": side, **compute_roi_metrics(pred, gt)})
+        summary = aggregate_metrics(rows, ci=True, n_resamples=100)
+        self.assertEqual((summary["bootstrap_unit"], summary["n_patients"]), ("patient", 6))
+        self.assertEqual(summary["voxel_positive_mean"]["dice"]["n_groups"], 6)
+
     def test_bootstrap_ci(self):
         values = [0.2, 0.4, 0.6, 0.8, float("nan")]
         ci = bootstrap_ci(values, n_resamples=500, seed=42)
@@ -286,6 +315,24 @@ class TrainerSmokeTests(unittest.TestCase):
         result = Trainer(cfg).fit()
         self.assertGreaterEqual(result["best_epoch"], 0)
         self.assertIn("overfit_dice", (Path(result["run_dir"]) / "history.csv").read_text())
+
+    def test_best_checkpoint_follows_select_metric(self):
+        import csv
+        from src.training.trainer import Trainer, TrainConfig
+
+        for select in ("val_loss", "val_dice"):
+            cfg = TrainConfig(model="resunet3d", manifest=str(self.manifest), out_dir=str(self.out), run_name=f"sel_{select}",
+                              epochs=3, batch_size=2, samples_per_epoch=4, patch_size=[16, 16, 16], channels=[4, 8, 16],
+                              num_workers=0, amp=False, val_every=1, select_metric=select, early_stopping_patience=0)
+            result = Trainer(cfg).fit()
+            rows = list(csv.DictReader((Path(result["run_dir"]) / "history.csv").open()))
+            values = [float(r[select]) for r in rows]
+            best = min(values) if select == "val_loss" else max(values)
+            self.assertEqual(result["select_metric"], select)
+            self.assertAlmostEqual(result["best_metric"], best, places=6)
+            self.assertEqual(result["best_epoch"], values.index(best))
+        with self.assertRaises(ValueError):
+            Trainer(TrainConfig(manifest=str(self.manifest), out_dir=str(self.out), select_metric="nope"))
 
     def test_unregistered_variant_is_rejected(self):
         from src.training.trainer import get_variant

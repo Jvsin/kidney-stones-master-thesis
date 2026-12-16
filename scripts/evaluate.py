@@ -1,7 +1,7 @@
 """Evaluate a trained checkpoint on full ROIs in 3D -> ``summary.json`` + ``per_roi_metrics.csv``.
 
 ``summary.json`` contains global and positive-ROI voxel metrics with 95% bootstrap CIs
-(Art. 7 Sec. 2.10), the small/medium/large breakdown (Art. 3 Table 3) and object-level
+(Art. 7 Sec. 2.10; patients are resampled, both kidneys of a patient together), the small/medium/large breakdown (Art. 3 Table 3) and object-level
 metrics. Use ``--split val`` during development; run ``--split test`` once, for the
 final models only.
 

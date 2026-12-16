@@ -45,6 +45,7 @@ Odhaczamy po kolei. Przy każdym punkcie: źródło (artykuł albo własna uwaga
 | AB9 | D z dosłownymi zakresami Tab. I | wpływ złagodzenia zakresów | `--variant D --bucket-ranges art8` | `docs/augmentacje.md` 7.4 |
 | AB10 | D z innym zestawem koszyków / innym ziarnem | zależność D od wylosowanych koszyków | `--variant D --aug-seed <n>` | D16 |
 | AB11 | D z probabilistycznym wyborem koszyka (bandyta, nagroda względem trendu) | czy lepsze przełączanie pomaga | wymaga implementacji | D15, Art. 8 Sec. V |
+| AB12 | Kryterium wyboru `best.pt`: `½ · (val_dice + F1 obiektowe)` (opcja C z P5) | czy kryterium nastawione na wykrywanie małych kamieni wybiera lepsze epoki niż `val_loss` | wymaga implementacji (`--select-metric dice_f1`) | P5, Art. 4 |
 
 Uwaga: przy jednym ziarnie różnice między ablacjami mogą być mniejsze niż szum między powtórzeniami treningu (propozycja: główne warianty z 3 ziarnami).
 
@@ -56,9 +57,9 @@ Uwaga: przy jednym ziarnie różnice między ablacjami mogą być mniejsze niż 
 |---|---|---|---|---|---|
 | P1 | Strata Wariantu C liczy Dice + CE tylko dla 1. widoku; Eq. 3 wymaga Lseg(T1) + Lseg(T2) + λ·KL | `src/training/trainer.py` (`_train_step`) | Art. 15 Eq. 3 | Lseg na obu widokach | [x] |
 | P2 | Brak domyślnej wagi KL dla Wariantu C (λ_div = 10) | `src/training/trainer.py` (`VARIANTS`) | Art. 15 Sec. III-D | λ = 10 w `VariantSpec` C | [x] |
-| P3 | `zscore_global` przy ocenie na innym zbiorze liczy statystyki z treningowej części **zbioru docelowego** (wyciek + niezgodność z treningiem) | `src/data/common.py` (`resolve_norm_stats`), `scripts/evaluate.py` | własna | Zapisywać mean/std w checkpoincie i używać ich w ewaluacji | [ ] |
-| P4 | Bootstrap losuje nerki, a nie pacjentów (dwie nerki pacjenta są skorelowane) | `src/training/metrics.py` (`bootstrap_ci`, `aggregate_metrics`) | Art. 7 (bootstrap po pacjentach) | Bootstrap klastrowy po `patient_id` | [ ] |
-| P5 | `best.pt` wybierany tylko po Dice nerek z kamieniem, ignoruje FP na zdrowych nerkach (~40% ROI) | `src/training/trainer.py` (`fit`) | Art. 3 Sec. 3.4, Art. 8 (wybór po stracie walidacyjnej) | Do decyzji: strata walidacyjna albo Dice z karą za FP | [ ] |
+| P3 | `zscore_global` przy ocenie na innym zbiorze liczy statystyki z treningowej części **zbioru docelowego** (wyciek + niezgodność z treningiem) | `src/data/common.py` (`resolve_norm_stats`), `scripts/evaluate.py` | własna | Wyjaśnione 2026-12-16: przy domyślnym `minmax` (wszystkie warianty, D3) błąd nie występuje; `zscore_global` zostaje jako opcja ablacyjna (AB6) – przed jej użyciem zapisać mean/std w checkpoincie. Opis z-score: `docs/nauka_modeli.md` (Normalizacja) | [ ] |
+| P4 | Bootstrap losuje nerki, a nie pacjentów (dwie nerki pacjenta są skorelowane) | `src/training/metrics.py` (`bootstrap_ci`, `aggregate_metrics`) | Art. 7 (bootstrap po pacjentach) | **Zrobione 2026-12-16**: `bootstrap_ci(..., groups=patient_id)` – każde losowanie bierze pacjentów ze zwracaniem i wszystkie ich nerki; `aggregate_metrics` robi to automatycznie (`bootstrap_unit: patient`, `n_patients` w `summary.json`); średnie bez zmian, zmienia się tylko szerokość przedziałów; testy `test_cluster_bootstrap_*` | [x] |
+| P5 | `best.pt` wybierany tylko po Dice nerek z kamieniem, ignoruje FP na zdrowych nerkach (~40% ROI) | `src/training/trainer.py` (`fit`) | Art. 3 Sec. 3.4, Art. 8 (wybór po stracie walidacyjnej) | **Zrobione 2026-12-16 – opcja A: `val_loss`** (najniższy = najlepszy; Dice + CE na pełnych ROI `val`, łącznie ze zdrowymi nerkami) steruje `best.pt`, early stoppingiem i schedulerem „plateau” (`select_metric`, domyślnie `val_loss`; `--select-metric val_dice` = poprzednie kryterium). Oparcie: Art. 3 (*„best models were selected based on validation loss”*), Art. 7 (early stopping na stracie walidacyjnej). Przegląd artykułów: Art. 15, 8, 2, 11 – ostatnia epoka bez wyboru; Art. 4 – F1 walidacji (klasyfikator FP); Art. 13 – dokładność / AUROC walidacji; żaden nie wybiera po średnim Dice samych ROI z kamieniem. **Opcja C na przyszłość:** `½ · (val_dice + F1 obiektowe)` – F1 obejmuje przeoczenia i fałszywe alarmy (także w zdrowych nerkach), każdy kamień liczy się tak samo (dobre dla małych kamieni); inspiracja Art. 4; wymaga implementacji (AB12). Ryzyko `val_loss`: zdominowany przez tło i duże kamienie – może nagradzać ostrożne modele o niższej czułości; obserwować `val_recall` i `val_object_recall` | [x] |
 
 ---
 
@@ -109,6 +110,8 @@ Uwaga: przy jednym ziarnie różnice między ablacjami mogą być mniejsze niż 
 | 2026-12-15 | D10 | Analiza rodziny przekształceń GIN (jądro 1) i test torbieli (41 R): odwrócenia kontrastu zostają, jądro 1 bez zmian do wyników; pokrętła zapisane w `docs/augmentacje.md` 6.6 |
 | 2026-12-15 | D1–D3, D7, D11–D13 | Decyzje: C = B + GIN/IPA; minmax (zscore jako ablacja); D7 zatwierdzone z opisem zagrożeń; te same epoki + early stopping (wstępnie); D11 i D13 – propozycje; lista ablacji AB1–AB8 |
 | 2026-12-15 | D11–D13 | Batch 8 w 2.5D dla wszystkich wariantów; `val_every` 2, early stopping 15 rund (30 epok); λ = 10 |
+| 2026-12-16 | P5 | `best.pt` / early stopping po `val_loss` (opcja A, Art. 3); opcja C zapisana jako AB12 |
+| 2026-12-16 | P3, P4 | P4: bootstrap po pacjentach (Art. 7); P3: wyjaśnione – nie dotyczy `minmax`, opis z-score w `nauka_modeli.md` |
 | 2026-12-16 | N1 | Metryki obiektowe na 26-spójność; test `test_26_connectivity` |
 | 2026-12-16 | N3 | `docs/nauka_modeli.md` przepisany na stan bieżący; poprawiony komentarz batcha w `trainer.py` |
 | 2026-12-16 | N1–N4 | N2: requirements.txt + requirements-totalseg.txt; N4: README (struktura, instalacja, trening); N1 i N3 wyjaśnione, czekają na decyzję |
