@@ -42,3 +42,6 @@ runs/
 # Comet: klucz API tylko lokalnie (szablon: comet.config.example)
 .comet.config
 .cometml-runs/
+
+# Zbiór łączony Chinese + Barlicki (tools/build_combined.py): dowiązania + manifest z ID pacjentów Barlickiego
+/datasets/combined/

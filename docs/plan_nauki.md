@@ -1,4 +1,4 @@
-# Plan nauki – pierwsza seria: model 3D, 4 warianty augmentacji, 2 zbiory
+# Plan nauki – pierwsza seria: model 3D, 4 warianty augmentacji, 3 zbiory (Chinese, Barlicki, łączony)
 
 Stan na 2026-12-16. Opis treningu: [nauka_modeli.md](nauka_modeli.md); augmentacje:
 [augmentacje.md](augmentacje.md); decyzje: [problemy_trening.md](problemy_trening.md).
@@ -10,8 +10,8 @@ pierwsze wyniki porównania wariantów. Model 2.5D zostaje w kodzie na później
 
 ## 1. Schemat
 
-**8 treningów** = 3D Res U-Net × warianty A, B, C, D × 2 zbiory źródłowe. Kolejność: najpierw Chinese,
-potem Barlicki.
+**12 treningów** = 3D Res U-Net × warianty A, B, C, D × 3 zbiory źródłowe. Kolejność: najpierw Chinese,
+potem Barlicki, na końcu **zbiór łączony** (Chinese + Barlicki).
 
 | Nr | Bieg (katalog) | Trening + walidacja | Ewaluacja `best_loss`, `best_dicef1`, `last` | Maks. czas |
 |---:|---|---|---|---:|
@@ -23,7 +23,21 @@ potem Barlicki.
 | 6 | `barlicki_resunet3d_varB` | jw. | jw. | 6 h |
 | 7 | `barlicki_resunet3d_varC` | jw. | jw. | 11 h |
 | 8 | `barlicki_resunet3d_varD` | jw. | jw. | 6 h |
-| | **razem (najgorszy przypadek, 200 epok)** | | **72 ewaluacje** (ok. 9 min na bieg) | **ok. 60 h** |
+| 9 | `combined_resunet3d_varA` | łączony `train` / `val` (607 / 126 ROI) | łączony `test` + osobno Chinese `test` i Barlicki `test` + `test_extra` | 7 h |
+| 10 | `combined_resunet3d_varB` | jw. | jw. | 7 h |
+| 11 | `combined_resunet3d_varC` | jw. | jw. | 12 h |
+| 12 | `combined_resunet3d_varD` | jw. | jw. | 7 h |
+| | **razem (najgorszy przypadek, 200 epok)** | | **120 ewaluacji** | **ok. 93 h (3,9 doby)** |
+
+**Zbiór łączony** (decyzja 2026-12-16, `tools/build_combined.py`): podział = **suma istniejących
+podziałów** – `train` = Chinese train + Barlicki train, `val` = suma val, `test` = suma test. Daje
+314 / 67 / 68 pacjentów (70 / 15 / 15%), każda klasa wielkości kamienia (brak / mały / średni / duży)
+rozłożona 68–71% / 13–17% / 14–17%, pacjenci rozłączni między zbiorami (brak przecieku). Dzięki temu
+test łączony to dokładnie ci sami pacjenci co Chinese test + Barlicki test: wszystkie 12 modeli
+porównujemy na identycznych pacjentach, a żaden pacjent testowy modeli z jednego zbioru nie trafia do
+treningu modelu łączonego. Modele łączone oceniamy wyłącznie na danych testowych (test łączony, jego dwie
+części osobno, `test_extra`). Pliki to twarde dowiązania do istniejących `.npy` – bez dodatkowego miejsca
+na dysku.
 
 Czasy zmierzone na RTX 5070 Laptop (8 GB); early stopping zwykle je skraca, mocniejsze GPU też.
 
@@ -59,6 +73,7 @@ runs/plan3d/chinese_resunet3d_varA/
 │   ├── barlicki-main_test_best_dicef1/
 │   ├── barlicki-main_test_last/
 │   ├── barlicki-test_extra_test_best_loss/, ..._best_dicef1/
+│   ├── (modele łączone dodatkowo: combined_test_best_loss/, ...)
 │   └── barlicki-test_extra_test_last/
 ├── logs/train.log, logs/eval.log   pełny zapis z konsoli
 ├── history.csv                     strata i metryki walidacji co epokę / co 2 epoki
@@ -188,9 +203,11 @@ się nic z `datasets/barlicki/` ani `.comet.config`.
    rsync -a --info=progress2 /media/$USER/<PENDRIVE>/kidney_data/datasets/ ./datasets/
    ```
    (dane muszą leżeć na dysku komputera, nie na pendrivie – trening czyta je losowo przez wiele godzin).
+   Następnie zbudować zbiór łączony (dowiązania, bez dodatkowego miejsca): `python tools/build_combined.py`.
 3. Zainstalować środowisko (do uzupełnienia: Python + venv, PyTorch z CUDA, `requirements-train.txt`).
 4. Klucz Comet: `cp comet.config.example .comet.config` i wkleić klucz (punkt 3).
-5. Kontrola: `python scripts/run_plan.py --check-data` – musi pokazać `[OK ]` dla 3 zbiorów, GPU i Comet.
+5. Kontrola: `python scripts/run_plan.py --check-data` – musi pokazać `[OK ]` dla 4 zbiorów (chinese,
+   barlicki, combined, test_extra), GPU i Comet.
 6. **Bieg próbny (ok. 10 min)** – sprawdza cały łańcuch z prawdziwym Comet, zanim ruszy 2,5 doby liczenia:
    ```bash
    python scripts/run_plan.py --out-dir runs/test_plan --sources chinese --variants A \

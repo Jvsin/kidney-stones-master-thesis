@@ -1,14 +1,17 @@
 """Run the training plan (docs/plan_nauki.md) - trainings one after another, resumable.
 
-Default plan (decision 2026-12-16): **3D Res U-Net only**, 4 augmentation variants (A, B, C, D),
-first on the Chinese dataset, then on Barlicki (``main``) = 8 trainings. Every training uses only
-its own source dataset (train -> weights, val -> best checkpoints / early stopping). After a training,
-``best_loss.pt`` (lowest val_loss), ``best_dicef1.pt`` (highest (val_dice + object F1) / 2) AND
-``last.pt`` are evaluated on:
+Default plan (decisions 2026-12-16): **3D Res U-Net only**, 4 augmentation variants (A, B, C, D),
+first on the Chinese dataset, then on Barlicki (``main``), then on the COMBINED dataset (Chinese +
+Barlicki, ``tools/build_combined.py``: union of the original 70/15/15 splits) = 12 trainings. Every
+training uses only its own source dataset (train -> weights, val -> best checkpoints / early stopping).
+After a training, ``best_loss.pt`` (lowest val_loss), ``best_dicef1.pt`` (highest (val_dice + object F1)
+/ 2) AND ``last.pt`` are evaluated on:
 
-1. the TEST split of the source dataset (in-domain result),
-2. the TEST split of the other dataset (external check),
-3. Barlicki ``test_extra`` (5 mm slices).
+* Chinese / Barlicki models: (1) the TEST split of the source dataset (in-domain result), (2) the TEST
+  split of the other dataset (external check), (3) Barlicki ``test_extra`` (5 mm slices);
+* combined models (test data only): the combined TEST split and, separately, its two parts - Chinese
+  test and Barlicki test (the same patients as above, so all 12 models are compared on identical
+  patients) - and ``test_extra``.
 
 Everything is logged to Comet (workspace ``jvsin``, project ``kidney-master-thesis``): training curves,
 the ``best_loss`` and ``best_dicef1`` models (uploaded after every new best epoch, overwriting the previous
@@ -54,9 +57,10 @@ sys.path.insert(0, str(ROOT))
 MANIFESTS = {
     "chinese": "datasets/chinese/preprocessed_roi_sdt/manifest.json",
     "barlicki": "datasets/barlicki/06_zbior_koncowy/main/manifest.json",
+    "combined": "datasets/combined/manifest.json",  # built by tools/build_combined.py
 }
 TEST_EXTRA = "datasets/barlicki/06_zbior_koncowy/test_extra/manifest.json"
-SOURCES = ("chinese", "barlicki")  # order of the plan: Chinese first
+SOURCES = ("chinese", "barlicki", "combined")  # order of the plan: Chinese, Barlicki, combined at the end
 MODELS = ("resunet3d", "unet3plus25d")
 DEFAULT_MODELS = ("resunet3d",)  # first plan: 3D only
 VARIANTS = ("A", "B", "C", "D")
@@ -68,19 +72,22 @@ PLAN_TAG = "plan3d"
 HOURS_200_EPOCHS = {
     ("chinese", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
     ("barlicki", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
+    ("combined", "resunet3d"): {"A": 7, "B": 7, "C": 12, "D": 7},  # same epochs, larger validation (126 ROI)
     ("chinese", "unet3plus25d"): {"A": 24, "B": 24, "C": 46, "D": 24},
     ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 17, "D": 9},
+    ("combined", "unet3plus25d"): {"A": 33, "B": 33, "C": 63, "D": 33},
 }
 
 
-EVAL_HOURS_PER_RUN = 0.15  # 9 evaluations of the 3D model (measured ~9 min)
+EVAL_HOURS_PER_RUN = 0.15  # 9 evaluations of the 3D model (measured ~9 min); combined: 12 (~0.25 h)
 
 
 def eta_hours(plan: list[tuple[str, str, str]], start: int, done: list[tuple[float, float]]) -> tuple[float, float]:
     """Estimated hours left for ``plan[start:]``: table hours (200 epochs) scaled by the observed
     speed of the runs finished in this session (``done`` = [(actual h, table h), ...])."""
     ratio = sum(a for a, _ in done) / sum(t for _, t in done) if done and sum(t for _, t in done) else 1.0
-    left = sum(HOURS_200_EPOCHS[(s, m)][v] * ratio + EVAL_HOURS_PER_RUN for s, m, v in plan[start:])
+    left = sum(HOURS_200_EPOCHS[(s, m)][v] * ratio + EVAL_HOURS_PER_RUN * (len(evaluations(s)) / 3)
+               for s, m, v in plan[start:])
     return left, ratio
 
 
@@ -88,8 +95,9 @@ def fmt_hours(hours: float) -> str:
     return f"{hours:.1f} h" if hours < 48 else f"{hours:.0f} h ({hours / 24:.1f} doby)"
 
 
-def other(source: str) -> str:
-    return "barlicki" if source == "chinese" else "chinese"
+def other(source: str) -> str | None:
+    """The external dataset of a single-dataset model (combined models have none)."""
+    return {"chinese": "barlicki", "barlicki": "chinese"}.get(source)
 
 
 def run_name(source: str, model: str, variant: str) -> str:
@@ -97,7 +105,10 @@ def run_name(source: str, model: str, variant: str) -> str:
 
 
 def evaluations(source: str, split_external: str = "test") -> list[tuple[str, str]]:
-    """(manifest, split) pairs evaluated after a training (for best and last)."""
+    """(manifest, split) pairs evaluated after a training (for every checkpoint)."""
+    if source == "combined":  # test data only: whole combined test + its Chinese / Barlicki parts + test_extra
+        return [(MANIFESTS["combined"], "test"), (MANIFESTS["chinese"], "test"), (MANIFESTS["barlicki"], "test"),
+                (TEST_EXTRA, "test")]
     return [(MANIFESTS[source], "test"), (MANIFESTS[other(source)], split_external), (TEST_EXTRA, "test")]
 
 
@@ -115,7 +126,8 @@ def check_data(verbose: bool = True) -> bool:
     for name, rel in list(MANIFESTS.items()) + [("barlicki test_extra", TEST_EXTRA)]:
         path = ROOT / rel
         if not path.exists():
-            print(f"[BRAK] {name}: {rel}")
+            hint = " – uruchom: python tools/build_combined.py" if name == "combined" else ""
+            print(f"[BRAK] {name}: {rel}{hint}")
             ok = False
             continue
         manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -301,6 +313,8 @@ def evaluate(source: str, model: str, variant: str, a: argparse.Namespace, split
     ok = True
     pairs = evaluations(source, split_external)
     if only_external:
+        if other(source) is None:  # combined models have no external dataset
+            return True
         pairs = [(MANIFESTS[other(source)], split_external)]
     for ckpt_name in CHECKPOINTS:
         ckpt = run_dir / "checkpoints" / f"{ckpt_name}.pt"

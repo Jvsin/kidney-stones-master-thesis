@@ -54,7 +54,8 @@ python scripts\evaluate.py --checkpoint runs\<bieg>\checkpoints\best_loss.pt --s
 python scripts\visualize_augmentations.py                    # rysunki augmentacji w figures/
 ```
 
-Pierwsza seria (8 treningów: model 3D × warianty A–D × Chinese, potem Barlicki; ewaluacja `best_loss`,
+Pierwsza seria (12 treningów: model 3D × warianty A–D × Chinese, potem Barlicki, potem zbiór łączony
+Chinese + Barlicki budowany przez `tools/build_combined.py`; ewaluacja `best_loss`,
 `best_dicef1` i `last` na teście własnym, teście drugiego zbioru i `test_extra`; logowanie i modele w Comet):
 `python scripts\run_plan.py` – plan, przeniesienie danych i konfiguracja Comet w `docs/plan_nauki.md`;
 przeniesienie danych na pendrive i na komputer treningowy: `INSTRUKCJA_DANYCH.txt`.
