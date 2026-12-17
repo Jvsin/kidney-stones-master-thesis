@@ -2,6 +2,7 @@
 # Uruchamianie planu nauki (scripts/run_plan.py) na Linuksie bez nadzoru.
 # Instrukcja krok po kroku: docs/instalacja_linux.md
 #
+#   bash scripts/run_linux.sh --tests              testy treningowe (63 passed)
 #   bash scripts/run_linux.sh --check              kontrola danych, GPU, Comet + podgląd planu (nic nie liczy)
 #   bash scripts/run_linux.sh --test               bieg próbny ok. 10 min (runs/test_plan), na pierwszym planie
 #   bash scripts/run_linux.sh --start [--autostart] [--gpu N] [-- ARGUMENTY run_plan.py]
@@ -129,6 +130,11 @@ has_workers=0; for a in "${EXTRA[@]}"; do [[ "$a" == "--num-workers" ]] && has_w
 (( has_workers )) || EXTRA+=(--num-workers "$(default_workers)")
 
 case "$MODE" in
+  --tests)    # tylko testy treningowe (reszta wymaga pełnego requirements.txt: nibabel, pydicom...)
+    info "Testy treningowe (ok. 1-2 min, oczekiwane: 63 passed)"
+    "$VPY" -m pytest -q tests/test_augmentations.py tests/test_build_combined.py tests/test_comet_logger.py \
+      tests/test_data_datasets.py tests/test_data_preprocessing.py tests/test_models_and_metrics.py
+    ;;
   --check)
     "$VPY" scripts/run_plan.py --check-data
     "$VPY" scripts/run_plan.py --dry-run "${EXTRA[@]}"
@@ -179,5 +185,5 @@ case "$MODE" in
     ok "Zatrzymano. Wznowienie (od last.pt): bash scripts/run_linux.sh --start"
     ;;
   --no-autostart) remove_autostart ;;
-  *) sed -n '2,15p' "$0"; exit 1 ;;
+  *) sed -n '2,16p' "$0"; exit 1 ;;
 esac
