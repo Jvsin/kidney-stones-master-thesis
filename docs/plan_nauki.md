@@ -195,7 +195,7 @@ się nic z `datasets/barlicki/` ani `.comet.config`.
 **Pełna instrukcja krok po kroku: [instalacja_linux.md](instalacja_linux.md).** W skrócie (w katalogu repozytorium):
 
 ```bash
-git clone -b training_17-12-2026 https://github.com/Jvsin/kidney-stones-master-thesis.git
+git clone -b training_17-12-2026-linux https://github.com/Jvsin/kidney-stones-master-thesis.git
 cd kidney-stones-master-thesis
 bash scripts/setup_linux.sh                       # .venv + PyTorch z CUDA + requirements-train.txt + testy
 nano .comet.config                                # wkleić klucz API

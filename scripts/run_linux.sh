@@ -91,13 +91,13 @@ launch() {   # $@ = argumenty run_plan.py; start w tle, niezależnie od terminal
     echo
     echo "===== $(date '+%F %T') start: run_plan.py $*  (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-wszystkie})"
   } >> "$LOG"
+  rm -f "$PIDF"                      # nowy PID zapisze sam proces nauki
   # setsid + nohup: proces (i cała jego grupa) odłączony od terminala - przeżywa jego zamknięcie
   setsid nohup /usr/bin/env bash "$REPO/scripts/run_linux.sh" --_worker -- "${inhibit[@]}" "$VPY" scripts/run_plan.py "$@" \
     >> "$LOG" 2>&1 < /dev/null &
-  local pid=$!
-  echo "$pid" > "$PIDF"
   sleep 5
-  kill -0 "$pid" 2>/dev/null || { tail -n 30 "$LOG"; die "Plan nie wystartował - log powyżej ($LOG)"; }
+  local pid; pid=$(running_pid)
+  [[ -n "$pid" ]] || { tail -n 30 "$LOG"; die "Plan nie wystartował - log powyżej ($LOG)"; }
   ok "Plan działa w tle (PID $pid). Log: $LOG"
 }
 
@@ -107,6 +107,7 @@ if [[ "$MODE" == "--_worker" ]]; then   # wewnętrzne: proces w tle uruchomiony 
   shift                                 # "--"
   exec 9> "$LOCK"
   flock -n 9 || die "Inna instancja planu już działa (blokada $LOCK)"
+  echo "$$" > "$PIDF"                   # PID lidera grupy procesów (--status, --stop)
   set +e
   "$@"
   code=$?

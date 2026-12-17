@@ -73,7 +73,7 @@ Kroki:
 
   # a) repozytorium (pierwszy raz: clone, później: pull)
   cd ~
-  git clone -b training_17-12-2026 https://github.com/Jvsin/kidney-stones-master-thesis.git
+  git clone -b training_17-12-2026-linux https://github.com/Jvsin/kidney-stones-master-thesis.git
   cd kidney-stones-master-thesis            # przy kolejnych razach: git pull
 
   # b) pendrive jest zwykle zamontowany jako /media/<użytkownik>/<NAZWA_PENDRIVE>

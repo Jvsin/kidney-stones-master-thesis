@@ -15,7 +15,7 @@ Dwa skrypty robią całą pracę:
 
 ## 0. Przed wyjazdem (na swoim komputerze)
 
-1. Kod wypchnięty na GitHuba (gałąź `training_17-12-2026` albo scalona do `main`).
+1. Kod wypchnięty na GitHuba (gałąź `training_17-12-2026-linux` albo scalona do `main`).
 2. Dane na pendrive według [INSTRUKCJA_DANYCH.txt](../INSTRUKCJA_DANYCH.txt) (1756 plików `.npy` + 3 manifesty, ok. 6,6 GB).
 3. Klucz API Comet pod ręką (comet.com → avatar → API Key), np. w menedżerze haseł. **Nie** zapisywać go
    w repozytorium – jest publiczne.
@@ -43,7 +43,7 @@ git --version
 
 ```bash
 cd ~
-git clone -b training_17-12-2026 https://github.com/Jvsin/kidney-stones-master-thesis.git
+git clone -b training_17-12-2026-linux https://github.com/Jvsin/kidney-stones-master-thesis.git
 cd kidney-stones-master-thesis
 ```
 
