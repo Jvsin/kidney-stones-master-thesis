@@ -101,6 +101,7 @@ class TrainConfig:
     fg_prob: float = 0.65  # 3D
     crop_size: list[int] = field(default_factory=lambda: [192, 192])  # 2.5D
     neg_to_pos_ratio: float = 1.5  # 2.5D
+    slices_per_epoch: int | None = 4000  # 2.5D: 1600 positive + 2400 negative slices / epoch = 500 steps (D18); None = all
     jitter: int | None = None  # None -> 32 (3D) / 24 (2.5D), capped to the patch
     # model
     channels: list[int] = field(default_factory=lambda: [24, 48, 96, 192, 320])  # 3D
@@ -255,6 +256,7 @@ def build_datasets(cfg: TrainConfig, transform: Transform | None, split_eval: st
         train = KidneyStone25DTrainDataset(
             cfg.manifest, "train", tuple(cfg.crop_size), cfg.neg_to_pos_ratio,
             _default_jitter(cfg), cfg.norm_mode, transform, seed=cfg.seed, preload=cfg.preload,
+            slices_per_epoch=cfg.slices_per_epoch,
         )
         val = build_eval_dataset(cfg, split_eval)
     return train, val

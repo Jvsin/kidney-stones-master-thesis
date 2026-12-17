@@ -73,14 +73,15 @@ PLAN_TAG = "plan3d"
 PLAN_TAG_25D = "plan25d"  # --models unet3plus25d alone -> runs/plan25d, Comet tag plan25d
 
 # Worst-case hours for 200 epochs (RTX 5070 Laptop 8 GB, measured 2026-12-15/16); early stopping
-# usually shortens it.
+# usually shortens it. 2.5D: epoch of 4000 slices (D18) - measured 2026-12-17 on Chinese A: training
+# 2.2 min / epoch + validation 2 min every 2 epochs; C ~2x training; combined: larger validation (126 ROI).
 HOURS_200_EPOCHS = {
     ("chinese", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
     ("barlicki", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
     ("combined", "resunet3d"): {"A": 7, "B": 7, "C": 12, "D": 7},  # same epochs, larger validation (126 ROI)
-    ("chinese", "unet3plus25d"): {"A": 24, "B": 24, "C": 46, "D": 24},
-    ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 17, "D": 9},
-    ("combined", "unet3plus25d"): {"A": 33, "B": 33, "C": 63, "D": 33},
+    ("chinese", "unet3plus25d"): {"A": 11, "B": 11, "C": 18, "D": 11},
+    ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 16, "D": 9},
+    ("combined", "unet3plus25d"): {"A": 13, "B": 13, "C": 20, "D": 13},
 }
 
 

@@ -65,7 +65,7 @@ Skrypt kolejno:
    sterownik) i zostawia pierwszy, który **naprawdę liczy na GPU** (test konwolucji 3D z AMP);
 4. instaluje `requirements-train.txt` (numpy, scipy, matplotlib, pytest, comet_ml);
 5. tworzy `.comet.config` z szablonu (z uprawnieniami tylko dla właściciela);
-6. uruchamia testy treningowe (powinno być `63 passed`). Pozostałe testy projektu (przygotowanie danych z
+6. uruchamia testy treningowe (powinno być `64 passed`). Pozostałe testy projektu (przygotowanie danych z
    NIfTI/DICOM) potrzebują pełnego `requirements.txt` i na komputerze treningowym ich się nie uruchamia –
    `pytest tests` (wszystkie) zakończy się tam błędami importu `nibabel` / `pydicom`, co jest normalne.
 
@@ -164,11 +164,11 @@ bash scripts/run_linux.sh --status --plan 25d         # --log --plan 25d, --stop
 Każda komenda **bez** `--plan 25d` dotyczy planu 3D, tak jak dotąd.
 
 * **Pamięć GPU:** 2.5D w najcięższym wariancie C zajmuje ok. 5,3 GB (zmierzone), razem z 3D ok. 8 z 12 GB.
-* **Czas:** 2.5D jest dużo wolniejsze niż 3D – epoka to wszystkie warstwy z kamieniem + 1,5× tyle zdrowych
-  (Chinese ok. 12,7 tys. próbek). Najgorszy przypadek (200 epok, laptop RTX 5070): ok. 13,5 doby; na 4070
-  i przy wspólnej karcie z 3D trudno przewidzieć – patrz tempo w `--status` po pierwszej walidacji.
-  Early stopping zwykle skraca biegi. Kolejność: najpierw Chinese, więc pierwsze wyniki 2.5D przyjdą po
-  ok. dobie–dwóch.
+* **Czas:** epoka 2.5D ma 4000 warstw = 500 kroków, tyle co w 3D (decyzja D18), ale walidacja całych
+  wolumenów warstwa po warstwie jest wolniejsza. Najgorszy przypadek (200 epok, czasy z laptopa RTX 5070):
+  Chinese 11 h (C: 18 h), Barlicki 9 h (C: 16 h), łączony 13 h (C: 20 h), razem ok. 153 h (6,4 doby).
+  4070 jest szybsza (3D: 40 s zamiast ~85 s na epokę), ale karta jest dzielona z 3D – rzeczywiste tempo
+  widać w `--status --plan 25d` po pierwszym biegu (`tempo ... × tabeli`). Early stopping zwykle skraca biegi.
 * **Procesor:** każdy plan dostaje domyślnie `--num-workers` = rdzenie / 2 (maks. 8). Jeśli w `htop`
   wszystkie rdzenie stoją na 100%, zmniejszyć dla 2.5D: `--start --plan 25d --autostart -- --num-workers 4`.
 * **RAM:** jeśli komputer ma zapas (≥ 32 GB), `-- --preload-25d` wczytuje zbiór treningowy 2.5D do pamięci

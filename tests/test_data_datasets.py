@@ -112,6 +112,26 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(tuple(s["mask"].shape), (32, 32))
             self.assertEqual(bool(s["mask"].any()), s["slice_has_stone"])  # crop keeps the stone
 
+    def test_25d_slices_per_epoch_caps_epoch_and_keeps_ratio(self):
+        from src.data.dataset_25d import KidneyStone25DTrainDataset
+
+        ds = KidneyStone25DTrainDataset(self.manifest, crop_size=(32, 32), neg_to_pos_ratio=1.5, jitter=8,
+                                        slices_per_epoch=5)
+        self.assertEqual(len(ds), 2 + 3)  # round(5 / 2.5) = 2 of 3 positives + 1.5 x 2 negatives
+        self.assertEqual(sum(p for *_, p in ds.samples), 2)
+        first = list(ds.samples)
+        draws = set()
+        for seed in range(20):
+            ds.resample_epoch(seed)
+            self.assertEqual(len(ds), 5)
+            draws.add(tuple((i, z) for i, z, p in ds.samples if p))
+        self.assertGreater(len(draws), 1)  # positives rotate between epochs
+        ds.resample_epoch(0)
+        self.assertEqual(ds.samples, first)  # deterministic for a seed
+        full = KidneyStone25DTrainDataset(self.manifest, crop_size=(32, 32), neg_to_pos_ratio=1.5, jitter=8,
+                                          slices_per_epoch=None)
+        self.assertEqual(sum(p for *_, p in full.samples), 3)  # None = all positives (old behaviour)
+
     def test_25d_slab_uses_neighbours_and_edge_replication(self):
         from src.data.dataset_25d import slab_indices, volume_to_slabs
 

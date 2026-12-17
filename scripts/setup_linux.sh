@@ -133,7 +133,7 @@ fi
 # tylko testy treningowe: pozostałe (NIfTI/DICOM, przygotowanie danych) potrzebują pełnego requirements.txt
 TRAIN_TESTS=(tests/test_augmentations.py tests/test_build_combined.py tests/test_comet_logger.py
              tests/test_data_datasets.py tests/test_data_preprocessing.py tests/test_models_and_metrics.py)
-info "Testy treningowe (ok. 1-2 min, oczekiwane: 63 passed)"
+info "Testy treningowe (ok. 1-2 min, oczekiwane: 64 passed)"
 if "$VPY" -m pytest -q "${TRAIN_TESTS[@]}" 2>&1 | tail -n 3; then :; fi
 
 echo

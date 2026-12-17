@@ -174,17 +174,31 @@ for epoch in range(200):
 
 ### Epoka
 
-**Część treningowa:**
+**Część treningowa** (decyzja D18, 2026-12-17: epoka ma stałą długość **4000 warstw**):
 
-1. **`train_ds.resample_epoch(seed + epoch)`**: wszystkie 5 076 warstw z kamieniem
-   i 1,5 × 5 076 = 7 614 nowo wylosowanych warstw bez kamienia, razem **12 690** przykładów.
+1. **`train_ds.resample_epoch(seed + epoch)`** losuje bez zwracania **1600 warstw z kamieniem**
+   (z 5 076) i **2400 warstw bez kamienia** (z 34 870), razem **4000** przykładów. Proporcja 1 : 1,5
+   (`neg_to_pos_ratio`) zostaje taka jak wcześniej.
 2. `shuffle=True` miesza pacjentów oraz warstwy z kamieniem i bez.
-3. Batch 8 → **1586 kroków**: augmentacja wariantu → forward → strata (maska środkowej warstwy) →
-   backward → krok. W Wariancie C sieć dostaje 16 obrazów (T1 i T2 każdego slabu); GIN i mapa IPA są
-   wspólne dla trzech warstw slabu.
-4. Warstwy bez kamienia rotują się między epokami. W jednej epoce losowane jest 21,8% z nich, więc po
-   5 epokach sieć zobaczy ok. 71%, po 10 epokach ok. 91%, a po 20 epokach ok. 99% wszystkich warstw
-   bez kamienia.
+3. Batch 8 → **500 kroków**, tyle samo co w modelu 3D (1000 patchy / batch 2): augmentacja wariantu →
+   forward → strata (maska środkowej warstwy) → backward → krok. W Wariancie C sieć dostaje 16 obrazów
+   (T1 i T2 każdego slabu); GIN i mapa IPA są wspólne dla trzech warstw slabu.
+4. Obie pule rotują się między epokami. Warstw z kamieniem losowane jest 31,5% na epokę, więc po
+   5 epokach sieć zobaczy ok. 85% z nich, po 10 epokach ok. 98%. Przez 200 epok każda warstwa
+   z kamieniem trafia do treningu średnio **ok. 63 razy**. Warstw bez kamienia losowane jest 6,9% na
+   epokę: po 20 epokach ok. 76%, po 50 ok. 97%.
+5. Zbiory: Chinese 5 076 / 34 870 warstw (z / bez kamienia), Barlicki 1 745 / 28 630, łączony
+   6 821 / 63 500. Epoka zawsze ma 4000 warstw (Barlicki wcześniej i tak miał 4 363, więc prawie
+   bez zmian). `--slices-per-epoch 0` przywraca dawne zachowanie (wszystkie warstwy z kamieniem
+   + 1,5 × tyle bez kamienia).
+
+**Dlaczego 4000 (D18).** Wcześniej epoka zawierała wszystkie warstwy z kamieniem: Chinese 12 690
+przykładów (1586 kroków), łączony 17 053 (2132 kroki). 200 takich epok to 317 tys. kroków na Chinese,
+**3 razy więcej niż cały trening 3D** (100 tys.) i ok. 50 razy więcej niż w Art. 2 (U-Net3+ na
+kamieniach: ok. 670 warstw na fold, batch 16, 150 epok, czyli ok. 6 tys. kroków). Plan 2.5D trwałby
+w najgorszym razie ok. 13,5 doby. Przy 4000 warstwach oba modele mają **ten sam budżet: 500 kroków
+na epokę i 100 tys. kroków w całym treningu**, więc porównanie 3D z 2.5D nie faworyzuje żadnego
+z nich liczbą aktualizacji wag. Liczba epok (200) i early stopping (D12) się nie zmieniają.
 
 **Część walidacyjna – co 2 epoki** (dla każdego z 74 ROI):
 
@@ -199,9 +213,9 @@ for epoch in range(200):
 
 ```python
 for epoch in range(200):
-    train_ds.resample_epoch(seed + epoch)               # obowiązkowo przed każdą epoką
+    train_ds.resample_epoch(seed + epoch)               # obowiązkowo przed każdą epoką (1600 + 2400 warstw)
     model.train()
-    for batch in train_loader:                          # 12 690 slabów / batch 8 = 1586 kroków
+    for batch in train_loader:                          # 4000 slabów / batch 8 = 500 kroków
         x, y = augmenter(batch["image"].cuda(), batch["mask"].cuda())
         ...                                             # jak w 3D
     scheduler.step()
@@ -222,22 +236,25 @@ for epoch in range(200):
 | Wejście | `(1, 96, 96, 96)` | `(3, 192, 192)` |
 | Etykieta | `(96, 96, 96)` | `(192, 192)`, środkowa warstwa |
 | Batch (wszystkie warianty) | 2 | 8 |
-| Epoka | 1000 losowych patchy | 12 690 warstw, rotowana pula bez kamienia |
-| Kroki / epoka | 500 | 1586 |
+| Epoka | 1000 losowych patchy | 4000 warstw (1600 z kamieniem + 2400 bez), losowane co epokę |
+| Kroki / epoka | 500 | 500 |
+| Kroki w 200 epokach | 100 tys. | 100 tys. |
 | Przed epoką | nic | `resample_epoch` |
 | Walidacja | sliding window 3D | warstwa po warstwie, złożenie w 3D |
 | Miara | metryki 3D na całym ROI – identyczne dla obu, co pozwala uczciwie porównać modele | |
 
-### Czas (RTX 5070 Laptop, 8 GB, AMP; pomiary 2026-12-15)
+### Czas (RTX 5070 Laptop, 8 GB, AMP; pomiary 2026-12-15, 2.5D po D18: 2026-12-17)
 
 | | 3D, trening / epoka | 2.5D, trening / epoka |
 |---|---:|---:|
-| A, B, D | ok. 1,6 min | ok. 6,3 min |
-| C (2 widoki) | ok. 3,1 min | ok. 13 min |
-| walidacja (co 2 epoki) | ok. 0,6 min | ok. 1,6 min |
+| A, B, D | ok. 1,6 min | ok. 2,2 min (przed D18: 6,3 min) |
+| C (2 widoki) | ok. 3,1 min | ok. 4,3 min – szacunek 2× A (przed D18: 13 min) |
+| walidacja Chinese, 74 ROI (co 2 epoki) | ok. 0,6 min | ok. 2 min |
 
-Pełne 200 epok to w 3D ok. 6 h (A/B/D) i 11 h (C), w 2.5D ok. 24 h (A/B/D) i 46 h (C);
-early stopping zwykle to skraca.
+Pełne 200 epok na Chinese to w 3D ok. 6 h (A/B/D) i 11 h (C), w 2.5D ok. 11 h (A/B/D) i 18 h (C)
+(przed D18: 24 h i 46 h). W 2.5D walidacja to już ok. 1/3 czasu, bo liczy całe wolumeny warstwa po
+warstwie. Cały plan 2.5D (12 biegów): najgorszy przypadek ok. 153 h (6,4 doby) zamiast ok. 324 h;
+early stopping zwykle to skraca, szybsza karta też.
 
 ---
 
@@ -278,6 +295,8 @@ early stopping zwykle to skraca.
 | Scheduler | cosine 1e-4 → 1e-6 | własne (Art. 8: MultiStep, Art. 3: ReduceLROnPlateau – dostępne opcją `--scheduler`) |
 | Batch | 3D: 2, 2.5D: 8 – wszystkie warianty | 3D: Art. 8; 2.5D: własne (D11; Art. 2 ma 16) |
 | Epoki / early stopping | 200 / 50 walidacji (100 epok) bez poprawy obu kryteriów | własne (D12) |
+| Długość epoki | 3D: 1000 patchy; 2.5D: 4000 warstw (1600 z kamieniem + 2400 bez) – w obu 500 kroków | własne (D18); Art. 2: ok. 670 warstw (tylko z kamieniem) na epokę, 150 epok |
+| Architektura 2.5D | U-Net3+ 32→512 filtrów, InstanceNorm, bez Dropout, softmax 2 klasy | U-Net3+: Art. 2 [Huang 2020]; szerokość i normalizacja – własne, jak w 3D (Art. 2 używa lżejszej wersji 16→128 + 256, BatchNorm, Dropout) |
 | Patch / wejście | 96³ / 3 × 192 × 192 | Art. 8 / Art. 11 + Art. 15 |
 | `fg_prob`, `neg_to_pos_ratio`, jitter | 0,65 / 1,5 / ±32 i ±24 | własne |
 | Sliding window | okno 96³, zakładka 50%, wagi Gaussa | własne (Art. 8: okno 128³) |
