@@ -1,6 +1,6 @@
 # Minimum do treningu i ewaluacji modeli (src/, scripts/train.py, scripts/evaluate.py,
 # scripts/run_plan.py, scripts/visualize_augmentations.py, testy treningowe).
-# Instalacja na komputerze treningowym: docs/plan_nauki.md.
+# Instalacja na komputerze treningowym (Linux): bash scripts/setup_linux.sh, opis: docs/instalacja_linux.md.
 #
 # PyTorch z obsługą GPU instaluj NAJPIERW z indeksu PyTorch dla swojej wersji CUDA, np.:
 #   python -m pip install torch --index-url https://download.pytorch.org/whl/cu132

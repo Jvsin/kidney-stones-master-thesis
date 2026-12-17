@@ -305,6 +305,14 @@ def dataset_name(manifest: str | Path) -> str:
     return path.parent.name
 
 
+def save_atomic(obj: Any, path: Path) -> None:
+    """torch.save via a temporary file + os.replace: a kill / power loss during the save leaves the
+    previous checkpoint intact instead of a truncated file (resume reads last.pt)."""
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
 def fmt_duration(seconds: float) -> str:
     """``h:mm:ss`` (or ``m:ss`` under an hour)."""
     seconds = int(round(seconds))
@@ -663,9 +671,9 @@ class Trainer:
             row["epoch_time_s"] = time.time() - t0
             self._log(row)
             ckpt = self._checkpoint(epoch)
-            torch.save(ckpt, self.ckpt_dir / "last.pt")
+            save_atomic(ckpt, self.ckpt_dir / "last.pt")
             for name in improved:
-                torch.save(ckpt, self.ckpt_dir / f"{name}.pt")
+                save_atomic(ckpt, self.ckpt_dir / f"{name}.pt")
                 if self.comet is not None:  # new best -> upload right away, overwriting the previous version
                     column = self.trackers[name][0]
                     self.comet.log_model(name, self.ckpt_dir / f"{name}.pt", {

@@ -117,7 +117,7 @@ pliki lokalne zostają, a plan wypisze ostrzeżenie; wysyłkę ponawia się pó�
 
 ```bash
 python scripts/comet_upload.py runs/plan3d/chinese_resunet3d_varA   # jeden bieg
-python scripts/comet_upload.py --all runs/plan3d                    # wszystkie
+.venv/bin/python scripts/comet_upload.py --all runs/plan3d                    # wszystkie
 ```
 
 **Pobranie modeli na swój komputer:** Comet → projekt → eksperyment → zakładka *Models* → `best` / `last`
@@ -190,49 +190,33 @@ się nic z `datasets/barlicki/` ani `.comet.config`.
 
 ---
 
-## 5. Na komputerze treningowym (Linux) – kolejność kroków
+## 5. Na komputerze treningowym (Linux)
 
-> Instalacja środowiska pod Linuksa (skrypt `setup`) zostanie dopisana w następnym kroku – poniżej
-> kolejność działań, komendy instalacji uzupełnimy.
+**Pełna instrukcja krok po kroku: [instalacja_linux.md](instalacja_linux.md).** W skrócie (w katalogu repozytorium):
 
-1. Sklonować repozytorium:
-   `git clone https://github.com/Jvsin/kidney-stones-master-thesis.git && cd kidney-stones-master-thesis`
-2. Skopiować dane z pendrive'a **do katalogu repozytorium**, zachowując strukturę – tak, żeby powstały
-   `kidney-stones-master-thesis/datasets/chinese/preprocessed_roi_sdt/train/...` itd.:
-   ```bash
-   rsync -a --info=progress2 /media/$USER/<PENDRIVE>/kidney_data/datasets/ ./datasets/
-   ```
-   (dane muszą leżeć na dysku komputera, nie na pendrivie – trening czyta je losowo przez wiele godzin).
-   Następnie zbudować zbiór łączony (dowiązania, bez dodatkowego miejsca): `python tools/build_combined.py`.
-3. Zainstalować środowisko (do uzupełnienia: Python + venv, PyTorch z CUDA, `requirements-train.txt`).
-4. Klucz Comet: `cp comet.config.example .comet.config` i wkleić klucz (punkt 3).
-5. Kontrola: `python scripts/run_plan.py --check-data` – musi pokazać `[OK ]` dla 4 zbiorów (chinese,
-   barlicki, combined, test_extra), GPU i Comet.
-6. **Bieg próbny (ok. 10 min)** – sprawdza cały łańcuch z prawdziwym Comet, zanim ruszy 2,5 doby liczenia:
-   ```bash
-   python scripts/run_plan.py --out-dir runs/test_plan --sources chinese --variants A \
-       --train-args --epochs 2 --samples-per-epoch 20 --max-val-rois 5
-   ```
-   Sprawdzić: w Comet eksperyment `chinese_resunet3d_varA` w projekcie `kidney-master-thesis` z wykresami,
-   modelami `best_loss`, `best_dicef1` i `last` oraz metrykami `*_test_best_loss_*`; w `runs/test_plan/chinese_resunet3d_varA/comet_upload.json`
-   `"status": "verified"`. Potem eksperyment próbny można usunąć w Comet (lub zostawić z tagiem).
-7. Cały plan – w sesji `tmux`, żeby rozłączenie terminala / SSH nie przerwało nauki:
-   ```bash
-   tmux new -s nauka
-   python scripts/run_plan.py --dry-run
-   python scripts/run_plan.py
-   # odłączenie: Ctrl+B, potem D;   powrót: tmux attach -t nauka
-   ```
+```bash
+git clone -b training_17-12-2026 https://github.com/Jvsin/kidney-stones-master-thesis.git
+cd kidney-stones-master-thesis
+bash scripts/setup_linux.sh                       # .venv + PyTorch z CUDA + requirements-train.txt + testy
+nano .comet.config                                # wkleić klucz API
+rsync -a --info=progress2 /media/$USER/<PENDRIVE>/kidney_data/datasets/ ./datasets/
+.venv/bin/python tools/build_combined.py          # zbiór łączony
+bash scripts/run_linux.sh --check                 # dane, GPU, Comet, podgląd 12 biegów
+bash scripts/run_linux.sh --test                  # bieg próbny ok. 10 min
+bash scripts/run_linux.sh --start --autostart     # cały plan w tle, wznowienie po restarcie
+bash scripts/run_linux.sh --status                # stan; --log podgląd, --stop zatrzymanie
+```
 
-**Po przerwie** (restart, awaria) – ta sama komenda `python scripts/run_plan.py`: zakończone biegi i
-ewaluacje są pomijane, przerwany trening wznawia się z `checkpoints/last.pt` w **tym samym** eksperymencie
-Comet. Uwaga: po wznowieniu licznik early stoppingu startuje od zera.
+**Po przerwie** (restart, awaria) – z `--autostart` wznowienie samo, bez niego `bash scripts/run_linux.sh --start`:
+zakończone biegi i ewaluacje są pomijane, przerwany trening wznawia się z `checkpoints/last.pt` w **tym samym**
+eksperymencie Comet. Checkpointy zapisywane są atomowo (plik tymczasowy + podmiana), więc przerwanie w trakcie
+zapisu nie uszkadza `last.pt`. Uwaga: po wznowieniu licznik early stoppingu startuje od zera.
 
-Przydatne opcje `run_plan.py`: `--retries N` (domyślnie 1: trening, który padnie, jest automatycznie
-wznawiany z `last.pt` po 60 s), `--sources chinese|barlicki`, `--variants A B ...`, `--num-workers N`
-(na Linuksie można więcej, np. liczba rdzeni / 2), `--comet-offline` (bez internetu; archiwa w
-`comet_offline/` wysyła się później `comet upload <plik.zip>`), `--no-comet`, `--skip-eval`,
-`--summary-only`, `--train-args ...` (dodatkowe argumenty `train.py`).
+Przydatne opcje `run_plan.py` (po `--` w `run_linux.sh --start -- ...`): `--retries N` (domyślnie 1: trening,
+który padnie, jest automatycznie wznawiany z `last.pt` po 60 s), `--sources chinese|barlicki|combined`,
+`--variants A B ...`, `--num-workers N` (`run_linux.sh` ustawia liczbę rdzeni / 2, maks. 8), `--comet-offline`
+(bez internetu; archiwa w `comet_offline/` wysyła się później `comet upload <plik.zip>`), `--no-comet`,
+`--skip-eval`, `--summary-only`, `--train-args ...` (dodatkowe argumenty `train.py`).
 
 ---
 
@@ -251,9 +235,9 @@ wznawiany z `last.pt` po 60 s), `--sources chinese|barlicki`, `--variants A B ..
 ## 7. Po wszystkich treningach
 
 ```bash
-python scripts/run_plan.py --summary-only        # runs/plan3d/plan_results.csv
-python scripts/run_plan.py --eval-all-external   # opcja b: cały drugi zbiór (best i last)
-python scripts/comet_upload.py --all runs/plan3d --verify-only   # kontrola modeli w Comet
+.venv/bin/python scripts/run_plan.py --summary-only        # runs/plan3d/plan_results.csv
+.venv/bin/python scripts/run_plan.py --eval-all-external   # opcja b: cały drugi zbiór (best i last)
+.venv/bin/python scripts/comet_upload.py --all runs/plan3d --verify-only   # kontrola modeli w Comet
 ```
 
 Na komputer główny: modele z Comet (zakładka Models) albo cały `runs/plan3d/` (ok. 2,5 GB z checkpointami).
