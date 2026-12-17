@@ -65,7 +65,16 @@ Skrypt kolejno:
    sterownik) i zostawia pierwszy, który **naprawdę liczy na GPU** (test konwolucji 3D z AMP);
 4. instaluje `requirements-train.txt` (numpy, scipy, matplotlib, pytest, comet_ml);
 5. tworzy `.comet.config` z szablonu (z uprawnieniami tylko dla właściciela);
-6. uruchamia testy jednostkowe (powinno być `140 passed`).
+6. uruchamia testy treningowe (powinno być `63 passed`). Pozostałe testy projektu (przygotowanie danych z
+   NIfTI/DICOM) potrzebują pełnego `requirements.txt` i na komputerze treningowym ich się nie uruchamia –
+   `pytest tests` (wszystkie) zakończy się tam błędami importu `nibabel` / `pydicom`, co jest normalne.
+
+Ręczne uruchomienie testów treningowych:
+
+```bash
+.venv/bin/python -m pytest -q tests/test_augmentations.py tests/test_build_combined.py tests/test_comet_logger.py \
+    tests/test_data_datasets.py tests/test_data_preprocessing.py tests/test_models_and_metrics.py
+```
 
 Skrypt można uruchamiać wielokrotnie – to, co już działa, pomija. Na końcu musi być `[OK ] Gotowe`.
 
