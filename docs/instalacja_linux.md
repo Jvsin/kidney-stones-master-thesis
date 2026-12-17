@@ -1,7 +1,7 @@
 # Nauka na Linuksie (Ubuntu) – krok po kroku
 
-Komputer na uczelni, nauka bez nadzoru: 12 biegów (3D × A–D × Chinese, Barlicki, łączony), plan w
-[plan_nauki.md](plan_nauki.md). Wszystkie komendy wykonuje się w terminalu (`Ctrl+Alt+T`) jako zwykły
+Komputer na uczelni, nauka bez nadzoru: 12 biegów (3D × A–D × Chinese, Barlicki, łączony) i równolegle
+12 biegów 2.5D (sekcja 8b), plan i aktualny stan w [plan_nauki.md](plan_nauki.md) (sekcja 0 – ściągawka). Wszystkie komendy wykonuje się w terminalu (`Ctrl+Alt+T`) jako zwykły
 użytkownik – **sudo nie jest potrzebne**, chyba że brakuje sterownika NVIDIA albo `git`.
 
 Dwa skrypty robią całą pracę:

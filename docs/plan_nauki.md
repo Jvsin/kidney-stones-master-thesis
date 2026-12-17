@@ -1,10 +1,56 @@
-# Plan nauki – pierwsza seria: model 3D, 4 warianty augmentacji, 3 zbiory (Chinese, Barlicki, łączony)
+# Plan nauki – pierwsza seria: modele 3D i 2.5D, 4 warianty augmentacji, 3 zbiory (Chinese, Barlicki, łączony)
 
-Stan na 2026-12-16. Opis treningu: [nauka_modeli.md](nauka_modeli.md); augmentacje:
-[augmentacje.md](augmentacje.md); decyzje: [problemy_trening.md](problemy_trening.md).
+Stan na 2026-12-17. Opis treningu: [nauka_modeli.md](nauka_modeli.md); augmentacje:
+[augmentacje.md](augmentacje.md); decyzje: [problemy_trening.md](problemy_trening.md); instalacja i
+komendy na Linuksie: [instalacja_linux.md](instalacja_linux.md).
 Cel tej serii: sprawdzić, że cały łańcuch (trening → zapis → ewaluacja → Comet) działa, i dostać
-pierwsze wyniki porównania wariantów. Model 2.5D zostaje w kodzie na później
-(`--models unet3plus25d`).
+pierwsze wyniki porównania wariantów i obu modeli.
+
+---
+
+## 0. Gdzie jesteśmy (ściągawka)
+
+**Na komputerze uczelnianym (RTX 4070, 12 GB) działają DWA niezależne plany na jednej karcie:**
+
+| | plan 3D | plan 2.5D |
+|---|---|---|
+| model | 3D Res U-Net | 2.5D U-Net3+ |
+| biegi | 12: Chinese, Barlicki, łączony × A–D | te same 12 |
+| wyniki | `runs/plan3d/` | `runs/plan25d/` |
+| log konsoli | `runs/run_linux.log` | `runs/run_linux_25d.log` |
+| tag Comet | `plan3d` | `plan25d` |
+| stan | `bash scripts/run_linux.sh --status` | `bash scripts/run_linux.sh --status --plan 25d` |
+| podgląd na żywo | `--log` | `--log --plan 25d` |
+| zatrzymanie | `--stop` | `--stop --plan 25d` |
+| epoka | 1000 patchy, 500 kroków | 4000 warstw, 500 kroków (D18) |
+
+**Historia uruchomienia (2026-12-17):**
+
+1. Plan 3D wystartował sam: ok. 40 s na epokę, GPU 50–100%, 2,7 GB z 12 GB.
+2. Obok uruchomiony plan 2.5D, najpierw ze starą, długą epoką (Chinese 12 690 warstw, cały plan do ~13,5 doby).
+3. Decyzja D18: epoka 2.5D = 4000 warstw (ten sam budżet 100 tys. kroków co 3D). Commit `c67716c` na gałęzi
+   `training_17-12-2026-linux`. **Plan 2.5D trzeba zatrzymać i uruchomić od nowa** (stary bieg nie nadaje się do
+   wznowienia, bo ma inne ustawienia):
+   ```bash
+   bash scripts/run_linux.sh --stop --plan 25d
+   rm -rf runs/plan25d
+   git pull
+   bash scripts/run_linux.sh --start --plan 25d --autostart
+   bash scripts/run_linux.sh --status --plan 25d     # w logu: train_items=4000 i [125/500]
+   ```
+   W Comet usunąć eksperyment `chinese_unet3plus25d_varA` z przerwanego biegu.
+4. Przy wspólnej karcie epoka 3D trwa ok. **100 s** (sama: 40 s).
+
+**Kiedy wyniki (plan 3D, 100 s / epokę, najgorszy przypadek 200 epok):** pierwszy bieg ~6 h, cztery biegi
+Chinese ~27 h, Chinese + Barlicki ~55 h, cały plan ~87 h (~3,6 doby). Plan 2.5D: najgorszy przypadek ~153 h
+(czasy z laptopa; na 4070 szybciej, ale karta dzielona). Aktualne przewidywanie podaje sam plan:
+`grep "########" runs/run_linux.log | tail -1` (dla 2.5D: `runs/run_linux_25d.log`).
+
+**Do pracy:** czasy epok z biegów równoległych są zawyżone przez wspólną kartę – nie porównywać na ich
+podstawie szybkości modeli; czas treningu / inferencji mierzyć osobno, gdy na karcie działa jeden model.
+Wyników (Dice, wykrywalność) równoległość nie zmienia.
+
+**Podgląd tego, co zaznacza wyuczony model** (na swoim komputerze, Windows): [podglad_predykcji.md](podglad_predykcji.md).
 
 ---
 
@@ -38,6 +84,24 @@ porównujemy na identycznych pacjentach, a żaden pacjent testowy modeli z jedne
 treningu modelu łączonego. Modele łączone oceniamy wyłącznie na danych testowych (test łączony, jego dwie
 części osobno, `test_extra`). Pliki to twarde dowiązania do istniejących `.npy` – bez dodatkowego miejsca
 na dysku.
+
+### Plan 2.5D (drugi, równoległy)
+
+Te same 12 biegów dla 2.5D U-Net3+ (`chinese_unet3plus25d_varA` ... `combined_unet3plus25d_varD`), te same
+zasady (dwa najlepsze modele, 200 epok, early stopping, ewaluacje), wyniki w `runs/plan25d/`, tag Comet
+`plan25d`. Uruchamiany przez `run_linux.sh --plan 25d` (sekcja 8b w [instalacja_linux.md](instalacja_linux.md)).
+Epoka = 4000 warstw losowanych co epokę (1600 z kamieniem + 2400 bez) = 500 kroków jak w 3D – decyzja D18,
+uzasadnienie w [nauka_modeli.md](nauka_modeli.md) sekcja 3.
+
+| zbiór | A, B, D (każdy) | C | czas 4 biegów |
+|---|---:|---:|---:|
+| Chinese | 11 h | 18 h | 51 h |
+| Barlicki | 9 h | 16 h | 43 h |
+| łączony | 13 h | 20 h | 59 h |
+| **razem** | | | **ok. 153 h (6,4 doby)** |
+
+Czasy: najgorszy przypadek (200 epok), zmierzone na laptopie RTX 5070 (trening 2,2 min / epokę + walidacja);
+`python scripts/run_plan.py --models unet3plus25d --dry-run` pokazuje plan i czasy.
 
 Czasy zmierzone na RTX 5070 Laptop (8 GB); early stopping zwykle je skraca, mocniejsze GPU też.
 
@@ -236,6 +300,7 @@ który padnie, jest automatycznie wznawiany z `last.pt` po 60 s), `--sources chi
 
 ```bash
 .venv/bin/python scripts/run_plan.py --summary-only        # runs/plan3d/plan_results.csv
+.venv/bin/python scripts/run_plan.py --summary-only --models unet3plus25d   # runs/plan25d/plan_results.csv
 .venv/bin/python scripts/run_plan.py --eval-all-external   # opcja b: cały drugi zbiór (best i last)
 .venv/bin/python scripts/comet_upload.py --all runs/plan3d --verify-only   # kontrola modeli w Comet
 ```
@@ -255,3 +320,4 @@ Na komputer główny: modele z Comet (zakładka Models) albo cały `runs/plan3d/
 | różny styl masek (SDT vs próg 130 HU) | oba | obok Dice metryki obiektowe |
 | jeden trening na wariant | oba | przedziały ufności; ewentualnie kolejne ziarna później |
 | brak internetu / błąd Comet | – | trening idzie dalej; `scripts/comet_upload.py` po fakcie |
+| dwa plany na jednej karcie: 3D zwalnia z 40 do ~100 s / epokę; przy braku pamięci GPU bieg pada | oba | 2.5D C zajmuje ok. 5,3 GB + 3D ok. 2,7 GB z 12 GB; „CUDA out of memory” w logu → zatrzymać 2.5D (`--stop --plan 25d`), wznowić po końcu 3D |
