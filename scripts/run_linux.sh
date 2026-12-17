@@ -13,6 +13,12 @@
 #   bash scripts/run_linux.sh --stop               zatrzymanie nauki (wznowienie: znowu --start)
 #   bash scripts/run_linux.sh --no-autostart       usunięcie wpisu autostartu z crontab
 #
+# Model 2.5D (U-Net3+) jako DRUGI, niezależny plan - może działać równolegle z planem 3D na tej samej karcie.
+# Każda komenda powyżej z dopiskiem --plan 25d dotyczy tylko planu 2.5D (osobny log, blokada, autostart):
+#   bash scripts/run_linux.sh --test --plan 25d               bieg próbny 2.5D (1 epoka + ewaluacje, ok. 15 min)
+#   bash scripts/run_linux.sh --start --plan 25d --autostart  12 treningów 2.5D w tle -> runs/plan25d
+#   bash scripts/run_linux.sh --status --plan 25d             (--log / --stop --plan 25d analogicznie)
+#
 # Przykłady argumentów run_plan.py po "--":  -- --sources chinese      -- --variants A B
 set -euo pipefail
 
@@ -20,11 +26,26 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 VPY="$REPO/.venv/bin/python"
 RUNS="$REPO/runs"
-LOG="$RUNS/run_linux.log"          # konsola całego planu (dopisywana przy każdym starcie)
-PIDF="$RUNS/run_linux.pid"
-LOCK="$RUNS/run_linux.lock"
-ARGSF="$RUNS/run_linux.args"       # argumenty zapamiętane dla autostartu
-CRON_TAG="# kidney-stones-autostart"
+
+# Który plan: 3d (domyślny) albo 25d. Proces w tle dziedziczy wybór przez KIDNEY_PLAN.
+PLAN="${KIDNEY_PLAN:-3d}"
+prev=""
+for arg in "$@"; do
+  [[ "$arg" == "--" ]] && break
+  [[ "$prev" == "--plan" ]] && PLAN="$arg"
+  prev="$arg"
+done
+case "$PLAN" in
+  3d)  SFX="" ;  PLAN_ARGS=() ;;
+  25d) SFX="_25d"; PLAN_ARGS=(--models unet3plus25d) ;;   # run_plan.py: runs/plan25d, tag Comet plan25d
+  *) printf '\033[31m[BŁĄD]\033[0m --plan: 3d albo 25d, podano "%s"\n' "$PLAN" >&2; exit 1 ;;
+esac
+export KIDNEY_PLAN="$PLAN"
+LOG="$RUNS/run_linux$SFX.log"      # konsola całego planu (dopisywana przy każdym starcie)
+PIDF="$RUNS/run_linux$SFX.pid"
+LOCK="$RUNS/run_linux$SFX.lock"    # osobna blokada: plan 3D i 2.5D mogą działać jednocześnie
+ARGSF="$RUNS/run_linux$SFX.args"   # argumenty zapamiętane dla autostartu
+CRON_TAG="# kidney-stones-autostart$SFX"   # wpisy crontab rozróżniane po końcówce linii
 
 ok()   { printf '\033[32m[OK ]\033[0m %s\n' "$*"; }
 info() { printf '\033[36m[...]\033[0m %s\n' "$*"; }
@@ -47,17 +68,17 @@ running_pid() {   # PID działającego planu albo nic
 }
 
 remove_autostart() {
-  if crontab -l 2>/dev/null | grep -q "$CRON_TAG"; then
-    { crontab -l 2>/dev/null | grep -v "$CRON_TAG" || true; } | crontab -
+  if crontab -l 2>/dev/null | grep -q "$CRON_TAG\$"; then
+    { crontab -l 2>/dev/null | grep -v "$CRON_TAG\$" || true; } | crontab -
     ok "Usunięto autostart z crontab"
   fi
 }
 
 install_autostart() {
   command -v crontab >/dev/null || { warn "Brak crontab - autostart po restarcie niedostępny"; return; }
-  local line="@reboot sleep 180 && /usr/bin/env bash \"$REPO/scripts/run_linux.sh\" --resume >> \"$LOG\" 2>&1 $CRON_TAG"
-  { crontab -l 2>/dev/null | grep -v "$CRON_TAG" || true; echo "$line"; } | crontab -
-  ok "Autostart: po restarcie komputera nauka wznowi się sama (po 3 min). Usunięcie: --no-autostart"
+  local line="@reboot sleep 180 && /usr/bin/env bash \"$REPO/scripts/run_linux.sh\" --resume --plan $PLAN >> \"$LOG\" 2>&1 $CRON_TAG"
+  { crontab -l 2>/dev/null | grep -v "$CRON_TAG\$" || true; echo "$line"; } | crontab -
+  ok "Autostart (plan $PLAN): po restarcie komputera nauka wznowi się sama (po 3 min). Usunięcie: --no-autostart --plan $PLAN"
 }
 
 session_checks() {
@@ -80,7 +101,7 @@ session_checks() {
 
 launch() {   # $@ = argumenty run_plan.py; start w tle, niezależnie od terminala
   local p; p=$(running_pid)
-  [[ -z "$p" ]] || die "Plan już działa (PID $p). Podgląd: --log, zatrzymanie: --stop"
+  [[ -z "$p" ]] || die "Plan $PLAN już działa (PID $p). Podgląd: --log --plan $PLAN, zatrzymanie: --stop --plan $PLAN"
   local inhibit=()
   if command -v systemd-inhibit >/dev/null && systemd-inhibit --what=sleep:idle --who=kidney --why=test true 2>/dev/null; then
     inhibit=(systemd-inhibit --what=sleep:idle --who="kidney-stones" --why="nauka modeli" --mode=block)
@@ -89,7 +110,7 @@ launch() {   # $@ = argumenty run_plan.py; start w tle, niezależnie od terminal
   fi
   {
     echo
-    echo "===== $(date '+%F %T') start: run_plan.py $*  (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-wszystkie})"
+    echo "===== $(date '+%F %T') start planu $PLAN: run_plan.py $*  (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-wszystkie})"
   } >> "$LOG"
   rm -f "$PIDF"                      # nowy PID zapisze sam proces nauki
   # setsid + nohup: proces (i cała jego grupa) odłączony od terminala - przeżywa jego zamknięcie
@@ -98,7 +119,7 @@ launch() {   # $@ = argumenty run_plan.py; start w tle, niezależnie od terminal
   sleep 5
   local pid; pid=$(running_pid)
   [[ -n "$pid" ]] || { tail -n 30 "$LOG"; die "Plan nie wystartował - log powyżej ($LOG)"; }
-  ok "Plan działa w tle (PID $pid). Log: $LOG"
+  ok "Plan $PLAN działa w tle (PID $pid). Log: $LOG"
 }
 
 MODE="${1:-}"; shift || true
@@ -122,6 +143,7 @@ while (( $# )); do
   case "$1" in
     --gpu) GPU="$2"; shift 2 ;;
     --autostart) AUTOSTART=1; shift ;;
+    --plan) shift 2 ;;   # odczytane na początku skryptu
     --) shift; EXTRA=("$@"); break ;;
     *) die "Nieznana opcja: $1 (argumenty run_plan.py podaj po --)" ;;
   esac
@@ -129,6 +151,7 @@ done
 [[ -n "$GPU" ]] && export CUDA_VISIBLE_DEVICES="$GPU"
 has_workers=0; for a in "${EXTRA[@]}"; do [[ "$a" == "--num-workers" ]] && has_workers=1; done
 (( has_workers )) || EXTRA+=(--num-workers "$(default_workers)")
+EXTRA=("${PLAN_ARGS[@]}" "${EXTRA[@]}")
 
 case "$MODE" in
   --tests)    # tylko testy treningowe (reszta wymaga pełnego requirements.txt: nibabel, pydicom...)
@@ -141,14 +164,22 @@ case "$MODE" in
     "$VPY" scripts/run_plan.py --dry-run "${EXTRA[@]}"
     ;;
   --test)
-    info "Bieg próbny: Chinese, wariant A, 2 epoki po 20 próbek, walidacja na 5 ROI (ok. 10 min)"
-    "$VPY" scripts/run_plan.py --out-dir runs/test_plan --sources chinese --variants A --comet-tags test \
-      "${EXTRA[@]}" --train-args --epochs 2 --samples-per-epoch 20 --max-val-rois 5
+    if [[ "$PLAN" == 25d ]]; then   # 2.5D: epoka = wszystkie warstwy z kamieniem + 1,5x tyle zdrowych (bez skracania)
+      info "Bieg próbny 2.5D: Barlicki, wariant C (najwięcej pamięci GPU), 1 pełna epoka, walidacja na 5 ROI + 9 ewaluacji (ok. 15 min)"
+      TEST_DIR=runs/test_plan25d; TEST_RUN=barlicki_unet3plus25d_varC
+      "$VPY" scripts/run_plan.py --out-dir "$TEST_DIR" --sources barlicki --variants C --comet-tags test \
+        "${EXTRA[@]}" --train-args --epochs 1 --max-val-rois 5
+    else
+      info "Bieg próbny: Chinese, wariant A, 2 epoki po 20 próbek, walidacja na 5 ROI (ok. 10 min)"
+      TEST_DIR=runs/test_plan; TEST_RUN=chinese_resunet3d_varA
+      "$VPY" scripts/run_plan.py --out-dir "$TEST_DIR" --sources chinese --variants A --comet-tags test \
+        "${EXTRA[@]}" --train-args --epochs 2 --samples-per-epoch 20 --max-val-rois 5
+    fi
     echo
-    f=runs/test_plan/chinese_resunet3d_varA/comet_upload.json
+    f=$TEST_DIR/$TEST_RUN/comet_upload.json
     if [[ -f "$f" ]] && grep -q '"verified"' "$f"; then ok "Comet: modele zweryfikowane ($f)"
     else warn "Sprawdź $f (oczekiwane \"status\": \"verified\"; przy --no-comet pliku nie ma)"; fi
-    ok "Wyniki próby: runs/test_plan/plan_results.csv - jeśli wszystko OK: rm -rf runs/test_plan"
+    ok "Wyniki próby: $TEST_DIR/plan_results.csv - jeśli wszystko OK: rm -rf $TEST_DIR"
     ;;
   --start)
     "$VPY" scripts/run_plan.py --check-data || die "Kontrola nie przeszła - plan NIE wystartował"
@@ -156,7 +187,7 @@ case "$MODE" in
     printf '%s\n' "${CUDA_VISIBLE_DEVICES:-}" "${EXTRA[@]}" > "$ARGSF"
     (( AUTOSTART )) && install_autostart
     launch "${EXTRA[@]}"
-    echo "Podgląd: bash scripts/run_linux.sh --log    Stan: --status    Comet: https://www.comet.com/jvsin/kidney-master-thesis"
+    echo "Podgląd: bash scripts/run_linux.sh --log --plan $PLAN    Stan: --status --plan $PLAN    Comet: https://www.comet.com/jvsin/kidney-master-thesis"
     ;;
   --resume)   # wywoływane przez autostart (crontab @reboot)
     [[ -f "$ARGSF" ]] || die "Brak $ARGSF - nie ma czego wznawiać"
@@ -167,8 +198,8 @@ case "$MODE" in
     ;;
   --status)
     p=$(running_pid)
-    if [[ -n "$p" ]]; then ok "Plan działa (PID $p, od $(ps -o lstart= -p "$p"))"; else warn "Plan nie działa"; fi
-    crontab -l 2>/dev/null | grep -q "$CRON_TAG" && ok "Autostart po restarcie: włączony" || info "Autostart po restarcie: wyłączony"
+    if [[ -n "$p" ]]; then ok "Plan $PLAN działa (PID $p, od $(ps -o lstart= -p "$p"))"; else warn "Plan $PLAN nie działa"; fi
+    crontab -l 2>/dev/null | grep -q "$CRON_TAG\$" && ok "Autostart po restarcie: włączony" || info "Autostart po restarcie: wyłączony"
     [[ -f "$LOG" ]] && { echo "--- ostatnie linie $LOG"; tail -n 15 "$LOG"; }
     echo "---"; nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv
     ;;
@@ -178,13 +209,13 @@ case "$MODE" in
     ;;
   --stop)
     p=$(running_pid)
-    [[ -n "$p" ]] || { warn "Plan nie działa"; exit 0; }
+    [[ -n "$p" ]] || { warn "Plan $PLAN nie działa"; exit 0; }
     kill -TERM -- "-$p" 2>/dev/null || kill -TERM "$p"
     for _ in $(seq 1 30); do kill -0 "$p" 2>/dev/null || break; sleep 1; done
     kill -0 "$p" 2>/dev/null && kill -KILL -- "-$p" 2>/dev/null || true
     echo "===== $(date '+%F %T') zatrzymano ręcznie (--stop)" >> "$LOG"
-    ok "Zatrzymano. Wznowienie (od last.pt): bash scripts/run_linux.sh --start"
+    ok "Zatrzymano plan $PLAN. Wznowienie (od last.pt): bash scripts/run_linux.sh --start --plan $PLAN"
     ;;
   --no-autostart) remove_autostart ;;
-  *) sed -n '2,16p' "$0"; exit 1 ;;
+  *) sed -n '2,22p' "$0"; exit 1 ;;
 esac

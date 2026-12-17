@@ -145,6 +145,38 @@ W `--status` powinny być linie `epoch 0 [125/500] ...`, a GPU w `nvidia-smi` �
 i kilka GB pamięci. **Nie wyłączać komputera.** Wylogowanie jest bezpieczne (chyba że `--start` ostrzegł inaczej),
 ale najprościej tylko zablokować ekran.
 
+## 8b. Model 2.5D równolegle z 3D (opcjonalnie)
+
+Plan 3D nie wykorzystuje całej karty (RTX 4070 12 GB: ok. 2,7 GB pamięci, GPU skacze 50–100%), więc obok
+można uczyć model 2.5D (U-Net3+). To **osobny plan**: te same 12 treningów (Chinese, Barlicki, łączony ×
+warianty A–D), wyniki w `runs/plan25d/`, tag Comet `plan25d`, własny log `runs/run_linux_25d.log`, własna
+blokada i autostart. Planu 3D nie trzeba zatrzymywać.
+
+```bash
+git pull                                              # bezpieczne przy działającym planie 3D (patrz niżej)
+bash scripts/run_linux.sh --check --plan 25d          # kontrola + podgląd 12 biegów 2.5D
+bash scripts/run_linux.sh --test --plan 25d           # bieg próbny: Barlicki, wariant C, 1 epoka + ewaluacje (ok. 15 min)
+rm -rf runs/test_plan25d
+bash scripts/run_linux.sh --start --plan 25d --autostart
+bash scripts/run_linux.sh --status --plan 25d         # --log --plan 25d, --stop --plan 25d analogicznie
+```
+
+Każda komenda **bez** `--plan 25d` dotyczy planu 3D, tak jak dotąd.
+
+* **Pamięć GPU:** 2.5D w najcięższym wariancie C zajmuje ok. 5,3 GB (zmierzone), razem z 3D ok. 8 z 12 GB.
+* **Czas:** 2.5D jest dużo wolniejsze niż 3D – epoka to wszystkie warstwy z kamieniem + 1,5× tyle zdrowych
+  (Chinese ok. 12,7 tys. próbek). Najgorszy przypadek (200 epok, laptop RTX 5070): ok. 13,5 doby; na 4070
+  i przy wspólnej karcie z 3D trudno przewidzieć – patrz tempo w `--status` po pierwszej walidacji.
+  Early stopping zwykle skraca biegi. Kolejność: najpierw Chinese, więc pierwsze wyniki 2.5D przyjdą po
+  ok. dobie–dwóch.
+* **Procesor:** każdy plan dostaje domyślnie `--num-workers` = rdzenie / 2 (maks. 8). Jeśli w `htop`
+  wszystkie rdzenie stoją na 100%, zmniejszyć dla 2.5D: `--start --plan 25d --autostart -- --num-workers 4`.
+* **RAM:** jeśli komputer ma zapas (≥ 32 GB), `-- --preload-25d` wczytuje zbiór treningowy 2.5D do pamięci
+  i odciąża dysk.
+* `git pull` przy działającym planie 3D jest bezpieczny: działające procesy mają już wczytany swój kod,
+  a zmiana dotyczy tylko `run_linux.sh` i `run_plan.py` (nowe treningi 3D uruchamiają te same, niezmienione
+  `train.py` / `trainer.py`).
+
 ## 9. Obserwacja zdalnie
 
 * **Comet**: https://www.comet.com/jvsin/kidney-master-thesis – tag `plan3d`; wykresy co 2 epoki, modele
@@ -173,6 +205,7 @@ W logu: `===== ... koniec planu: kod 0` (kod różny od 0 = któryś bieg / ewal
 ```bash
 .venv/bin/python scripts/comet_upload.py --all runs/plan3d --verify-only   # wszystkie modele w Comet potwierdzone
 .venv/bin/python scripts/run_plan.py --summary-only                         # runs/plan3d/plan_results.csv
+.venv/bin/python scripts/run_plan.py --summary-only --models unet3plus25d   # runs/plan25d/plan_results.csv (plan 2.5D)
 ```
 
 Wyniki na swój komputer: modele i metryki są w Comet; całość (`runs/plan3d/`, ok. 2,5 GB z checkpointami)
@@ -183,4 +216,5 @@ można skopiować na pendrive: `rsync -a runs/plan3d/ /media/$USER/<PENDRIVE>/pl
 ```bash
 rm -rf datasets/barlicki datasets/combined
 bash scripts/run_linux.sh --no-autostart       # na wszelki wypadek
+bash scripts/run_linux.sh --no-autostart --plan 25d
 ```
