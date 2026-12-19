@@ -99,11 +99,11 @@ class LossTests(unittest.TestCase):
         logits = torch.randn(2, 2, 8, 8, requires_grad=True)
         target = torch.randint(0, 2, (2, 8, 8))
         total, parts = loss_fn(logits, target)
-        self.assertAlmostEqual(float(total), parts["ce"] + parts["dice"], places=5)
+        self.assertAlmostEqual(float(total.detach()), parts["ce"] + parts["dice"], places=5)
         total.backward()
         self.assertIsNotNone(logits.grad)
         total_ds, _ = loss_fn([logits, logits], target)
-        self.assertAlmostEqual(float(total_ds), float(total), places=5)
+        self.assertAlmostEqual(float(total_ds.detach()), float(total.detach()), places=5)
 
     def test_consistency_kl(self):
         a = torch.randn(2, 2, 4, 4)

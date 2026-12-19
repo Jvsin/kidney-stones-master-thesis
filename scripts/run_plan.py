@@ -16,7 +16,11 @@ After a training, ``best_loss.pt`` (lowest val_loss), ``best_dicef1.pt`` (highes
 Everything is logged to Comet (workspace ``jvsin``, project ``kidney-master-thesis``): training curves,
 the ``best_loss`` and ``best_dicef1`` models (uploaded after every new best epoch, overwriting the previous
 version), the ``last`` model (after the training; all verified through the Comet API by SHA-256 ->
-``comet_upload.json``) and all evaluation results. The 2.5D model can be added with ``--models resunet3d unet3plus25d``.
+``comet_upload.json``) and all evaluation results.
+
+2.5D plan: ``--models unet3plus25d`` -> the same 12 trainings of the 2.5D U-Net3+ in ``runs/plan25d/``
+(Comet tag ``plan25d``). Its runs never share a folder with the 3D plan, so both can run at the same
+time on one GPU (``bash scripts/run_linux.sh --start --plan 25d``).
 
 Run directory layout (``runs/plan3d/<source>_<model>_var<V>/``)::
 
@@ -66,16 +70,18 @@ DEFAULT_MODELS = ("resunet3d",)  # first plan: 3D only
 VARIANTS = ("A", "B", "C", "D")
 CHECKPOINTS = ("best_loss", "best_dicef1", "last")  # two best criteria (P5) + the last epoch
 PLAN_TAG = "plan3d"
+PLAN_TAG_25D = "plan25d"  # --models unet3plus25d alone -> runs/plan25d, Comet tag plan25d
 
 # Worst-case hours for 200 epochs (RTX 5070 Laptop 8 GB, measured 2026-12-15/16); early stopping
-# usually shortens it.
+# usually shortens it. 2.5D: epoch of 4000 slices (D18) - measured 2026-12-17 on Chinese A: training
+# 2.2 min / epoch + validation 2 min every 2 epochs; C ~2x training; combined: larger validation (126 ROI).
 HOURS_200_EPOCHS = {
     ("chinese", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
     ("barlicki", "resunet3d"): {"A": 6, "B": 6, "C": 11, "D": 6},
     ("combined", "resunet3d"): {"A": 7, "B": 7, "C": 12, "D": 7},  # same epochs, larger validation (126 ROI)
-    ("chinese", "unet3plus25d"): {"A": 24, "B": 24, "C": 46, "D": 24},
-    ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 17, "D": 9},
-    ("combined", "unet3plus25d"): {"A": 33, "B": 33, "C": 63, "D": 33},
+    ("chinese", "unet3plus25d"): {"A": 11, "B": 11, "C": 18, "D": 11},
+    ("barlicki", "unet3plus25d"): {"A": 9, "B": 9, "C": 16, "D": 9},
+    ("combined", "unet3plus25d"): {"A": 13, "B": 13, "C": 20, "D": 13},
 }
 
 
@@ -214,7 +220,7 @@ def stream(cmd: list[str], log_path: Path) -> int:
 def comet_args(a: argparse.Namespace) -> list[str]:
     if a.no_comet:
         return []
-    return ["--comet", "--comet-tags", PLAN_TAG, *a.comet_tags] + (["--comet-offline"] if a.comet_offline else [])
+    return ["--comet", "--comet-tags", a.plan_tag, *a.comet_tags] + (["--comet-offline"] if a.comet_offline else [])
 
 
 RUN_FILES = ("logs/train.log", "logs/eval.log", "env.txt", "results.csv", "plan_done.json", "comet_upload.json")
@@ -242,7 +248,7 @@ def upload_summary(out_dir: Path, table: Path, a: argparse.Namespace) -> None:
         return
     from src.training.comet_logger import CometLogger
 
-    logger = CometLogger(out_dir, f"{out_dir.name}_summary", [PLAN_TAG, "summary", *a.comet_tags])
+    logger = CometLogger(out_dir, f"{out_dir.name}_summary", [a.plan_tag, "summary", *a.comet_tags])
     if logger.active:
         logger.log_asset(table, file_name=table.name)
         logger.log_others({"n_evaluations": sum(1 for _ in table.open(encoding="utf-8")) - 1,
@@ -395,13 +401,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sources", nargs="+", choices=SOURCES, default=list(SOURCES))
     p.add_argument("--models", nargs="+", choices=MODELS, default=list(DEFAULT_MODELS))
     p.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
-    p.add_argument("--out-dir", default=f"runs/{PLAN_TAG}")
+    p.add_argument("--plan-tag", default=None,
+                   help="Comet tag + default folder name: plan3d, or plan25d when only unet3plus25d is trained")
+    p.add_argument("--out-dir", default=None, help="default: runs/<plan tag>")
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--retries", type=int, default=1,
                    help="automatic retries of a crashed training (resumed from last.pt; default 1)")
     p.add_argument("--preload-25d", action="store_true", help="2.5D: load the train split into RAM")
     p.add_argument("--no-comet", action="store_true", help="do not log to Comet")
-    p.add_argument("--comet-tags", nargs="*", default=[], help="extra Comet tags (e.g. test), added to 'plan3d'")
+    p.add_argument("--comet-tags", nargs="*", default=[], help="extra Comet tags (e.g. test), added to the plan tag")
     p.add_argument("--comet-offline", action="store_true", help="Comet offline archives (upload later)")
     p.add_argument("--skip-eval", action="store_true")
     p.add_argument("--dry-run", action="store_true")
@@ -412,6 +420,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--train-args", nargs=argparse.REMAINDER, default=[],
                    help="extra arguments for scripts/train.py (must be last), e.g. --train-args --epochs 100")
     a = p.parse_args(argv)
+    if a.plan_tag is None:  # 2.5D-only plan (run in parallel with the 3D one): own tag and folder
+        a.plan_tag = PLAN_TAG_25D if a.models == ["unet3plus25d"] else PLAN_TAG
+    if a.out_dir is None:
+        a.out_dir = f"runs/{a.plan_tag}"
     out_dir = Path(a.out_dir)
     plan = [(s, m, v) for m in a.models for s in a.sources for v in a.variants]
 

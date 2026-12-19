@@ -101,6 +101,7 @@ class TrainConfig:
     fg_prob: float = 0.65  # 3D
     crop_size: list[int] = field(default_factory=lambda: [192, 192])  # 2.5D
     neg_to_pos_ratio: float = 1.5  # 2.5D
+    slices_per_epoch: int | None = 4000  # 2.5D: 1600 positive + 2400 negative slices / epoch = 500 steps (D18); None = all
     jitter: int | None = None  # None -> 32 (3D) / 24 (2.5D), capped to the patch
     # model
     channels: list[int] = field(default_factory=lambda: [24, 48, 96, 192, 320])  # 3D
@@ -255,6 +256,7 @@ def build_datasets(cfg: TrainConfig, transform: Transform | None, split_eval: st
         train = KidneyStone25DTrainDataset(
             cfg.manifest, "train", tuple(cfg.crop_size), cfg.neg_to_pos_ratio,
             _default_jitter(cfg), cfg.norm_mode, transform, seed=cfg.seed, preload=cfg.preload,
+            slices_per_epoch=cfg.slices_per_epoch,
         )
         val = build_eval_dataset(cfg, split_eval)
     return train, val
@@ -303,6 +305,14 @@ def dataset_name(manifest: str | Path) -> str:
         if rel:
             return rel[0] + (f"-{rel[-1]}" if rel[-1] in ("main", "scanner_lightspeed", "test_extra") else "")
     return path.parent.name
+
+
+def save_atomic(obj: Any, path: Path) -> None:
+    """torch.save via a temporary file + os.replace: a kill / power loss during the save leaves the
+    previous checkpoint intact instead of a truncated file (resume reads last.pt)."""
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
 
 
 def fmt_duration(seconds: float) -> str:
@@ -663,9 +673,9 @@ class Trainer:
             row["epoch_time_s"] = time.time() - t0
             self._log(row)
             ckpt = self._checkpoint(epoch)
-            torch.save(ckpt, self.ckpt_dir / "last.pt")
+            save_atomic(ckpt, self.ckpt_dir / "last.pt")
             for name in improved:
-                torch.save(ckpt, self.ckpt_dir / f"{name}.pt")
+                save_atomic(ckpt, self.ckpt_dir / f"{name}.pt")
                 if self.comet is not None:  # new best -> upload right away, overwriting the previous version
                     column = self.trackers[name][0]
                     self.comet.log_model(name, self.ckpt_dir / f"{name}.pt", {

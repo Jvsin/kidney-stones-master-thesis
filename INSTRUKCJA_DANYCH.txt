@@ -73,7 +73,7 @@ Kroki:
 
   # a) repozytorium (pierwszy raz: clone, później: pull)
   cd ~
-  git clone https://github.com/Jvsin/kidney-stones-master-thesis.git
+  git clone -b training_17-12-2026-linux https://github.com/Jvsin/kidney-stones-master-thesis.git
   cd kidney-stones-master-thesis            # przy kolejnych razach: git pull
 
   # b) pendrive jest zwykle zamontowany jako /media/<użytkownik>/<NAZWA_PENDRIVE>
@@ -88,12 +88,12 @@ Kroki:
 
   # d2) zbiór łączony Chinese + Barlicki (biegi 9-12 planu): buduje datasets/combined/
   #     z twardych dowiązań do skopiowanych plików - bez dodatkowego miejsca na dysku
-  python tools/build_combined.py
+  .venv/bin/python tools/build_combined.py      (po instalacji środowiska: bash scripts/setup_linux.sh)
   #     (po zbudowaniu "find datasets -name '*.npy' | wc -l" pokaże więcej plików - to te same
-  #      dane widziane drugi raz przez dowiązania; do sprawdzenia: python tools/build_combined.py --check)
+  #      dane widziane drugi raz przez dowiązania; do sprawdzenia: .venv/bin/python tools/build_combined.py --check)
 
-  # e) pełna kontrola danych, GPU i Comet (po instalacji środowiska, docs/plan_nauki.md)
-  python scripts/run_plan.py --check-data
+  # e) pełna kontrola danych, GPU i Comet (całość krok po kroku: docs/instalacja_linux.md)
+  bash scripts/run_linux.sh --check
 
 UWAGI
   * Dane muszą leżeć na dysku komputera - NIE uruchamiać nauki bezpośrednio z pendrive'a

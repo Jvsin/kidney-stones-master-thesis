@@ -1,10 +1,15 @@
 """2.5D U-Net3+ (UNet 3+, Huang et al., ICASSP 2020) with full-scale skip connections.
 
 References (thesis numbering):
-* Art. 2, Sec. II-C / Table 5 - U-Net3+ [Huang et al. 2020] (reference provided in the
-  specification; not verified against the PDF here);
-* Art. 11, Sec. 3.1 / Fig. 3 - 2.5D input: adjacent axial slices [z-1, z, z+1] as
-  3 channels, prediction for the central slice;
+* Art. 2 (KSSD2025), Sec. II-D - U-Net3+ [Huang et al. 2020] for kidney stones on axial CT slices.
+  Checked against the PDF (2026-12-17): Art. 2 uses a LIGHTER variant of all its models (filters
+  16-32-64-128 + 256 bottleneck, BatchNorm, Dropout 0.1-0.3, sigmoid output, Dice loss, Adam 1e-3,
+  batch 16, 150 epochs, ~670 positive-only training slices per fold). Here: the original U-Net3+
+  widths (32..512), InstanceNorm, no Dropout, 2-class softmax, Dice + CE - the same conventions as
+  the 3D Res U-Net (own choice, to be stated in the thesis; docs/problemy_trening.md D18);
+* Art. 11, Sec. 3.1 / Fig. 3 - the idea of 3 adjacent axial slices [z-1, z, z+1] (there: input of the
+  2.5D image-translation module; its segmentation network is a 3D nnU-Net trained 100 epochs, so
+  Art. 11 is the source of the input idea only, not of the training settings);
 * Art. 15, Sec. IV-A - 192x192 input size.
 
 Encoder ``E1..E5`` (``base_channels=32`` -> ``[32, 64, 128, 256, 512]``), each level two

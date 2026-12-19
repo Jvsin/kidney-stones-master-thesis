@@ -57,7 +57,7 @@ python scripts\visualize_augmentations.py                    # rysunki augmentac
 Pierwsza seria (12 treningów: model 3D × warianty A–D × Chinese, potem Barlicki, potem zbiór łączony
 Chinese + Barlicki budowany przez `tools/build_combined.py`; ewaluacja `best_loss`,
 `best_dicef1` i `last` na teście własnym, teście drugiego zbioru i `test_extra`; logowanie i modele w Comet):
-`python scripts\run_plan.py` – plan, przeniesienie danych i konfiguracja Comet w `docs/plan_nauki.md`;
+`python scripts\run_plan.py` – plan, przeniesienie danych i konfiguracja Comet w `docs/plan_nauki.md`; instalacja i uruchomienie na Linuksie (`scripts/setup_linux.sh`, `scripts/run_linux.sh`) w `docs/instalacja_linux.md`;
 przeniesienie danych na pendrive i na komputer treningowy: `INSTRUKCJA_DANYCH.txt`.
 Klucz API Comet tylko w nieśledzonym `.comet.config` (szablon: `comet.config.example`).
 

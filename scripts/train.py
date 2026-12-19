@@ -70,6 +70,8 @@ def parse_args(argv: list[str] | None = None) -> TrainConfig:
     p.add_argument("--fg-prob", type=float, default=d.fg_prob)
     p.add_argument("--crop-size", type=int, nargs=2, default=d.crop_size)
     p.add_argument("--neg-to-pos-ratio", type=float, default=d.neg_to_pos_ratio)
+    p.add_argument("--slices-per-epoch", type=int, default=d.slices_per_epoch,
+                   help="2.5D: slices drawn per epoch (default 4000 = 500 steps, as in 3D); 0 = all positive slices")
     p.add_argument("--jitter", type=int, default=None)
     # model
     p.add_argument("--channels", type=int, nargs="+", default=d.channels, help="3D Res U-Net widths")
@@ -113,6 +115,8 @@ def parse_args(argv: list[str] | None = None) -> TrainConfig:
 
     values = {k.replace("-", "_"): v for k, v in vars(a).items()}
     values["amp"] = not values.pop("no_amp")
+    if values.get("slices_per_epoch") == 0:  # 0 on the command line = all positive slices
+        values["slices_per_epoch"] = None
     return TrainConfig.from_dict(values)
 
 

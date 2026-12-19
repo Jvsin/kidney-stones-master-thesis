@@ -51,12 +51,18 @@ def volume_to_slabs(volume: torch.Tensor) -> torch.Tensor:
 
 
 class KidneyStone25DTrainDataset(WorkerRngMixin, Dataset):
-    """Slice-level dataset: all positive slices + a resampled subset of negatives.
+    """Slice-level dataset: a fresh random subset of positive and negative slices every epoch.
 
     * ``positive_slices``: (roi, z) with >= 1 stone pixel on slice z,
     * ``negative_slices``: all remaining slices of the split (healthy ROIs included),
-    * ``resample_epoch(seed)``: all positives + ``round(neg_to_pos_ratio * n_pos)``
-      negatives drawn without replacement - call it at the start of every epoch.
+    * ``resample_epoch(seed)`` - call it at the start of every epoch:
+
+      - ``slices_per_epoch=None``: ALL positives + ``round(neg_to_pos_ratio * n_pos)`` negatives,
+      - ``slices_per_epoch=S`` (default 4000, decision D18): ``round(S / (1 + neg_to_pos_ratio))``
+        positives (e.g. 1600) + ``neg_to_pos_ratio`` times as many negatives (2400), each drawn
+        without replacement. The 1 : 1.5 ratio is kept; the epoch has a fixed length, the same
+        500 optimizer steps (batch 8) as the 3D model (1000 patches / batch 2), whatever the dataset
+        size. If a split has fewer slices, all of them are used.
 
     XY smaller than ``crop_size`` is padded symmetrically (-1024 HU / 0); larger XY
     (~5% ROIs) is cropped around a random stone pixel of slice z with ``U[-jitter, jitter]``
@@ -75,8 +81,12 @@ class KidneyStone25DTrainDataset(WorkerRngMixin, Dataset):
         seed: int = 0,
         stats_cache: str | Path | None = None,
         preload: bool = False,
+        slices_per_epoch: int | None = 4000,
     ) -> None:
         check_transform_split(split, transform)
+        if slices_per_epoch is not None and slices_per_epoch <= 0:
+            raise ValueError("slices_per_epoch must be > 0 (None = all positive slices)")
+        self.slices_per_epoch = slices_per_epoch
         self.crop_size = (int(crop_size[0]), int(crop_size[1]))
         if min(self.crop_size) <= 0:
             raise ValueError("crop_size must be positive")
@@ -120,11 +130,20 @@ class KidneyStone25DTrainDataset(WorkerRngMixin, Dataset):
         self.resample_epoch(seed)
 
     def resample_epoch(self, seed: int) -> None:
-        """All positive slices + a fresh random subset of negatives (deterministic for ``seed``)."""
+        """Draw the slices of one epoch (deterministic for ``seed``); see the class docstring."""
         rng = np.random.default_rng(seed)
-        n_neg = min(int(round(self.neg_to_pos_ratio * len(self.positive_slices))), len(self.negative_slices))
+        n_all_pos = len(self.positive_slices)
+        if self.slices_per_epoch is None:
+            n_pos = n_all_pos
+        else:
+            n_pos = min(n_all_pos, int(round(self.slices_per_epoch / (1.0 + self.neg_to_pos_ratio))))
+        n_neg = min(int(round(self.neg_to_pos_ratio * n_pos)), len(self.negative_slices))
+        if n_pos == n_all_pos:
+            pos = range(n_all_pos)
+        else:
+            pos = sorted(rng.choice(n_all_pos, size=n_pos, replace=False))
         chosen = rng.choice(len(self.negative_slices), size=n_neg, replace=False) if n_neg else []
-        self.samples = [(i, z, True) for i, z in self.positive_slices]
+        self.samples = [(*self.positive_slices[k], True) for k in pos]
         self.samples += [(*self.negative_slices[k], False) for k in sorted(chosen)]
 
     def __len__(self) -> int:

@@ -176,7 +176,7 @@ później (AB8): λ = 1 lub 30; KL uśredniany tylko w nerce albo w okolicy, gdz
 | **Standaryzacja próbki przed GIN** i powrót do skali po | Bez niej GIN na danych ≥ 0 degeneruje do ±x (punkt 6.5); Art. 15 też podawał dane o średniej 0 |
 | **2.5D:** ta sama losowa sieć GIN stosowana osobno do każdej z 3 warstw | Kanały to sąsiednie warstwy jednego badania (jedna „akwizycja”); w Art. 15 3 kanały były kopiami jednej warstwy, więc tam to jest równoważne. Mapa IPA wspólna dla 3 warstw. Decyzja D7 |
 | Normalizacja `minmax` zamiast z-score | Spójnie z A/B/D; Eq. 4 działa dla dowolnej skali. Decyzja D3 |
-| **2.5D: batch 8 dla wszystkich wariantów** (A, B, C, D) zamiast 16 z Art. 2 | W C 2 widoki × 16 slabów nie mieszczą się w 8 GB VRAM (krok 15 s). Żeby warianty różniły się **tylko augmentacją**, wszystkie mają batch 8: ta sama liczba kroków na epokę (1586) i tyle samo różnych slabów na krok (8). Czas epoki A się nie zmienia (6,3 vs 6,2 min). Akumulację gradientu odrzucono jako dodatkową różnicę w sposobie nauki (D11). 3D: batch 2 we wszystkich wariantach (C: 4 widoki, 3,6 GB) |
+| **2.5D: batch 8 dla wszystkich wariantów** (A, B, C, D) zamiast 16 z Art. 2 | W C 2 widoki × 16 slabów nie mieszczą się w 8 GB VRAM (krok 15 s). Żeby warianty różniły się **tylko augmentacją**, wszystkie mają batch 8: ta sama liczba kroków na epokę (wtedy 1586, od D18 500) i tyle samo różnych slabów na krok (8). Czas epoki A się nie zmienia (6,3 vs 6,2 min). Akumulację gradientu odrzucono jako dodatkową różnicę w sposobie nauki (D11). 3D: batch 2 we wszystkich wariantach (C: 4 widoki, 3,6 GB) |
 
 Na rysunku obrazy po GIN są wyświetlane w oknie percentyli 0,5–99,5 każdego obrazu, bo GIN
 zmienia zakres wartości. Rysunek pokazuje sam GIN/IPA, bez B.
